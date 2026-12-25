@@ -30,7 +30,9 @@ const translations = {
         "contact.info_title": "Información de contacto", "contact.info_desc": "Puedes escribirme por cualquiera de estos medios o llenar el formulario.",
         "contact.form_name": "Nombre completo", "contact.form_email": "Correo electrónico", "contact.form_subject": "Asunto", "contact.form_message": "Cuéntame sobre tu proyecto...", "contact.form_submit": "Enviar mensaje",
         "footer.rights": "Todos los derechos reservados.", "footer.design": "Diseñado por",
-        "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.skills": "Skills", "nav.proj": "Proyectos", "nav.serv": "Servicios", "nav.contact": "Contacto",
+        "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.skills": "Skills", "nav.proj": "Proyectos", "nav.serv": "Servicios",
+"nav.process": "Cómo trabajo", "nav.journey": "Trayectoria",
+"nav.contact": "Contacto",
         "lang.fr": "Francés", "lang.pt": "Portugués", "lang.es": "Español", "lang.en": "Inglés", "lang.native": "Nativo", "lang.basic": "Básico", "lang.fluid": "Fluido", "lang.adv": "Avanzado (C1)", "lang.ht": "Creole"
     },
 
