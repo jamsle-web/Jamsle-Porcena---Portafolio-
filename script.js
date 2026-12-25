@@ -31,8 +31,8 @@ const translations = {
         "contact.form_name": "Nombre completo", "contact.form_email": "Correo electrónico", "contact.form_subject": "Asunto", "contact.form_message": "Cuéntame sobre tu proyecto...", "contact.form_submit": "Enviar mensaje",
         "footer.rights": "Todos los derechos reservados.", "footer.design": "Diseñado por",
         "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.skills": "Skills", "nav.proj": "Proyectos", "nav.serv": "Servicios",
-"nav.process": "Cómo trabajo", "nav.journey": "Trayectoria",
-"nav.contact": "Contacto",
+        "nav.process": "Cómo trabajo", "nav.journey": "Trayectoria",
+        "nav.contact": "Contacto",
         "lang.fr": "Francés", "lang.pt": "Portugués", "lang.es": "Español", "lang.en": "Inglés", "lang.native": "Nativo", "lang.basic": "Básico", "lang.fluid": "Fluido", "lang.adv": "Avanzado (C1)", "lang.ht": "Creole"
     },
 
@@ -65,7 +65,9 @@ const translations = {
         "contact.info_title": "Contact information", "contact.info_desc": "You can write to me through any of these means or fill out the form.",
         "contact.form_name": "Full name", "contact.form_email": "Email address", "contact.form_subject": "Subject", "contact.form_message": "Tell me about your project...", "contact.form_submit": "Send message",
         "footer.rights": "All rights reserved.", "footer.design": "Designed by",
-        "nav.home": "Home", "nav.about": "About me", "nav.skills": "Skills", "nav.proj": "Projects", "nav.serv": "Services", "nav.contact": "Contact",
+        "nav.home": "Home", "nav.about": "About me", "nav.skills": "Skills", "nav.proj": "Projects", "nav.serv": "Services",
+        "nav.process": "How I Work", "nav.journey": "Journey",
+        "nav.contact": "Contact",
         "lang.fr": "French", "lang.pt": "Portuguese", "lang.es": "Spanish", "lang.en": "English", "lang.native": "Native", "lang.basic": "Basic", "lang.fluid": "Fluent", "lang.adv": "Advanced (C1)", "lang.ht": "Creole"
     },
 
@@ -92,7 +94,9 @@ const translations = {
         "contact.info_title": "Informations de contact", "contact.info_desc": "Vous pouvez m'écrire par ces moyens ou remplir le formulaire.",
         "contact.form_name": "Nom complet", "contact.form_email": "Adresse e-mail", "contact.form_subject": "Sujet", "contact.form_message": "Parlez-moi de votre projet...", "contact.form_submit": "Envoyer le message",
         "footer.rights": "Droits réservés.", "footer.design": "Conçu par",
-        "nav.home": "Accueil", "nav.about": "À propos", "nav.skills": "Compétences", "nav.proj": "Projets", "nav.serv": "Services", "nav.contact": "Contact",
+        "nav.home": "Accueil", "nav.about": "À propos", "nav.skills": "Compétences", "nav.proj": "Projets", "nav.serv": "Services",
+        "nav.process": "Ma méthode", "nav.journey": "Parcours",
+        "nav.contact": "Contact",
         "lang.fr": "Français", "lang.pt": "Portugais", "lang.es": "Espagnol", "lang.en": "Anglais", "lang.native": "Natif", "lang.basic": "Basique", "lang.fluid": "Courant", "lang.adv": "Avancé (C1)", "lang.ht": "Créole"
     },
 
@@ -119,11 +123,12 @@ const translations = {
         "contact.info_title": "Informações de contato", "contact.info_desc": "Você pode me escrever por qualquer um destes meios ou preencher o formulário.",
         "contact.form_name": "Nome completo", "contact.form_email": "E-mail", "contact.form_subject": "Assunto", "contact.form_message": "Conte-me sobre seu projeto...", "contact.form_submit": "Enviar mensagem",
         "footer.rights": "Direitos reservados.", "footer.design": "Desenvolvido por",
-        "nav.home": "Início", "nav.about": "Sobre mim", "nav.skills": "Habilidades", "nav.proj": "Projetos", "nav.serv": "Serviços", "nav.contact": "Contato",
+        "nav.home": "Início", "nav.about": "Sobre mim", "nav.skills": "Habilidades", "nav.proj": "Projetos", "nav.serv": "Serviços",
+        "nav.process": "Como trabalho", "nav.journey": "Trajetória",
+        "nav.contact": "Contato",
         "lang.fr": "Francês", "lang.pt": "Português", "lang.es": "Espanhol", "lang.en": "Inglês", "lang.native": "Nativo", "lang.basic": "Básico", "lang.fluid": "Fluente", "lang.adv": "Avançado (C1)", "lang.ht": "Crioulo"
     }
 };
-
 
 /* THREE.JS */
 const canvas = document.querySelector('#webgl-canvas');
