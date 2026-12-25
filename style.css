@@ -316,13 +316,18 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
 }
 /* ===== LOADER PROGRESS ===== */
 
+/* ===== LOADER PROGRESS — PREMIUM ===== */
+
 .loader-progress {
-    width: min(200px, 55%);
-    height: 3px;
-    margin: 18px auto 0;
+    position: relative;
+    width: 72%;
+    max-width: 280px;
+    height: 2px;
+    margin: 0 auto;
     overflow: hidden;
     border-radius: 999px;
-    background: rgba(142, 182, 155, 0.18);
+    background: rgba(142, 182, 155, 0.12);
+    box-shadow: 0 0 12px rgba(35, 83, 71, 0.12);
 }
 
 .loader-progress span {
@@ -334,11 +339,11 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
     border-radius: inherit;
     background: linear-gradient(
         90deg,
-        #235347,
-        #8EB69B,
-        #DAF1DE
+        #235347 0%,
+        #8EB69B 55%,
+        #DAF1DE 100%
     );
-    box-shadow: 0 0 12px rgba(142, 182, 155, 0.45);
+    box-shadow: 0 0 10px rgba(142, 182, 155, 0.4);
 }
 .content-wrapper { position: relative; z-index: 10; width: 100%; }
 section { min-height: 100vh; padding: 100px 5vw; display: flex; flex-direction: column; justify-content: center; }
