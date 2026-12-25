@@ -274,7 +274,11 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
     background: rgba(35, 83, 71, 0.35);
     border-color: rgba(142, 182, 155, 0.55);
 }
-
+.profile-card__copy.is-copied {
+    color: #DAF1DE;
+    background: rgba(35, 83, 71, 0.55);
+    border-color: rgba(142, 182, 155, 0.65);
+}
 /* Responsive */
 @media (max-width: 380px) {
     .loader-profile {
