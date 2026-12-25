@@ -361,21 +361,24 @@ document.addEventListener('DOMContentLoaded', () => {
     /* INTRO Y HERO */
     const intro = gsap.timeline();
 
-    intro.to('.loader-text', {
-        opacity: 0,
-        duration: 0.3
-    })
-    .to('.loader', {
-        y: '-100%',
-        duration: 0.8,
-        ease: 'power4.inOut'
-    })
-    .from('.hero-panel', {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-    }, '-=0.5');
+   intro.to('.profile-card', {
+    opacity: 0,
+    y: -18,
+    scale: 0.97,
+    duration: 0.3,
+    ease: 'power2.in'
+})
+.to('.loader', {
+    y: '-100%',
+    duration: 0.8,
+    ease: 'power4.inOut'
+})
+.from('.hero-panel', {
+    y: 50,
+    opacity: 0,
+    duration: 1,
+    ease: 'power3.out'
+}, '-=0.5');
 
     /* FADE-UP GENERAL
        Excluimos las tarjetas de Trayectoria para evitar
