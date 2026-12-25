@@ -245,7 +245,7 @@ window.addEventListener('scroll', () => {
 });
 
 /* ANIMACIONES GSAP */
-window.addEventListener('load', () => {
+document.addEventListener('DOMContentLoaded', () => {
     const tl = gsap.timeline();
     tl.to('.loader-text', { opacity: 0, duration: 0.3 })
       .to('.loader', { y: '-100%', duration: 0.8, ease: 'power4.inOut' })
