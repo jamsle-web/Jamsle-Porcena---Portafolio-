@@ -289,18 +289,50 @@ document.querySelectorAll('.lang-opt').forEach(btn => {
     btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
 });
 
-/* CV MENU */
+
+/* ===== CV MENU — ACCESSIBLE INTERACTION ===== */
+
 const cvBtn = document.getElementById('cvBtn');
 const cvMenu = document.getElementById('cvMenu');
+
 if (cvBtn && cvMenu) {
+
+    const setCvMenuState = (isOpen) => {
+        cvMenu.classList.toggle('active', isOpen);
+        cvBtn.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    // Abrir y cerrar desde el botón
     cvBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        cvMenu.classList.toggle('active');
+
+        const isOpen = cvMenu.classList.contains('active');
+        setCvMenuState(!isOpen);
     });
+
+    // Cerrar al hacer clic fuera
     document.addEventListener('click', (e) => {
-        if (!cvBtn.contains(e.target) && !cvMenu.contains(e.target)) {
-            cvMenu.classList.remove('active');
+        if (
+            !cvBtn.contains(e.target) &&
+            !cvMenu.contains(e.target)
+        ) {
+            setCvMenuState(false);
         }
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cvMenu.classList.contains('active')) {
+            setCvMenuState(false);
+            cvBtn.focus();
+        }
+    });
+
+    // Cerrar al seleccionar un CV
+    cvMenu.querySelectorAll('.cv-opt').forEach(link => {
+        link.addEventListener('click', () => {
+            setCvMenuState(false);
+        });
     });
 }
 
@@ -318,6 +350,7 @@ window.addEventListener('scroll', () => {
         mainHeader.classList.remove('scrolled');
     }
 });
+
 
 
 /* ===== ANIMACIONES GSAP ===== */
