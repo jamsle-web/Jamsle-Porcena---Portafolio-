@@ -212,8 +212,8 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
 .site-footer { padding: 20px 5vw 100px; display: flex; justify-content: center; }
 .footer-content { padding: 20px 30px; width: 100%; max-width: 1200px; display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
 
-/* NAV ISLAND */
 
+/* NAV ISLAND — NAVEGACIÓN PRINCIPAL SUPERIOR */
 
 .nav-island {
     position: fixed;
@@ -221,64 +221,169 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
     bottom: auto;
     left: 50%;
     transform: translateX(-50%);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 20px;
+
     width: 90%;
     max-width: 1200px;
+    min-height: 70px;
+    padding: 12px 30px;
+
     box-sizing: border-box;
-    padding: 10px 20px;
     border-radius: 50px;
+    overflow: visible;
+    visibility: visible;
+    opacity: 1;
+
     z-index: 1000;
-    background: rgba(11, 16, 32, 0.82);
-    border: 1px solid rgba(142, 182, 155, 0.22);
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid var(--glass-border);
+
     box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.35),
-        0 0 25px rgba(35, 83, 71, 0.16),
-        inset 0 1px 0 rgba(218, 241, 222, 0.08);
-    backdrop-filter: blur(25px) saturate(160%);
-    -webkit-backdrop-filter: blur(25px) saturate(160%);
-    transition: all 0.4s ease;
+        0 30px 60px rgba(0, 0, 0, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.03);
+
+    transition:
+        top 0.4s ease,
+        padding 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
 }
+
+/* ESTADO AL DESPLAZARSE */
 
 .nav-island.scrolled {
     top: 10px;
-    padding: 8px 20px;
-    background: rgba(10, 10, 10, 0.9);
+    padding: 10px 30px;
+    background: rgba(10, 10, 10, 0.85);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
+
+/* LOGO */
+
+.nav-island .header-logo {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* CONTENEDOR DE ENLACES */
 
 .nav-links {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
+    flex: 1;
 }
 
+/* ENLACES */
+
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 14px;
+    border-radius: 50px;
+
     color: var(--text-muted);
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 600;
-    padding: 12px 14px;
-    border-radius: 50px;
-    transition: all 0.3s;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     white-space: nowrap;
+
+    transition: all 0.3s ease;
 }
 
 .nav-link:hover {
     color: #fff;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .nav-link.active {
     color: #000;
     background: #fff;
-    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* SELECTOR DE IDIOMAS ORIGINAL */
+
+.nav-island .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-island .lang-switcher-container {
+    position: relative;
+    z-index: 1002;
+}
+
+.nav-island .lang-btn-main {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.nav-island .lang-btn-main:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-island .lang-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+
+    min-width: 120px;
+    padding: 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+
+    z-index: 1003;
+    transition: all 0.3s ease;
+}
+
+.nav-island .lang-menu.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 
