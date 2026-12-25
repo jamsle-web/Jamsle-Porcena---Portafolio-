@@ -269,20 +269,159 @@ window.addEventListener('scroll', () => {
     }
 });
 
-/* ANIMACIONES GSAP */
+
+/* ===== ANIMACIONES GSAP ===== */
 document.addEventListener('DOMContentLoaded', () => {
-    const tl = gsap.timeline();
-    tl.to('.loader-text', { opacity: 0, duration: 0.3 })
-      .to('.loader', { y: '-100%', duration: 0.8, ease: 'power4.inOut' })
-      .from('.hero-panel', { y: 50, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
-      .from('.fade-up', { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* INTRO Y HERO */
+    const intro = gsap.timeline();
+
+    intro.to('.loader-text', {
+        opacity: 0,
+        duration: 0.3
+    })
+    .to('.loader', {
+        y: '-100%',
+        duration: 0.8,
+        ease: 'power4.inOut'
+    })
+    .from('.hero-panel', {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+    }, '-=0.5');
+
+    /* FADE-UP GENERAL
+       Excluimos las tarjetas de Trayectoria para evitar
+       conflictos con su animación independiente. */
+    const generalFadeElements = gsap.utils
+        .toArray('.fade-up')
+        .filter(element => !element.closest('#timeline'));
+
+    if (generalFadeElements.length) {
+        intro.from(generalFadeElements, {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: 'power3.out'
+        }, '-=0.6');
+    }
+
+    /* TÍTULOS REVEAL */
+    gsap.utils.toArray('.reveal-text').forEach((element) => {
+        gsap.from(element, {
+            scrollTrigger: {
+                trigger: element,
+                start: 'top 85%',
+                once: true
+            },
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+    });
+
+    /* PROYECTOS */
+    if (document.querySelector('.projects-grid')) {
+        gsap.from('.project-card', {
+            scrollTrigger: {
+                trigger: '.projects-grid',
+                start: 'top 85%',
+                once: true
+            },
+            y: 60,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'power3.out'
+        });
+    }
+
+    /* SERVICIOS */
+    if (document.querySelector('.pricing-grid')) {
+        gsap.from('.pricing-card', {
+            scrollTrigger: {
+                trigger: '.pricing-grid',
+                start: 'top 85%',
+                once: true
+            },
+            y: 60,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'power3.out'
+        });
+    }
+
+    /* CONTACTO */
+    if (document.querySelector('.contact-grid')) {
+        gsap.from('.contact-info, .contact-form', {
+            scrollTrigger: {
+                trigger: '.contact-grid',
+                start: 'top 85%',
+                once: true
+            },
+            y: 60,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+    }
+
+    /* ===== TIMELINE — ANIMACIÓN AVANZADA ===== */
+    const timeline = document.querySelector('.timeline');
+
+    if (timeline) {
+        const timelineItems = timeline.querySelectorAll('.timeline-item');
+
+        /* Progreso de la línea central */
+        gsap.to(timeline, {
+            '--timeline-progress': 1,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: timeline,
+                start: 'top 70%',
+                end: 'bottom 70%',
+                scrub: 0.8
+            }
+        });
+
+        /* Entrada individual de cada tarjeta */
+        timelineItems.forEach((item, index) => {
+            const fromLeft = index % 2 === 0;
+
+            gsap.fromTo(item,
+                {
+                    autoAlpha: 0,
+                    x: fromLeft ? -45 : 45,
+                    y: 25,
+                    filter: 'blur(5px)'
+                },
+                {
+                    autoAlpha: 1,
+                    x: 0,
+                    y: 0,
+                    filter: 'blur(0px)',
+                    duration: 0.9,
+                    ease: 'power3.out',
+                    clearProps: 'filter',
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 85%',
+                        once: true
+                    }
+                }
+            );
+        });
+    }
+
 });
-document.querySelectorAll('.reveal-text').forEach((text) => {
-    gsap.from(text, { scrollTrigger: { trigger: text, start: 'top 85%' }, y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' });
-});
-gsap.from('.project-card', { scrollTrigger: { trigger: '.projects-grid', start: 'top 85%' }, y: 60, duration: 0.8, stagger: 0.1, ease: 'power3.out' }); 
-gsap.from('.pricing-card', { scrollTrigger: { trigger: '.pricing-grid', start: 'top 85%' }, y: 60, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
-gsap.from('.contact-info, .contact-form', { scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' }, y: 60, opacity: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' });
+
 
 /* PARALLAX CÁMARA */
 document.addEventListener('mousemove', (e) => {
