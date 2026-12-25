@@ -258,3 +258,24 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
     .large, .medium, .wide { grid-column: span 1; }
     h1 { min-height: 80px; }
 }
+
+/* AMBIENT GREEN LIGHTING */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(35, 83, 71, 0.20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(142, 182, 155, 0.10),
+            transparent 40%
+        );
+    opacity: 0.85;
+}
