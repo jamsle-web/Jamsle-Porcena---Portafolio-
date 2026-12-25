@@ -146,13 +146,13 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
 .value-card p { font-size: 0.85rem; margin: 0; }
 
 
-/* ===== TIMELINE — PREMIUM EXPERIENCE ===== */
+/* ===== TIMELINE — PREMIUM GLASS CARDS ===== */
 
 .timeline {
     position: relative;
-    max-width: 800px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 20px 0;
+    padding: 35px 0;
     isolation: isolate;
 }
 
@@ -163,18 +163,18 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
     left: 50%;
     top: 0;
     bottom: 0;
-    width: 1px;
+    width: 2px;
     background: linear-gradient(
         to bottom,
         transparent,
-        var(--glass-border) 8%,
-        var(--glass-border) 92%,
+        rgba(142, 182, 155, 0.3) 8%,
+        rgba(142, 182, 155, 0.3) 92%,
         transparent
     );
     transform: translateX(-50%);
 }
 
-/* Capa de progreso para GSAP */
+/* Línea animada */
 .timeline::after {
     content: '';
     position: absolute;
@@ -197,11 +197,31 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
 /* Tarjetas */
 .timeline-item {
     position: relative;
-    width: 50%;
-    padding: 24px 42px;
+    width: calc(50% - 35px);
+    padding: 32px 34px;
+    margin-bottom: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.018)
+    );
+
+    border: 1px solid rgba(142, 182, 155, 0.22);
+    border-radius: 22px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055);
+
     transition:
-        transform 0.45s cubic-bezier(.2, .8, .2, 1),
-        background 0.35s ease;
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
 }
 
 .timeline-item:nth-child(odd) {
@@ -210,7 +230,7 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
 }
 
 .timeline-item:nth-child(even) {
-    left: 50%;
+    left: calc(50% + 35px);
     text-align: left;
 }
 
@@ -218,63 +238,60 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
 .timeline-item::before {
     content: '';
     position: absolute;
-    top: 31px;
-    width: 10px;
-    height: 10px;
+    top: 34px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: var(--accent);
     border: 2px solid var(--bg-color);
     box-shadow:
-        0 0 0 4px rgba(142, 182, 155, 0.10),
-        0 0 14px rgba(142, 182, 155, 0.45);
+        0 0 0 5px rgba(142, 182, 155, 0.10),
+        0 0 18px rgba(142, 182, 155, 0.55);
     z-index: 2;
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        background 0.35s ease;
+    transition: all 0.35s ease;
 }
 
 .timeline-item:nth-child(odd)::before {
-    right: -5px;
+    right: -42px;
 }
 
 .timeline-item:nth-child(even)::before {
-    left: -5px;
+    left: -42px;
 }
 
 /* Fecha */
 .timeline-date {
     display: inline-block;
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: var(--accent);
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
 /* Título */
 .timeline-item h4 {
     font-family: var(--font-display);
-    font-size: 1.12rem;
+    font-size: 1.2rem;
     font-weight: 600;
     line-height: 1.4;
-    margin: 5px 0 10px;
+    margin: 5px 0 14px;
     color: var(--text-primary);
     transition: color 0.3s ease;
 }
 
 /* Descripciones */
 .timeline-item p {
-    font-size: 0.86rem;
-    line-height: 1.8;
+    font-size: 0.9rem;
+    line-height: 1.85;
     color: var(--text-secondary);
     margin: 0;
 }
 
 .timeline-item p + p {
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .timeline-item strong {
@@ -282,26 +299,113 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
     font-weight: 600;
 }
 
-/* Microinteracciones */
-.timeline-item:hover::before {
-    transform: scale(1.45);
-    background: var(--accent-2);
-    box-shadow:
-        0 0 0 6px rgba(142, 182, 155, 0.12),
-        0 0 22px rgba(142, 182, 155, 0.7);
+/* Hover */
+@media (hover: hover) {
+    .timeline-item:hover {
+        transform: translateY(-5px);
+        border-color: rgba(142, 182, 155, 0.55);
+        background: linear-gradient(
+            145deg,
+            rgba(142, 182, 155, 0.10),
+            rgba(255, 255, 255, 0.025)
+        );
+        box-shadow:
+            0 20px 45px rgba(0, 0, 0, 0.24),
+            0 0 25px rgba(142, 182, 155, 0.07),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-item:hover h4 {
+        color: var(--accent-2);
+    }
+
+    .timeline-item:hover::before {
+        transform: scale(1.35);
+        background: var(--accent-2);
+        box-shadow: 0 0 24px rgba(142, 182, 155, 0.8);
+    }
 }
 
-.timeline-item:hover h4 {
-    color: var(--accent-2);
+/* ===== TABLETS ===== */
+@media (max-width: 900px) {
+    .timeline {
+        max-width: 760px;
+    }
+
+    .timeline-item {
+        width: calc(50% - 25px);
+        padding: 26px 25px;
+    }
+
+    .timeline-item:nth-child(even) {
+        left: calc(50% + 25px);
+    }
+
+    .timeline-item:nth-child(odd)::before {
+        right: -32px;
+    }
+
+    .timeline-item:nth-child(even)::before {
+        left: -32px;
+    }
 }
 
+/* ===== MÓVILES ===== */
+@media (max-width: 640px) {
+    .timeline {
+        width: 100%;
+        padding: 20px 0 20px 30px;
+    }
+
+    .timeline::before,
+    .timeline::after {
+        left: 8px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding: 25px 23px;
+        margin-bottom: 22px;
+        border-radius: 18px;
+    }
+
+    .timeline-item::before,
+    .timeline-item:nth-child(odd)::before,
+    .timeline-item:nth-child(even)::before {
+        left: -28px;
+        right: auto;
+        top: 29px;
+        width: 11px;
+        height: 11px;
+    }
+
+    .timeline-date {
+        font-size: 0.76rem;
+    }
+
+    .timeline-item h4 {
+        font-size: 1.08rem;
+    }
+
+    .timeline-item p {
+        font-size: 0.86rem;
+        line-height: 1.75;
+    }
+}
+
+/* Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
     .timeline-item,
     .timeline-item::before,
     .timeline-item h4 {
-        transition: none;
+        transition: none !important;
     }
 }
+
 
 
 /* PROYECTOS */
