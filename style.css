@@ -317,18 +317,116 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
     .cv-menu { top: 60px; transform: translateY(-10px); } 
     .cv-menu.active { transform: translateY(0); }
 }
+
 @media (max-width: 768px) {
-    .main-header { width: 95%; padding: 10px 15px; }
-    .header-nav { display: flex; gap: 10px; overflow-x: auto; white-space: nowrap; padding-bottom: 5px; }
-    .header-nav a { font-size: 0.75rem; }
-    .header-right .lang-btn-main { width: 35px; height: 35px; font-size: 0.9rem; }
-    .nav-island { display: none; }
-    .projects-grid, .pricing-grid, .contact-grid, .values-grid { grid-template-columns: 1fr; }
-    .project-card.featured { grid-column: span 1; }
-    .skills-bento { grid-template-columns: 1fr; }
-    .large, .medium, .wide { grid-column: span 1; }
-    h1 { min-height: 80px; }
+
+    /* NAVEGACIÓN PRINCIPAL: POSICIÓN SUPERIOR */
+    .nav-island {
+        position: fixed;
+        top: 10px;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 1200px;
+        min-height: 58px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-radius: 22px;
+        z-index: 1000;
+        box-sizing: border-box;
+    }
+
+    .nav-island.scrolled {
+        top: 8px;
+        padding: 7px 10px;
+    }
+
+    /* LOGO */
+    .nav-island .header-logo {
+        flex-shrink: 0;
+        font-size: 1.2rem;
+    }
+
+    /* ENLACES DE NAVEGACIÓN */
+    .nav-links {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 3px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-link {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 0.72rem;
+        padding: 9px 10px;
+        gap: 5px;
+    }
+
+    .nav-link i {
+        font-size: 0.8rem;
+    }
+
+    /* SELECTOR DE IDIOMAS */
+    .nav-island .header-right {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .nav-island .lang-btn-main {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .nav-island .lang-menu {
+        top: 45px;
+        right: 0;
+    }
+
+    /* CONTENIDO RESPONSIVE */
+    .projects-grid,
+    .pricing-grid,
+    .contact-grid,
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card.featured {
+        grid-column: span 1;
+    }
+
+    .skills-bento {
+        grid-template-columns: 1fr;
+    }
+
+    .large,
+    .medium,
+    .wide {
+        grid-column: span 1;
+    }
+
+    h1 {
+        min-height: 80px;
+    }
 }
+
 
 /* AMBIENT GREEN LIGHTING */
 body::before {
