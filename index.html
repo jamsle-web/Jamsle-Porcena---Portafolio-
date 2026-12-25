@@ -455,14 +455,52 @@
         </footer>
     </main>
 
-    <nav class="nav-island fade-up">
-        <a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> <span data-i18n="nav.home">Inicio</span></a>
-        <a href="#sobremi" class="nav-link"><i class="fas fa-user"></i> <span data-i18n="nav.about">Sobre mí</span></a>
-        <a href="#skills" class="nav-link"><i class="fas fa-code"></i> <span data-i18n="nav.skills">Skills</span></a>
-        <a href="#proyectos" class="nav-link"><i class="fas fa-book-open"></i> <span data-i18n="nav.proj">Proyectos</span></a>
-        <a href="#servicios" class="nav-link"><i class="fas fa-briefcase"></i> <span data-i18n="nav.serv">Servicios</span></a>
-        <a href="#contacto" class="nav-link"><i class="fas fa-envelope"></i> <span data-i18n="nav.contact">Contacto</span></a>
-    </nav>
+   <nav class="nav-island fade-up" id="mainHeader">
+
+    <a href="#inicio" class="header-logo">JP</a>
+
+    <div class="nav-links">
+        <a href="#inicio" class="nav-link active">
+            <i class="fas fa-home"></i>
+            <span data-i18n="nav.home">Inicio</span>
+        </a>
+        <a href="#sobremi" class="nav-link">
+            <i class="fas fa-user"></i>
+            <span data-i18n="nav.about">Sobre mí</span>
+        </a>
+        <a href="#skills" class="nav-link">
+            <i class="fas fa-code"></i>
+            <span data-i18n="nav.skills">Skills</span>
+        </a>
+        <a href="#proyectos" class="nav-link">
+            <i class="fas fa-book-open"></i>
+            <span data-i18n="nav.proj">Proyectos</span>
+        </a>
+        <a href="#servicios" class="nav-link">
+            <i class="fas fa-briefcase"></i>
+            <span data-i18n="nav.serv">Servicios</span>
+        </a>
+        <a href="#contacto" class="nav-link">
+            <i class="fas fa-envelope"></i>
+            <span data-i18n="nav.contact">Contacto</span>
+        </a>
+    </div>
+
+    <div class="header-right">
+        <div class="lang-switcher-container">
+            <button class="lang-btn-main" id="langBtn">
+                <i class="fas fa-globe"></i>
+            </button>
+            <div class="lang-menu" id="langMenu">
+                <button class="lang-opt" data-lang="es">Español</button>
+                <button class="lang-opt" data-lang="en">English</button>
+                <button class="lang-opt" data-lang="fr">Français</button>
+                <button class="lang-opt" data-lang="pt">Português</button>
+            </div>
+        </div>
+    </div>
+
+</nav>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
