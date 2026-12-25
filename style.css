@@ -44,13 +44,14 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
 /* ===== PROFESSIONAL PROFILE BADGE ===== */
 
 .loader-profile {
-    width: min(92%, 390px);
+    width: min(92%, 440px);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 16px;
     padding: 20px;
 }
-
 .profile-card {
     position: relative;
     width: 100%;
