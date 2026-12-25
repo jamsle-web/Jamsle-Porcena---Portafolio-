@@ -1,3 +1,4 @@
+
 /* TRADUCCIONES */
 const translations = {
     es: {
@@ -19,6 +20,8 @@ const translations = {
         "proj.devpath.desc": "Plataforma educativa con hoja de ruta para desarrolladores web.", "proj.grooming.desc": "Tienda online premium con diseño elegante y minimalista.",
         "proj.santo.desc": "Rediseño de identidad digital para marca local.", "proj.studyflow.desc": "Aplicación educativa impulsada por IA.",
         "proj.urbano.desc": "Demo premium para cafetería con carrito funcional.", "proj.bk.desc": "Rediseño conceptual de interfaz web.",
+        "proj.pizza.desc": "Landing page para una marca gastronómica, con una presentación digital enfocada en sus productos.",
+        "proj.mannys.desc": "Sitio web gastronómico diseñado para presentar la identidad y la oferta de un restaurante.",
         "serv.title1": "Planes &", "serv.title2": "Servicios", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "Diseño 1 página", "serv.plan1_f2": "Responsive", "serv.plan1_f4": "SEO básica",
         "serv.plan2_name": "Sitio Completo", "serv.plan2_f1": "Hasta 5 páginas", "serv.plan2_f2": "Diseño custom", "serv.plan2_f4": "SEO + Analytics",
         "serv.plan3_name": "Marca + Mkt", "serv.plan3_f1": "Todo el plan Web", "serv.plan3_f2": "Logo + manual", "serv.plan3_f4": "SEO avanzado",
@@ -30,6 +33,7 @@ const translations = {
         "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.skills": "Skills", "nav.proj": "Proyectos", "nav.serv": "Servicios", "nav.contact": "Contacto",
         "lang.fr": "Francés", "lang.pt": "Portugués", "lang.es": "Español", "lang.en": "Inglés", "lang.native": "Nativo", "lang.basic": "Básico", "lang.fluid": "Fluido", "lang.adv": "Avanzado (C1)", "lang.ht": "Creole"
     },
+
     en: {
         "hero.badge": "Available for projects", "hero.greet": "Hi, I'm",
         "hero.desc": "Web designer and digital marketing specialist passionate about transforming ideas into solid digital identities. I combine design, technology and AI to grow your brand.",
@@ -49,6 +53,8 @@ const translations = {
         "proj.devpath.desc": "Educational platform with roadmap for web developers.", "proj.grooming.desc": "Premium online store with elegant and minimalist design.",
         "proj.santo.desc": "Digital identity redesign for a local brand.", "proj.studyflow.desc": "AI-powered educational app.",
         "proj.urbano.desc": "Premium demo for coffee shop with functional cart.", "proj.bk.desc": "Conceptual web interface redesign.",
+        "proj.pizza.desc": "Landing page for a food brand, featuring a digital presentation focused on its products.",
+        "proj.mannys.desc": "Restaurant website designed to showcase the brand identity and food offering.",
         "serv.title1": "Plans &", "serv.title2": "Services", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "1-page design", "serv.plan1_f2": "Responsive", "serv.plan1_f4": "Basic SEO",
         "serv.plan2_name": "Full Website", "serv.plan2_f1": "Up to 5 pages", "serv.plan2_f2": "Custom design", "serv.plan2_f4": "SEO + Analytics",
         "serv.plan3_name": "Brand + Mkt", "serv.plan3_f1": "Everything in Web", "serv.plan3_f2": "Logo + manual", "serv.plan3_f4": "Advanced SEO",
@@ -60,6 +66,7 @@ const translations = {
         "nav.home": "Home", "nav.about": "About me", "nav.skills": "Skills", "nav.proj": "Projects", "nav.serv": "Services", "nav.contact": "Contact",
         "lang.fr": "French", "lang.pt": "Portuguese", "lang.es": "Spanish", "lang.en": "English", "lang.native": "Native", "lang.basic": "Basic", "lang.fluid": "Fluent", "lang.adv": "Advanced (C1)", "lang.ht": "Creole"
     },
+
     fr: {
         "hero.badge": "Disponible", "hero.greet": "Salut, je suis",
         "hero.desc": "Web designer et spécialiste en marketing digital passionné par la transformation d'idées en identités numériques solides.",
@@ -76,6 +83,8 @@ const translations = {
         "time.title1": "Mon", "time.title2": "Parcours", "time.1.title": "Débuts", "time.1.desc": "Premiers projets.", "time.2.title": "Certifs", "time.2.desc": "Design et IA.", "time.3.title": "Marketing", "time.3.desc": "Données.", "time.4.title": "Studio", "time.4.desc": "JamsLab Studio.",
         "proj.title1": "Projets", "proj.title2": "Phare", "proj.filter_all": "Tous", "proj.filter_uiux": "UI/UX", "proj.filter_dev": "Dév", "proj.filter_ecom": "E-commerce",
         "proj.demo": "Voir démo", "proj.aetheris.desc": "Expérience web immersive avec effet verre et animations 3D.", "proj.devpath.desc": "Plateforme éducative pour développeurs.", "proj.grooming.desc": "Boutique premium au design élégant.", "proj.santo.desc": "Refonte d'identité numérique.", "proj.studyflow.desc": "Application éducative IA.", "proj.urbano.desc": "Démo premium pour café.", "proj.bk.desc": "Refonte conceptuelle.",
+        "proj.pizza.desc": "Page d'accueil pour une marque gastronomique, mettant en valeur ses produits.",
+        "proj.mannys.desc": "Site web de restaurant conçu pour présenter son identité et son offre culinaire.",
         "serv.title1": "Forfaits &", "serv.title2": "Services", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "1 page", "serv.plan1_f2": "Responsive", "serv.plan1_f4": "SEO", "serv.plan2_name": "Site Complet", "serv.plan2_f1": "5 pages", "serv.plan2_f2": "Sur mesure", "serv.plan2_f4": "SEO + Analytics", "serv.plan3_name": "Marque + Mkt", "serv.plan3_f1": "Tout le plan Web", "serv.plan3_f2": "Logo", "serv.plan3_f4": "SEO avancé", "serv.btn": "Demander",
         "cta.title1": "Travaillons", "cta.title2": "Ensemble ?", "cta.desc": "Réalisons votre idée.",
         "contact.info_title": "Informations de contact", "contact.info_desc": "Vous pouvez m'écrire par ces moyens ou remplir le formulaire.",
@@ -84,6 +93,7 @@ const translations = {
         "nav.home": "Accueil", "nav.about": "À propos", "nav.skills": "Compétences", "nav.proj": "Projets", "nav.serv": "Services", "nav.contact": "Contact",
         "lang.fr": "Français", "lang.pt": "Portugais", "lang.es": "Espagnol", "lang.en": "Anglais", "lang.native": "Natif", "lang.basic": "Basique", "lang.fluid": "Courant", "lang.adv": "Avancé (C1)", "lang.ht": "Créole"
     },
+
     pt: {
         "hero.badge": "Disponível", "hero.greet": "Olá, sou",
         "hero.desc": "Web designer e especialista em marketing digital apaixonado por transformar ideias em identidades digitais sólidas.",
@@ -100,6 +110,8 @@ const translations = {
         "time.title1": "Minha", "time.title2": "Trajetória", "time.1.title": "Inícios", "time.1.desc": "Primeiros projetos.", "time.2.title": "Certificações", "time.2.desc": "Design e IA.", "time.3.title": "Marketing", "time.3.desc": "Dados.", "time.4.title": "Estúdio", "time.4.desc": "JamsLab Studio.",
         "proj.title1": "Projetos", "proj.title2": "Destaque", "proj.filter_all": "Todos", "proj.filter_uiux": "UI/UX", "proj.filter_dev": "Dev", "proj.filter_ecom": "E-commerce",
         "proj.demo": "Ver demo", "proj.aetheris.desc": "Experiência web imersiva com efeito glass e animações 3D.", "proj.devpath.desc": "Plataforma educacional para desenvolvedores.", "proj.grooming.desc": "Loja online premium com design elegante.", "proj.santo.desc": "Redesign de identidade digital.", "proj.studyflow.desc": "Aplicativo educacional IA.", "proj.urbano.desc": "Demo premium para cafeteria.", "proj.bk.desc": "Redesign conceitual.",
+        "proj.pizza.desc": "Landing page para uma marca gastronômica, com apresentação digital focada em seus produtos.",
+        "proj.mannys.desc": "Site de restaurante desenvolvido para apresentar a identidade da marca e sua oferta gastronômica.",
         "serv.title1": "Planos &", "serv.title2": "Serviços", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "1 página", "serv.plan1_f2": "Responsivo", "serv.plan1_f4": "SEO", "serv.plan2_name": "Site Completo", "serv.plan2_f1": "5 páginas", "serv.plan2_f2": "Custom", "serv.plan2_f4": "SEO + Analytics", "serv.plan3_name": "Marca + Mkt", "serv.plan3_f1": "Tudo do Site", "serv.plan3_f2": "Logo", "serv.plan3_f4": "SEO avançado", "serv.btn": "Solicitar",
         "cta.title1": "Vamos", "cta.title2": "Trabalhar?", "cta.desc": "Realizaremos sua ideia.",
         "contact.info_title": "Informações de contato", "contact.info_desc": "Você pode me escrever por qualquer um destes meios ou preencher o formulário.",
@@ -109,6 +121,7 @@ const translations = {
         "lang.fr": "Francês", "lang.pt": "Português", "lang.es": "Espanhol", "lang.en": "Inglês", "lang.native": "Nativo", "lang.basic": "Básico", "lang.fluid": "Fluente", "lang.adv": "Avançado (C1)", "lang.ht": "Crioulo"
     }
 };
+
 
 /* THREE.JS */
 const canvas = document.querySelector('#webgl-canvas');
