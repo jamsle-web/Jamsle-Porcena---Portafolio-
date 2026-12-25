@@ -280,7 +280,6 @@ document.addEventListener('DOMContentLoaded', () => {
 document.querySelectorAll('.reveal-text').forEach((text) => {
     gsap.from(text, { scrollTrigger: { trigger: text, start: 'top 85%' }, y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' });
 });
-gsap.from('.bento-item', { scrollTrigger: { trigger: '.skills-bento', start: 'top 80%' }, y: 80, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
 gsap.from('.project-card', { scrollTrigger: { trigger: '.projects-grid', start: 'top 85%' }, y: 60, duration: 0.8, stagger: 0.1, ease: 'power3.out' }); 
 gsap.from('.pricing-card', { scrollTrigger: { trigger: '.pricing-grid', start: 'top 85%' }, y: 60, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
 gsap.from('.contact-info, .contact-form', { scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' }, y: 60, opacity: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' });
