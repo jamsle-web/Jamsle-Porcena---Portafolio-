@@ -268,10 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
     tl.to('.loader-text', { opacity: 0, duration: 0.3 })
       .to('.loader', { y: '-100%', duration: 0.8, ease: 'power4.inOut' })
       .from('.hero-panel', { y: 50, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
-      .from('.fade-up', { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, '-=0.6')
-      .from('.nav-island', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4');
+      .from('.fade-up', { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, '-=0.6');
 });
-
 document.querySelectorAll('.reveal-text').forEach((text) => {
     gsap.from(text, { scrollTrigger: { trigger: text, start: 'top 85%' }, y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' });
 });
