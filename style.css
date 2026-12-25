@@ -188,7 +188,7 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
         var(--accent-deep),
         var(--accent-2)
     );
-    transform: translateX(-50%) scaleY(0);
+    transform: translateX(-50%) scaleY(var(--timeline-progress, 0));
     transform-origin: top;
     pointer-events: none;
     z-index: 0;
