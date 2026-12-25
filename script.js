@@ -563,3 +563,34 @@ window.addEventListener('scroll', () => {
         }
     });
 });
+/* ===== PROFILE BADGE — COPY EMAIL ===== */
+
+const copyEmailBtn = document.querySelector('.profile-card__copy');
+
+if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.dataset.copyEmail;
+        const label = copyEmailBtn.querySelector('span');
+
+        if (!email || !label) return;
+
+        try {
+            await navigator.clipboard.writeText(email);
+
+            label.textContent = 'Copied!';
+            copyEmailBtn.classList.add('is-copied');
+
+            window.setTimeout(() => {
+                label.textContent = 'Copy Email';
+                copyEmailBtn.classList.remove('is-copied');
+            }, 1800);
+
+        } catch (error) {
+            label.textContent = 'Copy failed';
+
+            window.setTimeout(() => {
+                label.textContent = 'Copy Email';
+            }, 1800);
+        }
+    });
+}
