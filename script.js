@@ -358,14 +358,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    /* INTRO Y HERO */
-    const intro = gsap.timeline();
+   /* INTRO Y HERO */
+const intro = gsap.timeline();
 
-   intro.to('.profile-card', {
+intro.to('.profile-card', {
     opacity: 0,
     y: -18,
     scale: 0.97,
-    duration: 0.3,
+    duration: 0.35,
     ease: 'power2.in'
 })
 .to('.loader', {
