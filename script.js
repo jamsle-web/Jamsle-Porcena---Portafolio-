@@ -361,7 +361,19 @@ document.addEventListener('DOMContentLoaded', () => {
    /* INTRO Y HERO */
 const intro = gsap.timeline();
 
-intro.to('.profile-card', {
+intro.from('.profile-card', {
+    opacity: 0,
+    y: 24,
+    scale: 0.96,
+    duration: 0.7,
+    ease: 'power3.out'
+})
+.to('.loader-progress span', {
+    scaleX: 1,
+    duration: 4,
+    ease: 'none'
+})
+.to('.profile-card', {
     opacity: 0,
     y: -18,
     scale: 0.97,
