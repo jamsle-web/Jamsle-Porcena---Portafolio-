@@ -279,3 +279,17 @@ body::before {
         );
     opacity: 0.85;
 }
+
+/* GREEN GLASS REFLECTION */
+.glass-panel::before,
+.glass-card::before,
+.nav-island::before,
+.footer-content::before,
+.project-card::before {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(142, 182, 155, 0.28),
+        transparent
+    );
+}
