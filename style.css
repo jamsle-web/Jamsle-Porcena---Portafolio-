@@ -145,18 +145,164 @@ h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line
 .value-card h4 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 8px; }
 .value-card p { font-size: 0.85rem; margin: 0; }
 
-/* TIMELINE */
-.timeline { position: relative; max-width: 800px; margin: 0 auto; }
-.timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--glass-border), transparent); transform: translateX(-50%); }
-.timeline-item { position: relative; width: 50%; padding: 20px 40px; }
-.timeline-item:nth-child(odd) { left: 0; text-align: right; }
-.timeline-item:nth-child(even) { left: 50%; }
-.timeline-item::before { content: ''; position: absolute; top: 25px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-.timeline-item:nth-child(odd)::before { right: -5px; }
-.timeline-item:nth-child(even)::before { left: -5px; }
-.timeline-date { font-family: var(--font-display); font-size: 0.8rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
-.timeline-item h4 { font-family: var(--font-display); font-size: 1.1rem; margin: 5px 0; }
-.timeline-item p { font-size: 0.85rem; margin: 0; }
+
+/* ===== TIMELINE — PREMIUM EXPERIENCE ===== */
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+    isolation: isolate;
+}
+
+/* Línea central */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--glass-border) 8%,
+        var(--glass-border) 92%,
+        transparent
+    );
+    transform: translateX(-50%);
+}
+
+/* Capa de progreso para GSAP */
+.timeline::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        var(--accent),
+        var(--accent-deep),
+        var(--accent-2)
+    );
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Tarjetas */
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 24px 42px;
+    transition:
+        transform 0.45s cubic-bezier(.2, .8, .2, 1),
+        background 0.35s ease;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+/* Nodos */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 31px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg-color);
+    box-shadow:
+        0 0 0 4px rgba(142, 182, 155, 0.10),
+        0 0 14px rgba(142, 182, 155, 0.45);
+    z-index: 2;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.timeline-item:nth-child(odd)::before {
+    right: -5px;
+}
+
+.timeline-item:nth-child(even)::before {
+    left: -5px;
+}
+
+/* Fecha */
+.timeline-date {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* Título */
+.timeline-item h4 {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 5px 0 10px;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+/* Descripciones */
+.timeline-item p {
+    font-size: 0.86rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.timeline-item p + p {
+    margin-top: 12px;
+}
+
+.timeline-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Microinteracciones */
+.timeline-item:hover::before {
+    transform: scale(1.45);
+    background: var(--accent-2);
+    box-shadow:
+        0 0 0 6px rgba(142, 182, 155, 0.12),
+        0 0 22px rgba(142, 182, 155, 0.7);
+}
+
+.timeline-item:hover h4 {
+    color: var(--accent-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-item,
+    .timeline-item::before,
+    .timeline-item h4 {
+        transition: none;
+    }
+}
+
 
 /* PROYECTOS */
 .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; justify-content: center; }
