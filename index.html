@@ -116,76 +116,107 @@
 
     <main class="content-wrapper">
 
-        <!-- HERO -->
-        <section class="hero" id="inicio">
-            <div class="glass-panel hero-panel">
-                <div class="hero-text">
-                    <div class="badge fade-up">
-                        <span class="dot"></span>
-                        <span data-i18n="hero.badge">Disponible para proyectos</span>
-                    </div>
+       
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="glass-panel hero-panel">
 
-                    <h1 class="reveal-text">
-                        <span data-i18n="hero.greet">Hola, soy</span><br>
-                        <span class="highlight" id="typewriter-text"></span>
-                    </h1>
+        <!-- CONTENIDO IZQUIERDO -->
+        <div class="hero-text">
 
-                    <p class="fade-up" data-i18n="hero.desc">Diseñador web y especialista en marketing digital apasionado por transformar ideas en identidades digitales sólidas.</p>
+            <div class="badge fade-up">
+                <span class="dot"></span>
+                <span data-i18n="hero.badge">Disponible para proyectos</span>
+            </div>
 
-                    <div class="hero-actions fade-up">
-                        <a href="#proyectos" class="btn-magnetic">
-                            <i class="fas fa-arrow-right"></i>
-                            <span data-i18n="hero.btn_projects">Ver proyectos</span>
+            <h1 class="reveal-text">
+                <span data-i18n="hero.greet">Hola, soy</span><br>
+                <span class="highlight" id="typewriter-text"></span>
+            </h1>
+
+            <p class="fade-up" data-i18n="hero.desc">
+                Diseñador web y especialista en marketing digital apasionado por transformar ideas en identidades digitales sólidas.
+            </p>
+
+            <div class="hero-actions fade-up">
+
+                <a href="#proyectos" class="btn-magnetic">
+                    <i class="fas fa-arrow-right"></i>
+                    <span data-i18n="hero.btn_projects">Ver proyectos</span>
+                </a>
+
+                <a href="https://wa.me/18099995904" target="_blank" rel="noopener noreferrer" class="btn-glass">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="hero.btn_contact">Hablemos</span>
+                </a>
+
+                <!-- MENÚ DE CV -->
+                <div class="cv-dropdown-container">
+
+                    <button
+                        class="btn-glass"
+                        id="cvBtn"
+                        type="button"
+                        aria-controls="cvMenu"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                    >
+                        <i class="fas fa-download"></i>
+                        <span data-i18n="hero.btn_cv">Descargar CV</span>
+                    </button>
+
+                    <div class="cv-menu" id="cvMenu">
+
+                        <a href="cv-marketing.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
+                            <i class="fas fa-bullhorn"></i>
+                            <span data-i18n="cv.marketing">CV Marketing &amp; Design</span>
                         </a>
 
-                        <a href="https://wa.me/18099995904" target="_blank" rel="noopener noreferrer" class="btn-glass">
-                            <i class="fas fa-paper-plane"></i>
-                            <span data-i18n="hero.btn_contact">Hablemos</span>
+                        <a href="cv-languages.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
+                            <i class="fas fa-language"></i>
+                            <span data-i18n="cv.languages">CV Languages Specialist</span>
                         </a>
 
-                        <div class="cv-dropdown-container">
-                            <button class="btn-glass" id="cvBtn" type="button" aria-controls="cvMenu" aria-expanded="false" aria-haspopup="true">
-                                <i class="fas fa-download"></i>
-                                <span data-i18n="hero.btn_cv">Descargar CV</span>
-                            </button>
+                        <a href="CV_Multilingual_Transcriptionist.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
+                            <i class="fas fa-file-audio"></i>
+                            <span data-i18n="cv.transcriptionist">CV Multilingual Transcriptionist</span>
+                        </a>
 
-                          
-<div class="cv-menu" id="cvMenu">
-    <a href="cv-marketing.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
-        <i class="fas fa-bullhorn"></i>
-        <span data-i18n="cv.marketing">CV Marketing &amp; Design</span>
-    </a>
+                        <a href="CV_Web_Developer_Digital_Marketing.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
+                            <i class="fas fa-code"></i>
+                            <span data-i18n="cv.webdev">CV Web Developer &amp; Digital Marketing</span>
+                        </a>
 
-    <a href="cv-languages.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
-        <i class="fas fa-language"></i>
-        <span data-i18n="cv.languages">CV Languages Specialist</span>
-    </a>
-
-    <a href="CV_Multilingual_Transcriptionist.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
-        <i class="fas fa-file-audio"></i>
-        <span data-i18n="cv.transcriptionist">CV Multilingual Transcriptionist</span>
-    </a>
-
-    <a href="CV_Web_Developer_Digital_Marketing.pdf" target="_blank" rel="noopener noreferrer" class="cv-opt">
-        <i class="fas fa-code"></i>
-        <span data-i18n="cv.webdev">CV Web Developer &amp; Digital Marketing</span>
-    </a>
-</div>
-
-
-                <div class="hero-portrait fade-up">
-                    <div class="portrait-inner">
-                        <img
-                            src="https://i.postimg.cc/SKrgYWmr/Retrato-de-un-202604091107-(1).jpg"
-                            alt="Jamsle Porcena"
-                            loading="eager"
-                            fetchpriority="high"
-                            decoding="async"
-                        >
                     </div>
                 </div>
+                <!-- FIN MENÚ DE CV -->
+
             </div>
-        </section>
+            <!-- FIN HERO ACTIONS -->
+
+        </div>
+        <!-- FIN HERO TEXT -->
+
+
+        <!-- FOTOGRAFÍA DERECHA -->
+        <div class="hero-portrait fade-up">
+            <div class="portrait-inner">
+                <img
+                    src="https://i.postimg.cc/SKrgYWmr/Retrato-de-un-202604091107-(1).jpg"
+                    alt="Jamsle Porcena"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </div>
+        </div>
+        <!-- FIN FOTOGRAFÍA -->
+
+    </div>
+    <!-- FIN HERO PANEL -->
+
+</section>
+<!-- FIN HERO -->
 
         <!-- SOBRE MÍ -->
         <section id="sobremi" style="background: rgba(255,255,255,0.01);">
