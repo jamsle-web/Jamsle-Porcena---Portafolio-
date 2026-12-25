@@ -1,14 +1,23 @@
+
 :root {
-    --bg-color: #050505;
+    --bg-color: #0B1020;
     --text-color: #ffffff;
     --text-muted: #a0a0a0;
-    --accent: #a8b9cc;
-    --accent-2: #c4a8cc;
-    --glass-bg: rgba(255, 255, 255, 0.03);
-    --glass-border: rgba(255, 255, 255, 0.08);
+
+    /* Identidad visual verde */
+    --accent: #8EB69B;
+    --accent-2: #DAF1DE;
+    --accent-deep: #235347;
+    --accent-glow: rgba(35, 83, 71, 0.35);
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.035);
+    --glass-border: rgba(142, 182, 155, 0.14);
+
     --font-display: 'Syne', sans-serif;
     --font-body: 'Inter', sans-serif;
 }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { background-color: var(--bg-color); color: var(--text-color); font-family: var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 body::-webkit-scrollbar { display: none; }
