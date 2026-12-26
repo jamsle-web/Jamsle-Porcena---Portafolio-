@@ -395,9 +395,13 @@ intro.from('.profile-card', {
     /* FADE-UP GENERAL
        Excluimos las tarjetas de Trayectoria para evitar
        conflictos con su animación independiente. */
-    const generalFadeElements = gsap.utils
-        .toArray('.fade-up')
-        .filter(element => !element.closest('#timeline'));
+   const generalFadeElements = gsap.utils
+    .toArray('.fade-up')
+    .filter(element =>
+        !element.closest('#timeline') &&
+        !element.closest('.pricing-grid') &&
+        !element.closest('.contact-grid')
+    );
 
     if (generalFadeElements.length) {
         intro.from(generalFadeElements, {
