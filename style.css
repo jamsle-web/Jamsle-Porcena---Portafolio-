@@ -233,11 +233,21 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
 /* Acciones */
-.profile-card__actions {
+.profile-card__hire,
+.profile-card__copy {
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .profile-card__actions a,
