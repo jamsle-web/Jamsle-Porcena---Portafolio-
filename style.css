@@ -1246,3 +1246,519 @@ body::before {
         transparent
     );
 }
+
+/* =====================================================
+   SERVICIOS Y SOLUCIONES DIGITALES — PREMIUM REDESIGN
+   ===================================================== */
+
+/* Contenedor principal */
+#servicios.services-section {
+    min-height: auto;
+    padding: 120px 5vw;
+    gap: 65px;
+    position: relative;
+}
+
+/* Encabezado */
+#servicios .section-header {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#servicios .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+#servicios .section-eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+}
+
+#servicios .section-header h2 {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.12;
+}
+
+#servicios .section-description {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Encabezados internos */
+#servicios .services-heading,
+#servicios .pricing-heading {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 28px;
+}
+
+#servicios .section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#servicios .services-heading h3,
+#servicios .pricing-heading h3 {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+#servicios .pricing-heading p {
+    max-width: 650px;
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* Catálogo de servicios */
+#servicios .services-grid {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#servicios .service-card {
+    min-width: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 22px;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+#servicios .service-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+#servicios .service-card__number {
+    color: rgba(142, 182, 155, 0.55);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#servicios .service-card__icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: var(--accent-2);
+    background: rgba(35, 83, 71, 0.25);
+    border: 1px solid rgba(142, 182, 155, 0.2);
+    font-size: 1.2rem;
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+#servicios .service-card h4 {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+#servicios .service-card > p {
+    max-width: 100%;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+#servicios .service-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#servicios .service-card__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+#servicios .service-card__list li i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+#servicios .service-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--accent-2);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.3s ease;
+}
+
+#servicios .service-card__link i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* Interacciones */
+@media (hover: hover) {
+    #servicios .service-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(142, 182, 155, 0.48);
+        background: rgba(142, 182, 155, 0.055);
+        box-shadow:
+            0 22px 45px rgba(0, 0, 0, 0.25),
+            0 0 25px rgba(35, 83, 71, 0.12);
+    }
+
+    #servicios .service-card:hover .service-card__icon {
+        transform: translateY(-3px);
+        background: rgba(35, 83, 71, 0.45);
+        box-shadow: 0 0 22px rgba(142, 182, 155, 0.12);
+    }
+
+    #servicios .service-card__link:hover {
+        color: #fff;
+        gap: 13px;
+    }
+
+    #servicios .service-card__link:hover i {
+        transform: translateX(3px);
+    }
+}
+
+/* Paquetes y precios */
+#servicios .pricing-grid {
+    width: 100%;
+    max-width: 1200px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+#servicios .pricing-card {
+    min-width: 0;
+    padding: 32px 28px;
+    gap: 12px;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+#servicios .plan-label {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 25px;
+    padding: 5px 11px;
+    border: 1px solid rgba(142, 182, 155, 0.22);
+    border-radius: 30px;
+    color: var(--accent-2);
+    background: rgba(35, 83, 71, 0.2);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#servicios .pricing-card h3 {
+    margin: 4px 0 0;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+#servicios .plan-description {
+    max-width: 100%;
+    min-height: 48px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.65;
+}
+
+#servicios .plan-price {
+    margin: 8px 0 12px;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    letter-spacing: -1px;
+}
+
+#servicios .pricing-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 0 18px;
+}
+
+#servicios .pricing-card ul li {
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+#servicios .pricing-card ul li i {
+    flex-shrink: 0;
+}
+
+/* Paquete destacado */
+#servicios .pricing-card.featured {
+    border-color: rgba(142, 182, 155, 0.55);
+    background: linear-gradient(
+        145deg,
+        rgba(35, 83, 71, 0.24),
+        rgba(255, 255, 255, 0.025)
+    );
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(35, 83, 71, 0.12);
+}
+
+@media (hover: hover) {
+    #servicios .pricing-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(142, 182, 155, 0.5);
+        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.28);
+    }
+}
+
+/* Nota de precios */
+#servicios .pricing-note {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 15px 18px;
+    border: 1px solid rgba(142, 182, 155, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+/* Proyectos personalizados */
+#servicios .custom-project {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 38px 42px;
+    border-color: rgba(142, 182, 155, 0.25);
+    background: linear-gradient(
+        115deg,
+        rgba(35, 83, 71, 0.2),
+        rgba(255, 255, 255, 0.025)
+    );
+}
+
+#servicios .custom-project__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+#servicios .custom-project__content > div {
+    flex: 1;
+    min-width: 0;
+}
+
+#servicios .custom-project h3 {
+    margin: 0 0 12px;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.25;
+}
+
+#servicios .custom-project p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+#servicios .custom-project__btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 1px solid rgba(142, 182, 155, 0.45);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #A8CDB2, #8EB69B);
+    color: #0B1020;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+#servicios .custom-project__btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(142, 182, 155, 0.2);
+    background: linear-gradient(135deg, #DAF1DE, #A8CDB2);
+}
+
+/* TABLETS */
+@media (max-width: 1024px) {
+    #servicios.services-section {
+        padding: 100px 5vw;
+        gap: 55px;
+    }
+
+    #servicios .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #servicios .pricing-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 10px);
+        justify-self: center;
+    }
+}
+
+/* MÓVILES */
+@media (max-width: 768px) {
+    #servicios.services-section {
+        padding: 90px 6vw;
+        gap: 45px;
+    }
+
+    #servicios .section-header {
+        margin-bottom: 0;
+    }
+
+    #servicios .section-header h2 {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+    }
+
+    #servicios .section-description {
+        font-size: 0.9rem;
+    }
+
+    #servicios .services-grid,
+    #servicios .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #servicios .pricing-card:last-child {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    #servicios .service-card {
+        padding: 25px;
+        gap: 17px;
+    }
+
+    #servicios .pricing-card {
+        padding: 28px 24px;
+    }
+
+    #servicios .plan-description {
+        min-height: auto;
+    }
+
+    #servicios .custom-project {
+        padding: 28px 24px;
+    }
+
+    #servicios .custom-project__content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    #servicios .custom-project__btn {
+        width: 100%;
+    }
+}
+
+/* MÓVILES PEQUEÑOS */
+@media (max-width: 380px) {
+    #servicios.services-section {
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+
+    #servicios .service-card,
+    #servicios .pricing-card {
+        padding: 22px 19px;
+    }
+
+    #servicios .service-card h4 {
+        font-size: 1.15rem;
+    }
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+    #servicios .service-card,
+    #servicios .service-card__icon,
+    #servicios .service-card__link,
+    #servicios .pricing-card,
+    #servicios .custom-project__btn {
+        transition: none !important;
+        transform: none !important;
+    }
+}
