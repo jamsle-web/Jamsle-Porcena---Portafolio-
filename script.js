@@ -1,5 +1,4 @@
 
-
 /* TRADUCCIONES */
 const translations = {
     es: {
@@ -33,10 +32,73 @@ const translations = {
         "proj.pizza.desc": "Landing page para una marca gastronómica, con una presentación digital enfocada en sus productos.",
         "proj.mannys.desc": "Sitio web gastronómico diseñado para presentar la identidad y la oferta de un restaurante.",
 
-        "serv.title1": "Planes &", "serv.title2": "Servicios", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "Diseño 1 página", "serv.plan1_f2": "Responsive", "serv.plan1_f4": "SEO básica",
-        "serv.plan2_name": "Sitio Completo", "serv.plan2_f1": "Hasta 5 páginas", "serv.plan2_f2": "Diseño custom", "serv.plan2_f4": "SEO + Analytics",
-        "serv.plan3_name": "Marca + Mkt", "serv.plan3_f1": "Todo el plan Web", "serv.plan3_f2": "Logo + manual", "serv.plan3_f4": "SEO avanzado",
+        /* SERVICIOS */
+        "serv.eyebrow": "SOLUCIONES PROFESIONALES",
+        "serv.title1": "Servicios y",
+        "serv.title2": "soluciones digitales",
+        "serv.intro": "Diseño y desarrollo soluciones digitales que ayudan a marcas y negocios a construir una presencia profesional, conectar con sus clientes y crecer.",
+
+        "serv.catalog_label": "LO QUE PUEDO HACER POR TU PROYECTO",
+        "serv.catalog_title": "Servicios profesionales",
+
+        "serv.web_title": "Desarrollo web",
+        "serv.web_desc": "Sitios web modernos, responsivos y funcionales diseñados para presentar tu negocio y convertir visitantes en clientes.",
+        "serv.web_item1": "Landing pages y sitios corporativos",
+        "serv.web_item2": "Webs para restaurantes y negocios",
+        "serv.web_item3": "Tiendas online y diseño responsive",
+
+        "serv.uiux_title": "Diseño UI/UX",
+        "serv.uiux_desc": "Interfaces digitales intuitivas y atractivas que equilibran estética, funcionalidad y experiencia de usuario.",
+        "serv.uiux_item1": "Diseño de interfaces web",
+        "serv.uiux_item2": "Wireframes y prototipos",
+        "serv.uiux_item3": "Sistemas visuales y componentes",
+
+        "serv.brand_title": "Identidad visual",
+        "serv.brand_desc": "Una identidad coherente y profesional para comunicar la personalidad de tu marca y diferenciarla.",
+        "serv.brand_item1": "Diseño de logotipos",
+        "serv.brand_item2": "Paletas de color y tipografías",
+        "serv.brand_item3": "Guías básicas de identidad visual",
+
+        "serv.marketing_title": "Marketing digital",
+        "serv.marketing_desc": "Recursos y estrategias digitales para fortalecer tu presencia online y mejorar la comunicación de tu negocio.",
+        "serv.marketing_item1": "Estrategia de presencia digital",
+        "serv.marketing_item2": "Diseño de materiales promocionales",
+        "serv.marketing_item3": "Email marketing y contenido",
+
+        "serv.service_btn": "Consultar servicio",
+
+        "serv.pricing_label": "OPCIONES PARA COMENZAR",
+        "serv.pricing_title": "Paquetes de desarrollo",
+        "serv.pricing_desc": "Opciones de referencia para proyectos con necesidades y alcances diferentes.",
+
+        "serv.plan1_label": "PLAN INICIAL",
+        "serv.plan1_name": "Landing Page",
+        "serv.plan1_desc": "Para presentar un producto, servicio o negocio con una página profesional.",
+        "serv.plan1_f1": "Diseño de 1 página",
+        "serv.plan1_f2": "Diseño responsive",
+        "serv.plan1_f4": "SEO básico",
+
+        "serv.popular": "MÁS COMPLETO",
+        "serv.plan2_name": "Sitio Web Completo",
+        "serv.plan2_desc": "Para negocios que necesitan una presencia digital más completa y estructurada.",
+        "serv.plan2_f1": "Hasta 5 páginas",
+        "serv.plan2_f2": "Diseño personalizado",
+        "serv.plan2_f4": "SEO + Analytics",
+
+        "serv.plan3_label": "SOLUCIÓN INTEGRAL",
+        "serv.plan3_name": "Marca + Marketing",
+        "serv.plan3_desc": "Para marcas que buscan combinar presencia web, identidad visual y marketing.",
+        "serv.plan3_f1": "Todo el plan Web",
+        "serv.plan3_f2": "Logo + manual",
+        "serv.plan3_f4": "SEO avanzado",
+
         "serv.btn": "Solicitar",
+        "serv.pricing_note": "Los precios indicados son referencias iniciales. El presupuesto final depende del alcance, las funcionalidades y los requisitos de cada proyecto.",
+
+        "serv.custom_label": "¿TIENES UNA IDEA DIFERENTE?",
+        "serv.custom_title": "Construyamos una solución a tu medida.",
+        "serv.custom_desc": "Si necesitas combinar varios servicios o desarrollar funcionalidades específicas, podemos definir una propuesta adaptada a los objetivos y necesidades de tu proyecto.",
+        "serv.custom_btn": "Hablemos de tu proyecto",
 
         "cta.title1": "¿Trabajamos", "cta.title2": "Juntos?", "cta.desc": "Cuéntame tu idea y la hacemos realidad.",
         "contact.info_title": "Información de contacto", "contact.info_desc": "Puedes escribirme por cualquiera de estos medios o llenar el formulario.",
@@ -68,7 +130,7 @@ const translations = {
         "skills.design": "Design", "skills.uiux_desc": "Visual systems, prototyping and optimized landing pages.",
         "skills.tools": "Tools", "skills.tools_desc": "Figma, VS Code, WordPress, Webflow, Git.", "skills.workflow": "Workflow", "skills.spec_title": "Specialties & Tools", "skills.ai": "AI & Editing",
 
-        "values.title1": "How", "values.title2": "I Work", "values.comm_title": "Clear communication", "values.comm_desc": "I explain every decision.", "values.res_title": "Results", "values.res_desc": "More conversions and sales.", "values.del_title": "On-time delivery", "values.del_desc": "Deadlines met.", "values.det_title": "Detail", "values.det_desc": "The difference is in the details.",
+        "values.title1": "How", "values.title2": "I Work", "values.comm_title": "Clear communication", "values.comm_desc": "I explain every decision.", "values.res_title": "Results", "values.res_desc": "More conversions and sales.", "values.del_title": "On-time delivery", "values.del_desc": "Deadlines met.", "values.det_title": "Attention to detail", "values.det_desc": "The difference is in the details.",
 
         "time.title1": "My", "time.title2": "Journey", "time.1.title": "Beginnings", "time.1.desc": "First freelance projects.", "time.2.title": "Certifications", "time.2.desc": "Design and AI.", "time.3.title": "Marketing", "time.3.desc": "Data and strategy.", "time.4.title": "Studio", "time.4.desc": "JamsLab Studio.",
 
@@ -80,10 +142,73 @@ const translations = {
         "proj.pizza.desc": "Landing page for a food brand, featuring a digital presentation focused on its products.",
         "proj.mannys.desc": "Restaurant website designed to showcase the brand identity and food offering.",
 
-        "serv.title1": "Plans &", "serv.title2": "Services", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "1-page design", "serv.plan1_f2": "Responsive", "serv.plan1_f4": "Basic SEO",
-        "serv.plan2_name": "Full Website", "serv.plan2_f1": "Up to 5 pages", "serv.plan2_f2": "Custom design", "serv.plan2_f4": "SEO + Analytics",
-        "serv.plan3_name": "Brand + Mkt", "serv.plan3_f1": "Everything in Web", "serv.plan3_f2": "Logo + manual", "serv.plan3_f4": "Advanced SEO",
-        "serv.btn": "Request",
+        /* SERVICES */
+        "serv.eyebrow": "PROFESSIONAL SOLUTIONS",
+        "serv.title1": "Services &",
+        "serv.title2": "digital solutions",
+        "serv.intro": "I design and develop digital solutions that help brands and businesses build a professional online presence, connect with their customers and grow.",
+
+        "serv.catalog_label": "WHAT I CAN DO FOR YOUR PROJECT",
+        "serv.catalog_title": "Professional services",
+
+        "serv.web_title": "Web development",
+        "serv.web_desc": "Modern, responsive and functional websites designed to showcase your business and turn visitors into customers.",
+        "serv.web_item1": "Landing pages and corporate websites",
+        "serv.web_item2": "Websites for restaurants and businesses",
+        "serv.web_item3": "Online stores and responsive design",
+
+        "serv.uiux_title": "UI/UX design",
+        "serv.uiux_desc": "Intuitive and engaging digital interfaces that balance aesthetics, functionality and user experience.",
+        "serv.uiux_item1": "Web interface design",
+        "serv.uiux_item2": "Wireframes and prototypes",
+        "serv.uiux_item3": "Visual systems and components",
+
+        "serv.brand_title": "Visual identity",
+        "serv.brand_desc": "A consistent and professional identity that communicates your brand's personality and sets it apart.",
+        "serv.brand_item1": "Logo design",
+        "serv.brand_item2": "Color palettes and typography",
+        "serv.brand_item3": "Basic visual identity guidelines",
+
+        "serv.marketing_title": "Digital marketing",
+        "serv.marketing_desc": "Digital resources and strategies to strengthen your online presence and improve your business communication.",
+        "serv.marketing_item1": "Digital presence strategy",
+        "serv.marketing_item2": "Promotional material design",
+        "serv.marketing_item3": "Email marketing and content",
+
+        "serv.service_btn": "Explore this service",
+
+        "serv.pricing_label": "OPTIONS TO GET STARTED",
+        "serv.pricing_title": "Development packages",
+        "serv.pricing_desc": "Starting-point options for projects with different needs and scopes.",
+
+        "serv.plan1_label": "STARTER PLAN",
+        "serv.plan1_name": "Landing Page",
+        "serv.plan1_desc": "For showcasing a product, service or business with a professional single-page website.",
+        "serv.plan1_f1": "One-page design",
+        "serv.plan1_f2": "Responsive design",
+        "serv.plan1_f4": "Basic SEO",
+
+        "serv.popular": "MOST COMPLETE",
+        "serv.plan2_name": "Complete Website",
+        "serv.plan2_desc": "For businesses that need a more complete and well-structured online presence.",
+        "serv.plan2_f1": "Up to 5 pages",
+        "serv.plan2_f2": "Custom design",
+        "serv.plan2_f4": "SEO + Analytics",
+
+        "serv.plan3_label": "ALL-IN-ONE SOLUTION",
+        "serv.plan3_name": "Brand + Marketing",
+        "serv.plan3_desc": "For brands looking to combine a website, visual identity and marketing.",
+        "serv.plan3_f1": "Everything in the Web plan",
+        "serv.plan3_f2": "Logo + brand guidelines",
+        "serv.plan3_f4": "Advanced SEO",
+
+        "serv.btn": "Request a quote",
+        "serv.pricing_note": "The listed prices are starting estimates. The final quote depends on the scope, features and requirements of each project.",
+
+        "serv.custom_label": "HAVE A DIFFERENT IDEA?",
+        "serv.custom_title": "Let's build a solution tailored to your needs.",
+        "serv.custom_desc": "If you need to combine several services or develop specific features, we can define a proposal tailored to your project's goals and requirements.",
+        "serv.custom_btn": "Let's discuss your project",
 
         "cta.title1": "Shall we", "cta.title2": "Work Together?", "cta.desc": "Tell me your idea and we'll make it happen.",
         "contact.info_title": "Contact information", "contact.info_desc": "You can write to me through any of these means or fill out the form.",
@@ -115,16 +240,82 @@ const translations = {
         "skills.design": "Design", "skills.uiux_desc": "Systèmes visuels et prototypage.",
         "skills.tools": "Outils", "skills.tools_desc": "Figma, VS Code, WordPress.", "skills.workflow": "Workflow", "skills.spec_title": "Spécialités", "skills.ai": "IA",
 
-        "values.title1": "Comment", "values.title2": "Je Travaille", "values.comm_title": "Communication", "values.comm_desc": "J'explique chaque décision.", "values.res_title": "Résultats", "values.res_desc": "Plus de conversions.", "values.del_title": "Ponctualité", "values.del_desc": "Délais respectés.", "values.det_title": "Détail", "values.det_desc": "La différence est dans les détails.",
+        "values.title1": "Comment", "values.title2": "Je Travaille", "values.comm_title": "Communication claire", "values.comm_desc": "J'explique chaque décision.", "values.res_title": "Résultats", "values.res_desc": "Plus de conversions.", "values.del_title": "Ponctualité", "values.del_desc": "Délais respectés.", "values.det_title": "Sens du détail", "values.det_desc": "La différence se trouve dans les détails.",
 
         "time.title1": "Mon", "time.title2": "Parcours", "time.1.title": "Débuts", "time.1.desc": "Premiers projets.", "time.2.title": "Certifs", "time.2.desc": "Design et IA.", "time.3.title": "Marketing", "time.3.desc": "Données.", "time.4.title": "Studio", "time.4.desc": "JamsLab Studio.",
 
-        "proj.title1": "Projets", "proj.title2": "Phare", "proj.filter_all": "Tous", "proj.filter_uiux": "UI/UX", "proj.filter_dev": "Dév", "proj.filter_ecom": "E-commerce",
-        "proj.demo": "Voir démo", "proj.aetheris.desc": "Expérience web immersive avec effet verre et animations 3D.", "proj.devpath.desc": "Plateforme éducative pour développeurs.", "proj.grooming.desc": "Boutique premium au design élégant.", "proj.santo.desc": "Refonte d'identité numérique.", "proj.studyflow.desc": "Application éducative IA.", "proj.urbano.desc": "Démo premium pour café.", "proj.bk.desc": "Refonte conceptuelle.",
+        "proj.title1": "Projets", "proj.title2": "Phare", "proj.filter_all": "Tous", "proj.filter_uiux": "UI/UX", "proj.filter_dev": "Développement", "proj.filter_ecom": "E-commerce",
+        "proj.demo": "Voir la démo", "proj.aetheris.desc": "Expérience web immersive avec effet verre et animations 3D.", "proj.devpath.desc": "Plateforme éducative pour développeurs.", "proj.grooming.desc": "Boutique premium au design élégant.", "proj.santo.desc": "Refonte d'identité numérique.", "proj.studyflow.desc": "Application éducative basée sur l'IA.", "proj.urbano.desc": "Démo premium pour café.", "proj.bk.desc": "Refonte conceptuelle.",
         "proj.pizza.desc": "Page d'accueil pour une marque gastronomique, mettant en valeur ses produits.",
         "proj.mannys.desc": "Site web de restaurant conçu pour présenter son identité et son offre culinaire.",
 
-        "serv.title1": "Forfaits &", "serv.title2": "Services", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "1 page", "serv.plan1_f2": "Responsive", "serv.plan1_f4": "SEO", "serv.plan2_name": "Site Complet", "serv.plan2_f1": "5 pages", "serv.plan2_f2": "Sur mesure", "serv.plan2_f4": "SEO + Analytics", "serv.plan3_name": "Marque + Mkt", "serv.plan3_f1": "Tout le plan Web", "serv.plan3_f2": "Logo", "serv.plan3_f4": "SEO avancé", "serv.btn": "Demander",
+        /* SERVICES */
+        "serv.eyebrow": "SOLUTIONS PROFESSIONNELLES",
+        "serv.title1": "Services et",
+        "serv.title2": "solutions numériques",
+        "serv.intro": "Je conçois et développe des solutions numériques qui aident les marques et les entreprises à établir une présence professionnelle en ligne, à communiquer avec leurs clients et à se développer.",
+
+        "serv.catalog_label": "CE QUE JE PEUX FAIRE POUR VOTRE PROJET",
+        "serv.catalog_title": "Services professionnels",
+
+        "serv.web_title": "Développement web",
+        "serv.web_desc": "Des sites web modernes, adaptatifs et fonctionnels, conçus pour présenter votre activité et transformer les visiteurs en clients.",
+        "serv.web_item1": "Pages d'atterrissage et sites institutionnels",
+        "serv.web_item2": "Sites web pour restaurants et entreprises",
+        "serv.web_item3": "Boutiques en ligne et design responsive",
+
+        "serv.uiux_title": "Design UI/UX",
+        "serv.uiux_desc": "Des interfaces numériques intuitives et attrayantes qui allient esthétique, fonctionnalité et expérience utilisateur.",
+        "serv.uiux_item1": "Conception d'interfaces web",
+        "serv.uiux_item2": "Wireframes et prototypes",
+        "serv.uiux_item3": "Systèmes visuels et composants",
+
+        "serv.brand_title": "Identité visuelle",
+        "serv.brand_desc": "Une identité cohérente et professionnelle qui exprime la personnalité de votre marque et la distingue des autres.",
+        "serv.brand_item1": "Création de logos",
+        "serv.brand_item2": "Palettes de couleurs et typographies",
+        "serv.brand_item3": "Guides de base d'identité visuelle",
+
+        "serv.marketing_title": "Marketing digital",
+        "serv.marketing_desc": "Des ressources et des stratégies numériques pour renforcer votre présence en ligne et améliorer la communication de votre entreprise.",
+        "serv.marketing_item1": "Stratégie de présence numérique",
+        "serv.marketing_item2": "Création de supports promotionnels",
+        "serv.marketing_item3": "Marketing par e-mail et contenu",
+
+        "serv.service_btn": "Découvrir ce service",
+
+        "serv.pricing_label": "OPTIONS POUR COMMENCER",
+        "serv.pricing_title": "Forfaits de développement",
+        "serv.pricing_desc": "Des formules indicatives pour des projets aux besoins et aux périmètres différents.",
+
+        "serv.plan1_label": "FORMULE DE DÉPART",
+        "serv.plan1_name": "Landing Page",
+        "serv.plan1_desc": "Pour présenter un produit, un service ou une entreprise sur une page professionnelle.",
+        "serv.plan1_f1": "Conception d'une page",
+        "serv.plan1_f2": "Design responsive",
+        "serv.plan1_f4": "Référencement SEO de base",
+
+        "serv.popular": "LA PLUS COMPLÈTE",
+        "serv.plan2_name": "Site web complet",
+        "serv.plan2_desc": "Pour les entreprises qui ont besoin d'une présence numérique plus complète et structurée.",
+        "serv.plan2_f1": "Jusqu'à 5 pages",
+        "serv.plan2_f2": "Design personnalisé",
+        "serv.plan2_f4": "SEO + Analytics",
+
+        "serv.plan3_label": "SOLUTION COMPLÈTE",
+        "serv.plan3_name": "Marque + Marketing",
+        "serv.plan3_desc": "Pour les marques qui souhaitent associer site web, identité visuelle et marketing.",
+        "serv.plan3_f1": "Tout le contenu du forfait Web",
+        "serv.plan3_f2": "Logo + charte graphique",
+        "serv.plan3_f4": "Référencement SEO avancé",
+
+        "serv.btn": "Demander un devis",
+        "serv.pricing_note": "Les prix indiqués sont des estimations de départ. Le devis final dépend du périmètre, des fonctionnalités et des exigences de chaque projet.",
+
+        "serv.custom_label": "VOUS AVEZ UNE AUTRE IDÉE ?",
+        "serv.custom_title": "Construisons une solution sur mesure.",
+        "serv.custom_desc": "Si vous souhaitez combiner plusieurs services ou développer des fonctionnalités spécifiques, nous pouvons définir une proposition adaptée aux objectifs et aux besoins de votre projet.",
+        "serv.custom_btn": "Parlons de votre projet",
 
         "cta.title1": "Travaillons", "cta.title2": "Ensemble ?", "cta.desc": "Réalisons votre idée.",
         "contact.info_title": "Informations de contact", "contact.info_desc": "Vous pouvez m'écrire par ces moyens ou remplir le formulaire.",
@@ -156,16 +347,82 @@ const translations = {
         "skills.design": "Design", "skills.uiux_desc": "Sistemas visuais e prototipagem.",
         "skills.tools": "Ferramentas", "skills.tools_desc": "Figma, VS Code, WordPress.", "skills.workflow": "Workflow", "skills.spec_title": "Especialidades", "skills.ai": "IA",
 
-        "values.title1": "Como", "values.title2": "Trabalho", "values.comm_title": "Comunicação", "values.comm_desc": "Explico cada decisão.", "values.res_title": "Resultados", "values.res_desc": "Mais conversões.", "values.del_title": "Pontualidade", "values.del_desc": "Prazos cumpridos.", "values.det_title": "Detalhe", "values.det_desc": "A diferença está nos detalhes.",
+        "values.title1": "Como", "values.title2": "Trabalho", "values.comm_title": "Comunicação clara", "values.comm_desc": "Explico cada decisão.", "values.res_title": "Resultados", "values.res_desc": "Mais conversões.", "values.del_title": "Pontualidade", "values.del_desc": "Prazos cumpridos.", "values.det_title": "Atenção aos detalhes", "values.det_desc": "A diferença está nos detalhes.",
 
         "time.title1": "Minha", "time.title2": "Trajetória", "time.1.title": "Inícios", "time.1.desc": "Primeiros projetos.", "time.2.title": "Certificações", "time.2.desc": "Design e IA.", "time.3.title": "Marketing", "time.3.desc": "Dados.", "time.4.title": "Estúdio", "time.4.desc": "JamsLab Studio.",
 
-        "proj.title1": "Projetos", "proj.title2": "Destaque", "proj.filter_all": "Todos", "proj.filter_uiux": "UI/UX", "proj.filter_dev": "Dev", "proj.filter_ecom": "E-commerce",
-        "proj.demo": "Ver demo", "proj.aetheris.desc": "Experiência web imersiva com efeito glass e animações 3D.", "proj.devpath.desc": "Plataforma educacional para desenvolvedores.", "proj.grooming.desc": "Loja online premium com design elegante.", "proj.santo.desc": "Redesign de identidade digital.", "proj.studyflow.desc": "Aplicativo educacional IA.", "proj.urbano.desc": "Demo premium para cafeteria.", "proj.bk.desc": "Redesign conceitual.",
+        "proj.title1": "Projetos", "proj.title2": "Destaque", "proj.filter_all": "Todos", "proj.filter_uiux": "UI/UX", "proj.filter_dev": "Desenvolvimento", "proj.filter_ecom": "E-commerce",
+        "proj.demo": "Ver demo", "proj.aetheris.desc": "Experiência web imersiva com efeito glass e animações 3D.", "proj.devpath.desc": "Plataforma educacional para desenvolvedores.", "proj.grooming.desc": "Loja online premium com design elegante.", "proj.santo.desc": "Redesign de identidade digital.", "proj.studyflow.desc": "Aplicativo educacional com IA.", "proj.urbano.desc": "Demo premium para cafeteria.", "proj.bk.desc": "Redesign conceitual.",
         "proj.pizza.desc": "Landing page para uma marca gastronômica, com apresentação digital focada em seus produtos.",
         "proj.mannys.desc": "Site de restaurante desenvolvido para apresentar a identidade da marca e sua oferta gastronômica.",
 
-        "serv.title1": "Planos &", "serv.title2": "Serviços", "serv.plan1_name": "Landing Page", "serv.plan1_f1": "1 página", "serv.plan1_f2": "Responsivo", "serv.plan1_f4": "SEO", "serv.plan2_name": "Site Completo", "serv.plan2_f1": "5 páginas", "serv.plan2_f2": "Custom", "serv.plan2_f4": "SEO + Analytics", "serv.plan3_name": "Marca + Mkt", "serv.plan3_f1": "Tudo do Site", "serv.plan3_f2": "Logo", "serv.plan3_f4": "SEO avançado", "serv.btn": "Solicitar",
+        /* SERVIÇOS */
+        "serv.eyebrow": "SOLUÇÕES PROFISSIONAIS",
+        "serv.title1": "Serviços e",
+        "serv.title2": "soluções digitais",
+        "serv.intro": "Desenvolvo soluções digitais que ajudam marcas e empresas a construir uma presença profissional, conectar-se com seus clientes e crescer.",
+
+        "serv.catalog_label": "O QUE POSSO FAZER PELO SEU PROJETO",
+        "serv.catalog_title": "Serviços profissionais",
+
+        "serv.web_title": "Desenvolvimento web",
+        "serv.web_desc": "Sites modernos, responsivos e funcionais, desenvolvidos para apresentar seu negócio e transformar visitantes em clientes.",
+        "serv.web_item1": "Landing pages e sites institucionais",
+        "serv.web_item2": "Sites para restaurantes e empresas",
+        "serv.web_item3": "Lojas virtuais e design responsivo",
+
+        "serv.uiux_title": "Design UI/UX",
+        "serv.uiux_desc": "Interfaces digitais intuitivas e atraentes que equilibram estética, funcionalidade e experiência do usuário.",
+        "serv.uiux_item1": "Design de interfaces web",
+        "serv.uiux_item2": "Wireframes e protótipos",
+        "serv.uiux_item3": "Sistemas visuais e componentes",
+
+        "serv.brand_title": "Identidade visual",
+        "serv.brand_desc": "Uma identidade consistente e profissional para comunicar a personalidade da sua marca e diferenciá-la.",
+        "serv.brand_item1": "Design de logotipos",
+        "serv.brand_item2": "Paletas de cores e tipografia",
+        "serv.brand_item3": "Guias básicos de identidade visual",
+
+        "serv.marketing_title": "Marketing digital",
+        "serv.marketing_desc": "Recursos e estratégias digitais para fortalecer sua presença online e melhorar a comunicação do seu negócio.",
+        "serv.marketing_item1": "Estratégia de presença digital",
+        "serv.marketing_item2": "Design de materiais promocionais",
+        "serv.marketing_item3": "E-mail marketing e conteúdo",
+
+        "serv.service_btn": "Consultar serviço",
+
+        "serv.pricing_label": "OPÇÕES PARA COMEÇAR",
+        "serv.pricing_title": "Pacotes de desenvolvimento",
+        "serv.pricing_desc": "Opções de referência para projetos com diferentes necessidades e escopos.",
+
+        "serv.plan1_label": "PLANO INICIAL",
+        "serv.plan1_name": "Landing Page",
+        "serv.plan1_desc": "Para apresentar um produto, serviço ou negócio com uma página profissional.",
+        "serv.plan1_f1": "Design de uma página",
+        "serv.plan1_f2": "Design responsivo",
+        "serv.plan1_f4": "SEO básico",
+
+        "serv.popular": "MAIS COMPLETO",
+        "serv.plan2_name": "Site completo",
+        "serv.plan2_desc": "Para empresas que precisam de uma presença digital mais completa e estruturada.",
+        "serv.plan2_f1": "Até 5 páginas",
+        "serv.plan2_f2": "Design personalizado",
+        "serv.plan2_f4": "SEO + Analytics",
+
+        "serv.plan3_label": "SOLUÇÃO INTEGRAL",
+        "serv.plan3_name": "Marca + Marketing",
+        "serv.plan3_desc": "Para marcas que desejam combinar presença na web, identidade visual e marketing.",
+        "serv.plan3_f1": "Tudo do pacote Web",
+        "serv.plan3_f2": "Logotipo + manual da marca",
+        "serv.plan3_f4": "SEO avançado",
+
+        "serv.btn": "Solicitar orçamento",
+        "serv.pricing_note": "Os preços indicados são valores iniciais de referência. O orçamento final depende do escopo, das funcionalidades e dos requisitos de cada projeto.",
+
+        "serv.custom_label": "TEM UMA IDEIA DIFERENTE?",
+        "serv.custom_title": "Vamos construir uma solução sob medida.",
+        "serv.custom_desc": "Se você precisa combinar vários serviços ou desenvolver funcionalidades específicas, podemos definir uma proposta adaptada aos objetivos e às necessidades do seu projeto.",
+        "serv.custom_btn": "Vamos conversar sobre seu projeto",
 
         "cta.title1": "Vamos", "cta.title2": "Trabalhar?", "cta.desc": "Realizaremos sua ideia.",
         "contact.info_title": "Informações de contato", "contact.info_desc": "Você pode me escrever por qualquer um destes meios ou preencher o formulário.",
