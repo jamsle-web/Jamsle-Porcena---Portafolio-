@@ -861,3 +861,6 @@
     display: none;
   }
 }
+.jp-badge-container .lanyard-3d {
+  transform: translateY(-18px);
+}
