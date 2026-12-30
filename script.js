@@ -648,27 +648,28 @@ intro.from('.profile-card', {
     duration: 1,
     ease: 'power3.out'
 }, '-=0.5');
+    
+/* FADE-UP GENERAL
+   Excluimos las tarjetas de Trayectoria para evitar
+   conflictos con su animación independiente. */
 
-    /* FADE-UP GENERAL
-       Excluimos las tarjetas de Trayectoria para evitar
-       conflictos con su animación independiente. */
-   const generalFadeElements = gsap.utils
+const generalFadeElements = gsap.utils
     .toArray('.fade-up')
-   .filter(element =>
-    !element.closest('#timeline') &&
-    !element.closest('.pricing-grid') &&
-    !element.closest('.contact-grid') &&
-);
+    .filter(element =>
+        !element.closest('#timeline') &&
+        !element.closest('.pricing-grid') &&
+        !element.closest('.contact-grid')
+    );
 
-    if (generalFadeElements.length) {
-        intro.from(generalFadeElements, {
-            y: 30,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.08,
-            ease: 'power3.out'
-        }, '-=0.6');
-    }
+if (generalFadeElements.length) {
+    intro.from(generalFadeElements, {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out'
+    }, '-=0.6');
+}
 
     /* TÍTULOS REVEAL */
     gsap.utils.toArray('.reveal-text').forEach((element) => {
