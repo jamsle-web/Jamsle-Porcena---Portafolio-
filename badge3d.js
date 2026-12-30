@@ -184,7 +184,7 @@
       stopAutoRotation();
 
       isFlipped = !isFlipped;
-      targetY += isFlipped ? 180 : 180;
+      targetY += 180;
 
       flipButton?.classList.toggle("active", isFlipped);
       flipButton?.setAttribute(
