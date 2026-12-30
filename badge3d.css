@@ -290,8 +290,10 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 14px;
+  transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  isolation: isolate;
   box-shadow:
     0 6px 16px rgba(0,0,0,.55),
     inset 0 0 0 1px rgba(143,209,168,.22);
