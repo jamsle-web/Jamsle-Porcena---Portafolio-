@@ -105,14 +105,26 @@ body::before {
 }
 
 
+
 .connect-card::after {
     content: "";
     position: absolute;
+    z-index: -1;
     top: 0;
-    left: 12%;
-    width: 76%;
+    left: 8%;
+    width: 84%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--jp-mint), transparent);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(218, 241, 222, 0.55),
+        rgba(142, 182, 155, 0.25),
+        transparent
+    );
+
+    box-shadow: 0 0 18px rgba(142, 182, 155, 0.18);
+    pointer-events: none;
 }
 
 .connect-status {
