@@ -55,6 +55,7 @@ body::before {
     padding: 55px 20px;
 }
 
+
 .connect-card {
     position: relative;
     isolation: isolate;
@@ -63,18 +64,22 @@ body::before {
     padding: 42px 38px 27px;
     overflow: hidden;
     text-align: center;
-    border: 1px solid var(--jp-border);
-    border-radius: 30px;
-    background:
-        linear-gradient(145deg, rgba(255,255,255,.055), transparent 38%),
-        rgba(12,21,31,.9);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
+
+    background: rgba(255, 255, 255, 0.035);
+
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    border: 1px solid rgba(142, 182, 155, 0.14);
+    border-radius: 24px;
+
     box-shadow:
-        0 35px 100px rgba(0,0,0,.48),
-        inset 0 1px 0 rgba(255,255,255,.07);
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.03);
+
     animation: jp-card-enter .8s cubic-bezier(.2,.8,.2,1) both;
 }
+
 
 .connect-card::before {
     content: "";
