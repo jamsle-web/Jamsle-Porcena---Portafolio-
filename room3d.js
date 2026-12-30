@@ -1,7 +1,7 @@
 
 /* ==========================================
-   JAMSLE PORCENA — DEVELOPER STUDIO
-   Three.js · Cinematic Room · Emerald Edition
+   JAMSLE PORCENA — CINEMATIC DEVELOPER STUDIO
+   Three.js · Dark Premium · Emerald Edition
    ========================================== */
 
 (() => {
@@ -11,16 +11,18 @@
 
     if (!canvas || !window.THREE) return;
 
-    // ------------------------------------------
-    // CONFIGURACIÓN
-    // ------------------------------------------
-
     const THREE = window.THREE;
 
+    // ==========================================
+    // CONFIGURACIÓN GENERAL
+    // ==========================================
+
     const scene = new THREE.Scene();
+    scene.background = null;
+    scene.fog = new THREE.FogExp2(0x050608, 0.035);
 
     const camera = new THREE.PerspectiveCamera(
-        42,
+        43,
         window.innerWidth / window.innerHeight,
         0.1,
         100
@@ -34,80 +36,88 @@
     });
 
     renderer.setSize(window.innerWidth, window.innerHeight);
-
-    renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 1.5)
-    );
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 0.72;
 
-    // ------------------------------------------
+    // ==========================================
     // MATERIALES
-    // ------------------------------------------
+    // ==========================================
 
     const materials = {
         wall: new THREE.MeshStandardMaterial({
-            color: 0x111a20,
-            roughness: 0.92
+            color: 0x080a0c,
+            roughness: 0.98
         }),
 
         floor: new THREE.MeshStandardMaterial({
-            color: 0x101a20,
-            roughness: 0.72,
-            metalness: 0.12
+            color: 0x07090b,
+            roughness: 0.95
         }),
 
-        desk: new THREE.MeshStandardMaterial({
-            color: 0x26352f,
-            roughness: 0.4,
-            metalness: 0.25
+        wood: new THREE.MeshStandardMaterial({
+            color: 0x171c1a,
+            roughness: 0.78
         }),
 
         black: new THREE.MeshStandardMaterial({
-            color: 0x080d11,
-            roughness: 0.35,
-            metalness: 0.45
+            color: 0x050607,
+            roughness: 0.58,
+            metalness: 0.2
+        }),
+
+        metal: new THREE.MeshStandardMaterial({
+            color: 0x303a38,
+            roughness: 0.42,
+            metalness: 0.72
         }),
 
         emerald: new THREE.MeshStandardMaterial({
-            color: 0x235347,
-            roughness: 0.38,
-            metalness: 0.35
+            color: 0x15382e,
+            roughness: 0.65,
+            metalness: 0.15
         }),
 
-        accent: new THREE.MeshStandardMaterial({
+        greenGlow: new THREE.MeshStandardMaterial({
             color: 0x8eb69b,
             emissive: 0x235347,
-            emissiveIntensity: 1.2
+            emissiveIntensity: 0.32
+        }),
+
+        fabric: new THREE.MeshStandardMaterial({
+            color: 0x111514,
+            roughness: 0.95
+        }),
+
+        white: new THREE.MeshStandardMaterial({
+            color: 0x9ca9a2,
+            roughness: 0.7
         })
     };
 
-    // ------------------------------------------
+    // ==========================================
     // UTILIDADES
-    // ------------------------------------------
+    // ==========================================
 
-    function createBox(
+    const animatedObjects = [];
+
+    function addBox(
         width,
         height,
         depth,
         material,
-        x = 0,
-        y = 0,
-        z = 0
+        x,
+        y,
+        z,
+        parent = scene
     ) {
-        const geometry = new THREE.BoxGeometry(
-            width,
-            height,
-            depth
-        );
-
         const mesh = new THREE.Mesh(
-            geometry,
+            new THREE.BoxGeometry(width, height, depth),
             material
         );
 
@@ -115,464 +125,818 @@
         mesh.castShadow = true;
         mesh.receiveShadow = true;
 
-        scene.add(mesh);
-
+        parent.add(mesh);
         return mesh;
     }
 
-    function createCylinder(
+    function addCylinder(
         radiusTop,
         radiusBottom,
         height,
         material,
         x,
         y,
-        z
+        z,
+        parent = scene
     ) {
-        const geometry = new THREE.CylinderGeometry(
-            radiusTop,
-            radiusBottom,
-            height,
-            16
-        );
-
         const mesh = new THREE.Mesh(
-            geometry,
+            new THREE.CylinderGeometry(
+                radiusTop,
+                radiusBottom,
+                height,
+                20
+            ),
             material
         );
 
         mesh.position.set(x, y, z);
         mesh.castShadow = true;
-
-        scene.add(mesh);
+        parent.add(mesh);
 
         return mesh;
     }
 
-    // ------------------------------------------
+    function addSphere(
+        radius,
+        material,
+        x,
+        y,
+        z,
+        parent = scene
+    ) {
+        const mesh = new THREE.Mesh(
+            new THREE.SphereGeometry(radius, 20, 16),
+            material
+        );
+
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        parent.add(mesh);
+
+        return mesh;
+    }
+
+    function addLight(color, intensity, distance, x, y, z) {
+        const light = new THREE.PointLight(
+            color,
+            intensity,
+            distance
+        );
+
+        light.position.set(x, y, z);
+        scene.add(light);
+
+        return light;
+    }
+
+    // ==========================================
     // HABITACIÓN
-    // ------------------------------------------
+    // ==========================================
 
     function buildRoom() {
-        // Suelo
-        createBox(
-            12, 0.25, 10,
+        // Suelo oscuro
+        addBox(
+            13, 0.2, 11,
             materials.floor,
-            0, -0.15, -1
+            0, -0.12, -1
         );
 
         // Pared posterior
-        createBox(
-            12, 7, 0.2,
+        addBox(
+            12, 7, 0.18,
             materials.wall,
-            0, 3.35, -5.9
+            0, 3.4, -5.7
         );
 
-        // Pared lateral izquierda
-        createBox(
-            0.2, 7, 10,
+        // Paneles decorativos posteriores
+        for (let i = -5; i <= 5; i += 1.25) {
+            addBox(
+                0.018, 5.8, 0.025,
+                materials.black,
+                i, 3.2, -5.59
+            );
+        }
+
+        // Zócalo posterior discreto
+        addBox(
+            11.8, 0.035, 0.04,
+            materials.emerald,
+            0, 0.08, -5.57
+        );
+
+        // Panel lateral izquierdo abierto:
+        // evita encerrar visualmente la cámara.
+        addBox(
+            0.12, 5.5, 5.5,
             materials.wall,
-            -6, 3.35, -1
+            -6, 2.7, -2.9
         );
 
-        // Pared lateral derecha
-        createBox(
-            0.2, 7, 10,
-            materials.wall,
-            6, 3.35, -1
-        );
-
-        // Zócalos esmeralda
-        createBox(
-            11.8, 0.08, 0.08,
-            materials.emerald,
-            0, 0.05, -5.75
-        );
-
-        createBox(
-            0.08, 0.08, 9.8,
-            materials.emerald,
-            -5.85, 0.05, -1
-        );
-
-        createBox(
-            0.08, 0.08, 9.8,
-            materials.emerald,
-            5.85, 0.05, -1
-        );
+        // Detalles verticales de pared
+        [-5.7, -5.4].forEach(x => {
+            addBox(
+                0.035, 4.5, 0.035,
+                materials.metal,
+                x, 2.7, -3
+            );
+        });
     }
 
-    // ------------------------------------------
+    // ==========================================
     // ESCRITORIO
-    // ------------------------------------------
+    // ==========================================
 
     function buildDesk() {
-        // Superficie
-        createBox(
-            5.2, 0.18, 1.7,
-            materials.desk,
-            0, 1.65, -1.8
+        const desk = new THREE.Group();
+        scene.add(desk);
+
+        // Superficie principal
+        addBox(
+            5.5, 0.16, 1.9,
+            materials.wood,
+            0, 1.65, -1.65,
+            desk
         );
 
-        // Estructura metálica
-        [-2.25, 2.25].forEach(x => {
-            [-2.35, -1.25].forEach(z => {
-                createBox(
-                    0.12, 1.55, 0.12,
-                    materials.black,
-                    x, 0.82, z
+        // Borde frontal
+        addBox(
+            5.45, 0.035, 0.035,
+            materials.emerald,
+            0, 1.57, -0.68,
+            desk
+        );
+
+        // Patas metálicas
+        [-2.35, 2.35].forEach(x => {
+            [-2.35, -1].forEach(z => {
+                addBox(
+                    0.09, 1.5, 0.09,
+                    materials.metal,
+                    x, 0.85, z,
+                    desk
                 );
             });
         });
 
         // Refuerzo inferior
-        createBox(
-            4.5, 0.08, 0.08,
+        addBox(
+            4.6, 0.07, 0.07,
             materials.black,
-            0, 0.38, -1.8
+            0, 0.48, -1.65,
+            desk
         );
 
-        // Iluminación frontal del escritorio
-        const deskLight = new THREE.PointLight(
+        // Cajonera lateral
+        addBox(
+            0.72, 0.55, 1.15,
+            materials.black,
+            -2.05, 1.27, -1.7,
+            desk
+        );
+
+        addBox(
+            0.12, 0.035, 0.035,
+            materials.metal,
+            -2.05, 1.38, -1.1,
+            desk
+        );
+
+        // Luz LED bajo escritorio
+        addLight(
             0x235347,
-            1.4,
-            4
+            0.38,
+            3,
+            0, 1.35, -0.7
         );
-
-        deskLight.position.set(0, 1.45, -0.8);
-        scene.add(deskLight);
     }
 
-    // ------------------------------------------
-    // PANTALLA DE CÓDIGO
-    // ------------------------------------------
+    // ==========================================
+    // TEXTURAS DE MONITORES
+    // ==========================================
 
-    function createCodeTexture() {
-        const canvas = document.createElement('canvas');
+    function createCodeTexture(type = 0) {
+        const textureCanvas = document.createElement('canvas');
 
-        canvas.width = 1024;
-        canvas.height = 600;
+        textureCanvas.width = 1024;
+        textureCanvas.height = 640;
 
-        const ctx = canvas.getContext('2d');
+        const ctx = textureCanvas.getContext('2d');
 
-        ctx.fillStyle = '#081119';
-        ctx.fillRect(0, 0, 1024, 600);
+        ctx.fillStyle = '#080d10';
+        ctx.fillRect(0, 0, 1024, 640);
 
-        ctx.fillStyle = '#14252c';
-        ctx.fillRect(0, 0, 1024, 48);
+        // Barra superior
+        ctx.fillStyle = '#101a1c';
+        ctx.fillRect(0, 0, 1024, 54);
 
-        // Indicadores de ventana
         ['#d97777', '#d9b56c', '#8eb69b'].forEach(
             (color, index) => {
                 ctx.beginPath();
                 ctx.fillStyle = color;
-                ctx.arc(24 + index * 28, 24, 7, 0, Math.PI * 2);
+                ctx.arc(25 + index * 28, 27, 8, 0, Math.PI * 2);
                 ctx.fill();
             }
         );
 
         ctx.fillStyle = '#8eb69b';
         ctx.font = '22px monospace';
-        ctx.fillText('portfolio / developer-studio', 130, 32);
 
-        const lines = [
+        ctx.fillText(
+            type === 0
+                ? 'jamsle-portfolio / main.tsx'
+                : type === 1
+                    ? 'developer-studio / design.css'
+                    : 'terminal / production',
+            145,
+            35
+        );
+
+        const codeLines = [
+            'import { motion } from "motion/react";',
+            '',
             'const developer = {',
             '  name: "Jamsle Porcena",',
             '  role: "Web Developer",',
-            '  stack: ["Three.js", "React"],',
-            '  design: "Emerald Glass",',
+            '  location: "Dominican Republic",',
+            '  stack: ["React", "Three.js", "Next.js"],',
+            '',
+            '  design: {',
+            '    style: "Premium Emerald Glass",',
+            '    performance: "Optimized",',
+            '  },',
             '',
             '  createExperience() {',
-            '    return new DigitalWorld();',
+            '    return new DigitalExperience();',
             '  }',
             '};',
             '',
-            'developer.createExperience();'
+            'export default developer;'
         ];
 
-        lines.forEach((line, index) => {
-            const y = 100 + index * 39;
+        codeLines.forEach((line, index) => {
+            const y = 105 + index * 29;
 
-            ctx.fillStyle = '#52646c';
-            ctx.font = '20px monospace';
+            ctx.font = '19px monospace';
+            ctx.fillStyle = '#52636a';
+
             ctx.fillText(
                 String(index + 1).padStart(2, '0'),
-                30,
+                28,
                 y
             );
 
-            ctx.fillStyle = index % 3 === 0
+            ctx.fillStyle = line.includes('const') ||
+                line.includes('import') ||
+                line.includes('export')
                 ? '#8eb69b'
-                : '#c4d2d0';
+                : line.includes('"')
+                    ? '#c4a77a'
+                    : '#c1ceca';
 
             ctx.fillText(line, 85, y);
         });
 
-        const texture = new THREE.CanvasTexture(canvas);
+        const texture = new THREE.CanvasTexture(textureCanvas);
         texture.encoding = THREE.sRGBEncoding;
 
         return texture;
     }
 
-    // ------------------------------------------
+    // ==========================================
     // MONITORES
-    // ------------------------------------------
+    // ==========================================
 
     function buildMonitors() {
-        const screenTexture = createCodeTexture();
+        const monitorGroup = new THREE.Group();
+        scene.add(monitorGroup);
 
-        // Monitor central
-        createBox(
-            2.5, 1.55, 0.12,
-            materials.black,
-            0, 2.85, -2.35
-        );
+        const monitorData = [
+            {
+                x: -2.05,
+                y: 2.72,
+                width: 1.65,
+                height: 1.2,
+                rotation: 0.12,
+                type: 1
+            },
+            {
+                x: 0,
+                y: 2.9,
+                width: 2.55,
+                height: 1.65,
+                rotation: 0,
+                type: 0
+            },
+            {
+                x: 2.05,
+                y: 2.72,
+                width: 1.65,
+                height: 1.2,
+                rotation: -0.12,
+                type: 2
+            }
+        ];
 
-        const screen = new THREE.Mesh(
-            new THREE.PlaneGeometry(2.32, 1.36),
-            new THREE.MeshBasicMaterial({
-                map: screenTexture
-            })
-        );
-
-        screen.position.set(0, 2.85, -2.282);
-        scene.add(screen);
-
-        // Monitor izquierdo
-        const leftMonitor = createBox(
-            1.65, 1.15, 0.12,
-            materials.black,
-            -2.05, 2.72, -2.2
-        );
-
-        leftMonitor.rotation.y = 0.12;
-
-        const leftScreen = new THREE.Mesh(
-            new THREE.PlaneGeometry(1.52, 1.02),
-            new THREE.MeshBasicMaterial({
-                map: screenTexture
-            })
-        );
-
-        leftScreen.position.set(-2.05, 2.72, -2.132);
-        leftScreen.rotation.y = 0.12;
-        scene.add(leftScreen);
-
-        // Monitor derecho
-        const rightMonitor = createBox(
-            1.65, 1.15, 0.12,
-            materials.black,
-            2.05, 2.72, -2.2
-        );
-
-        rightMonitor.rotation.y = -0.12;
-
-        const rightScreen = new THREE.Mesh(
-            new THREE.PlaneGeometry(1.52, 1.02),
-            new THREE.MeshBasicMaterial({
-                map: screenTexture
-            })
-        );
-
-        rightScreen.position.set(2.05, 2.72, -2.132);
-        rightScreen.rotation.y = -0.12;
-        scene.add(rightScreen);
-
-        // Soportes
-        createBox(
-            0.14, 0.75, 0.14,
-            materials.black,
-            0, 2.08, -2.3
-        );
-
-        createBox(
-            0.8, 0.1, 0.5,
-            materials.black,
-            0, 1.75, -2.3
-        );
-
-        [-2.05, 2.05].forEach(x => {
-            createBox(
-                0.12, 0.55, 0.12,
+        monitorData.forEach((data, index) => {
+            const frame = addBox(
+                data.width,
+                data.height,
+                0.13,
                 materials.black,
-                x, 2.08, -2.2
+                data.x,
+                data.y,
+                -2.35,
+                monitorGroup
             );
+
+            frame.rotation.y = data.rotation;
+
+            const texture = createCodeTexture(data.type);
+
+            const screen = new THREE.Mesh(
+                new THREE.PlaneGeometry(
+                    data.width - 0.13,
+                    data.height - 0.13
+                ),
+                new THREE.MeshBasicMaterial({
+                    map: texture,
+                    toneMapped: false
+                })
+            );
+
+            screen.position.set(
+                data.x,
+                data.y,
+                -2.277
+            );
+
+            screen.rotation.y = data.rotation;
+            monitorGroup.add(screen);
+
+            // Soporte
+            addBox(
+                0.12,
+                0.58,
+                0.12,
+                materials.metal,
+                data.x,
+                2.12,
+                -2.3,
+                monitorGroup
+            );
+
+            addBox(
+                0.62,
+                0.07,
+                0.4,
+                materials.black,
+                data.x,
+                1.78,
+                -2.3,
+                monitorGroup
+            );
+        });
+
+        // Animación ambiental casi imperceptible
+        animatedObjects.push({
+            update(time) {
+                monitorGroup.position.y =
+                    Math.sin(time * 0.45) * 0.008;
+            }
         });
     }
 
-    // ------------------------------------------
-    // PC GAMING / WORKSTATION
-    // ------------------------------------------
+    // ==========================================
+    // TORRE PC
+    // ==========================================
 
     function buildPC() {
+        const pc = new THREE.Group();
+        scene.add(pc);
+
         // Torre
-        createBox(
-            0.85, 1.65, 0.85,
+        addBox(
+            0.82, 1.55, 0.9,
             materials.black,
-            2.15, 2.55, -0.9
+            2.2, 2.5, -0.65,
+            pc
         );
 
-        // Panel frontal
-        createBox(
-            0.68, 1.42, 0.025,
+        // Cristal frontal
+        addBox(
+            0.72, 1.38, 0.025,
             materials.emerald,
-            2.15, 2.55, -0.45
+            2.2, 2.5, -0.18,
+            pc
         );
 
-        // Luz interior
-        const pcLight = new THREE.PointLight(
-            0x8eb69b,
-            2,
-            2
+        // Contorno metálico
+        addBox(
+            0.025, 1.4, 0.035,
+            materials.metal,
+            1.83, 2.5, -0.15,
+            pc
         );
 
-        pcLight.position.set(2.15, 2.65, -0.35);
-        scene.add(pcLight);
+        // Ventiladores animados
+        const fanGroup = new THREE.Group();
+        fanGroup.position.set(2.2, 2.5, -0.12);
+        pc.add(fanGroup);
 
-        // Ventiladores
-        [2.1, 2.55, 3].forEach(y => {
+        const fanMaterial = new THREE.MeshBasicMaterial({
+            color: 0x8eb69b,
+            toneMapped: false
+        });
+
+        [2.05, 2.5, 2.95].forEach(y => {
             const fan = new THREE.Mesh(
-                new THREE.TorusGeometry(0.16, 0.025, 8, 24),
-                materials.accent
+                new THREE.TorusGeometry(0.145, 0.018, 8, 24),
+                fanMaterial
             );
 
-            fan.position.set(2.15, y, -0.42);
-            scene.add(fan);
+            fan.position.set(0, y - 2.5, 0.025);
+            fanGroup.add(fan);
+
+            for (let i = 0; i < 4; i++) {
+                const blade = addBox(
+                    0.025, 0.12, 0.018,
+                    materials.metal,
+                    0, 0, 0,
+                    fan
+                );
+
+                blade.position.y = 0.07;
+                blade.rotation.z = i * Math.PI / 2;
+            }
         });
+
+        animatedObjects.push({
+            update(time) {
+                fanGroup.rotation.z = time * 1.5;
+            }
+        });
+
+        // Luz interior tenue
+        addLight(
+            0x235347,
+            0.65,
+            2.5,
+            2.2, 2.55, -0.05
+        );
     }
 
-    // ------------------------------------------
-    // TECLADO Y MOUSE
-    // ------------------------------------------
+    // ==========================================
+    // TECLADO, MOUSE Y AURICULARES
+    // ==========================================
 
     function buildAccessories() {
         // Teclado
-        createBox(
-            1.5, 0.08, 0.48,
+        addBox(
+            1.65, 0.075, 0.52,
             materials.black,
-            -0.3, 1.79, -0.75
+            -0.45, 1.79, -0.75
         );
 
         const keyMaterial = new THREE.MeshStandardMaterial({
-            color: 0x8eb69b,
-            roughness: 0.5,
-            emissive: 0x235347,
-            emissiveIntensity: 0.35
+            color: 0x687a70,
+            roughness: 0.6
         });
 
-        for (let row = 0; row < 3; row++) {
-            for (let col = 0; col < 12; col++) {
-                createBox(
-                    0.075, 0.035, 0.075,
+        for (let row = 0; row < 4; row++) {
+            for (let col = 0; col < 14; col++) {
+                addBox(
+                    0.075, 0.025, 0.075,
                     keyMaterial,
-                    -0.95 + col * 0.12,
-                    1.845,
-                    -0.92 + row * 0.13
+                    -1.2 + col * 0.115,
+                    1.84,
+                    -0.94 + row * 0.105
                 );
             }
         }
 
         // Mouse
         const mouse = new THREE.Mesh(
-            new THREE.SphereGeometry(0.16, 16, 12),
+            new THREE.SphereGeometry(0.16, 20, 16),
             materials.black
         );
 
-        mouse.scale.set(0.85, 0.45, 1.25);
-        mouse.position.set(1.05, 1.83, -0.75);
+        mouse.scale.set(0.8, 0.48, 1.3);
+        mouse.position.set(0.85, 1.83, -0.76);
         scene.add(mouse);
-    }
 
-    // ------------------------------------------
-    // ESTANTERÍA
-    // ------------------------------------------
-
-    function buildBookshelf() {
-        const shelfX = -4.6;
-
-        createBox(
-            1.7, 3.8, 0.4,
-            materials.black,
-            shelfX, 2.0, -4.7
+        // Mousepad
+        addBox(
+            0.95, 0.025, 0.8,
+            materials.fabric,
+            1.05, 1.755, -0.8
         );
 
-        [0.6, 1.6, 2.6, 3.6].forEach(y => {
-            createBox(
-                1.55, 0.08, 0.55,
-                materials.emerald,
-                shelfX, y, -4.4
+        // Auriculares
+        const headphones = new THREE.Group();
+        headphones.position.set(-1.85, 1.78, -0.75);
+        headphones.rotation.y = -0.2;
+        scene.add(headphones);
+
+        const band = new THREE.Mesh(
+            new THREE.TorusGeometry(
+                0.27, 0.035, 12, 32, Math.PI
+            ),
+            materials.black
+        );
+
+        band.rotation.z = Math.PI;
+        band.position.y = 0.23;
+        headphones.add(band);
+
+        [-0.26, 0.26].forEach(x => {
+            const ear = addCylinder(
+                0.105, 0.105, 0.12,
+                materials.black,
+                x, 0.03, 0,
+                headphones
             );
+
+            ear.rotation.z = Math.PI / 2;
+
+            addCylinder(
+                0.07, 0.07, 0.125,
+                materials.emerald,
+                x, 0.03, 0.01,
+                headphones
+            ).rotation.z = Math.PI / 2;
         });
 
-        const bookColors = [
-            0x235347,
-            0x8eb69b,
-            0x263b46,
-            0x536c61
-        ];
-
-        [0.8, 1.8, 2.8].forEach(y => {
-            for (let i = 0; i < 4; i++) {
-                const book = createBox(
-                    0.18, 0.55 + (i % 2) * 0.15, 0.32,
-                    new THREE.MeshStandardMaterial({
-                        color: bookColors[i],
-                        roughness: 0.8
-                    }),
-                    shelfX - 0.55 + i * 0.28,
-                    y,
-                    -4.55
-                );
-
-                book.rotation.z = (i % 2) * 0.06;
+        animatedObjects.push({
+            update(time) {
+                headphones.rotation.z =
+                    Math.sin(time * 0.65) * 0.025;
             }
         });
     }
 
-    // ------------------------------------------
-    // ILUMINACIÓN
-    // ------------------------------------------
+    // ==========================================
+    // LIBRERO Y DECORACIÓN
+    // ==========================================
+
+    function buildBookshelf() {
+        const shelf = new THREE.Group();
+        shelf.position.set(-4.65, 0, -4.5);
+        scene.add(shelf);
+
+        // Estructura
+        addBox(
+            1.75, 4.1, 0.45,
+            materials.black,
+            0, 2.05, 0,
+            shelf
+        );
+
+        // Repisas
+        [0.5, 1.5, 2.5, 3.5].forEach(y => {
+            addBox(
+                1.65, 0.07, 0.6,
+                materials.wood,
+                0, y, 0.18,
+                shelf
+            );
+        });
+
+        // Libros
+        const bookColors = [
+            0x235347,
+            0x52675c,
+            0x26343b,
+            0x777d70,
+            0x17231f,
+            0x8a7960
+        ];
+
+        [0.85, 1.85, 2.85].forEach(y => {
+            for (let i = 0; i < 5; i++) {
+                const height = 0.38 + (i % 3) * 0.13;
+
+                const book = addBox(
+                    0.19,
+                    height,
+                    0.28,
+                    new THREE.MeshStandardMaterial({
+                        color: bookColors[i],
+                        roughness: 0.88
+                    }),
+                    -0.62 + i * 0.27,
+                    y + height / 2,
+                    0.13,
+                    shelf
+                );
+
+                book.rotation.z =
+                    i % 2 === 0 ? 0.025 : -0.025;
+
+                // Lomo decorativo
+                addBox(
+                    0.12,
+                    0.018,
+                    0.012,
+                    materials.greenGlow,
+                    book.position.x,
+                    book.position.y,
+                    0.28,
+                    shelf
+                );
+            }
+        });
+
+        // Pequeña planta decorativa
+        const pot = addCylinder(
+            0.15, 0.19, 0.28,
+            materials.metal,
+            0, 3.65, 0.18,
+            shelf
+        );
+
+        const leaves = new THREE.Group();
+        leaves.position.set(0, 3.85, 0.18);
+        shelf.add(leaves);
+
+        for (let i = 0; i < 6; i++) {
+            const leaf = addSphere(
+                0.085,
+                materials.emerald,
+                Math.cos(i) * 0.13,
+                0.12 + (i % 2) * 0.08,
+                Math.sin(i) * 0.13,
+                leaves
+            );
+
+            leaf.scale.set(0.65, 1.8, 0.65);
+            leaf.rotation.z = i * 0.6;
+        }
+    }
+
+    // ==========================================
+    // SILLA DE TRABAJO
+    // ==========================================
+
+    function buildChair() {
+        const chair = new THREE.Group();
+        chair.position.set(0, 0, 0.6);
+        scene.add(chair);
+
+        // Base
+        addCylinder(
+            0.42, 0.42, 0.1,
+            materials.black,
+            0, 0.42, 0.3,
+            chair
+        );
+
+        // Columna
+        addCylinder(
+            0.055, 0.055, 0.72,
+            materials.metal,
+            0, 0.75, 0.3,
+            chair
+        );
+
+        // Asiento
+        addBox(
+            1.05, 0.2, 0.9,
+            materials.fabric,
+            0, 1.15, 0.3,
+            chair
+        );
+
+        // Respaldo
+        const back = addBox(
+            1.05, 1.5, 0.2,
+            materials.fabric,
+            0, 1.95, 0.68,
+            chair
+        );
+
+        back.rotation.x = -0.08;
+
+        // Detalle del respaldo
+        addBox(
+            0.65, 0.055, 0.025,
+            materials.emerald,
+            0, 2.15, 0.56,
+            chair
+        );
+
+        // Brazos
+        [-0.62, 0.62].forEach(x => {
+            addBox(
+                0.08, 0.48, 0.08,
+                materials.black,
+                x, 1.35, 0.25,
+                chair
+            );
+
+            addBox(
+                0.12, 0.07, 0.6,
+                materials.black,
+                x, 1.58, 0.3,
+                chair
+            );
+        });
+    }
+
+    // ==========================================
+    // LÁMPARA DE ESCRITORIO
+    // ==========================================
+
+    function buildLamp() {
+        const lamp = new THREE.Group();
+        lamp.position.set(-2.2, 1.75, -1.1);
+        scene.add(lamp);
+
+        addCylinder(
+            0.22, 0.22, 0.045,
+            materials.metal,
+            0, 0, 0,
+            lamp
+        );
+
+        const arm = addCylinder(
+            0.025, 0.025, 0.72,
+            materials.metal,
+            0.08, 0.36, 0,
+            lamp
+        );
+
+        arm.rotation.z = -0.35;
+
+        const head = new THREE.Mesh(
+            new THREE.ConeGeometry(0.18, 0.3, 24, 1, true),
+            materials.black
+        );
+
+        head.position.set(0.2, 0.72, 0);
+        head.rotation.z = Math.PI;
+        lamp.add(head);
+
+        addLight(
+            0x8eb69b,
+            0.32,
+            1.7,
+            -2, 2.35, -0.9
+        );
+    }
+
+    // ==========================================
+    // ILUMINACIÓN CINEMATOGRÁFICA
+    // ==========================================
 
     function buildLighting() {
+        // Luz ambiental mínima.
+        // Mantiene las sombras profundas.
         const ambient = new THREE.AmbientLight(
-            0xc4d2d0,
-            0.7
+            0x9aaca2,
+            0.16
         );
 
         scene.add(ambient);
 
+        // Luz principal muy controlada
         const keyLight = new THREE.DirectionalLight(
-            0xffffff,
-            1.5
+            0xc4d2ca,
+            0.42
         );
 
-        keyLight.position.set(-3, 7, 4);
+        keyLight.position.set(-3, 6, 4);
         keyLight.castShadow = true;
+
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+
+        keyLight.shadow.camera.near = 0.5;
+        keyLight.shadow.camera.far = 18;
+
+        keyLight.shadow.bias = -0.0005;
 
         scene.add(keyLight);
 
-        const emeraldLight = new THREE.PointLight(
+        // Acento esmeralda posterior
+        addLight(
             0x235347,
-            5,
-            12
+            0.85,
+            7,
+            -3, 3.5, -4
         );
 
-        emeraldLight.position.set(-3, 3.5, -3);
-        scene.add(emeraldLight);
-
-        const backLight = new THREE.PointLight(
+        // Contraluz lateral discreta
+        addLight(
             0x8eb69b,
-            2.5,
-            8
+            0.3,
+            5,
+            3, 3, -4.5
         );
-
-        backLight.position.set(3, 4, -4);
-        scene.add(backLight);
     }
 
-    // ------------------------------------------
-    // CONSTRUIR ESCENA
-    // ------------------------------------------
+    // ==========================================
+    // CONSTRUCCIÓN
+    // ==========================================
 
     buildRoom();
     buildDesk();
@@ -580,23 +944,25 @@
     buildPC();
     buildAccessories();
     buildBookshelf();
+    buildChair();
+    buildLamp();
     buildLighting();
 
-    // ------------------------------------------
-    // CÁMARA CINEMATOGRÁFICA
-    // ------------------------------------------
+    // ==========================================
+    // CÁMARA
+    // ==========================================
 
     const isMobile = window.innerWidth < 768;
 
     camera.position.set(
         isMobile ? 0 : 0.25,
-        isMobile ? 3.1 : 3.15,
-        isMobile ? 11.5 : 10.5
+        isMobile ? 3.35 : 3.2,
+        isMobile ? 12.8 : 11.6
     );
 
-    camera.lookAt(0, 2.05, -1.5);
+    camera.lookAt(0, 2.15, -1.6);
 
-    const cameraTarget = {
+    const initialCamera = {
         x: camera.position.x,
         y: camera.position.y
     };
@@ -606,64 +972,76 @@
         y: 0
     };
 
-    // ------------------------------------------
-    // MOVIMIENTO SUTIL
-    // ------------------------------------------
-
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (!reducedMotion) {
-        window.addEventListener('pointermove', event => {
-            pointer.x = (
-                event.clientX / window.innerWidth - 0.5
-            );
+    // ==========================================
+    // PARALLAX
+    // ==========================================
 
-            pointer.y = (
-                event.clientY / window.innerHeight - 0.5
-            );
-        }, { passive: true });
+    function onPointerMove(event) {
+        pointer.x = (
+            event.clientX / window.innerWidth - 0.5
+        );
+
+        pointer.y = (
+            event.clientY / window.innerHeight - 0.5
+        );
     }
 
-    // ------------------------------------------
-    // RENDER LOOP
-    // ------------------------------------------
+    if (!reducedMotion) {
+        window.addEventListener(
+            'pointermove',
+            onPointerMove,
+            { passive: true }
+        );
+    }
+
+    // ==========================================
+    // ANIMACIÓN
+    // ==========================================
 
     const clock = new THREE.Clock();
 
     let animationId = null;
     let isVisible = !document.hidden;
+    let destroyed = false;
 
     function animate() {
-        if (!isVisible) return;
+        if (!isVisible || destroyed) return;
 
         animationId = requestAnimationFrame(animate);
 
-        const elapsed = clock.getElapsedTime();
+        const time = clock.getElapsedTime();
 
-        // Movimiento de cámara amortiguado
         if (!reducedMotion) {
-            cameraTarget.x = pointer.x * 0.28;
-            cameraTarget.y = 3.15 - pointer.y * 0.12;
+            // Movimiento cinematográfico de cámara
+            const targetX =
+                initialCamera.x + pointer.x * 0.2;
 
-            camera.position.x += (
-                cameraTarget.x - camera.position.x
-            ) * 0.025;
+            const targetY =
+                initialCamera.y - pointer.y * 0.09;
 
-            camera.position.y += (
-                cameraTarget.y - camera.position.y
-            ) * 0.025;
+            camera.position.x +=
+                (targetX - camera.position.x) * 0.025;
+
+            camera.position.y +=
+                (targetY - camera.position.y) * 0.025;
+
+            // Animaciones ambientales
+            animatedObjects.forEach(object => {
+                object.update(time);
+            });
         }
 
-        camera.lookAt(0, 2.05, -1.5);
+        camera.lookAt(0, 2.15, -1.6);
 
-        // Ambiente lumínico
         renderer.render(scene, camera);
     }
 
     function startAnimation() {
-        if (animationId !== null) return;
+        if (animationId !== null || destroyed) return;
 
         isVisible = true;
         animate();
@@ -678,27 +1056,35 @@
         }
     }
 
+    // ==========================================
+    // VISIBILIDAD
+    // ==========================================
+
+    function onVisibilityChange() {
+        if (document.hidden) {
+            stopAnimation();
+        } else {
+            startAnimation();
+        }
+    }
+
     document.addEventListener(
         'visibilitychange',
-        () => {
-            if (document.hidden) {
-                stopAnimation();
-            } else {
-                startAnimation();
-            }
-        }
+        onVisibilityChange
     );
 
-    // ------------------------------------------
+    // ==========================================
     // RESPONSIVE
-    // ------------------------------------------
+    // ==========================================
 
-    window.addEventListener('resize', () => {
+    function onResize() {
+        if (destroyed) return;
+
         const width = window.innerWidth;
         const height = window.innerHeight;
 
         camera.aspect = width / height;
-        camera.fov = width < 768 ? 48 : 42;
+        camera.fov = width < 768 ? 49 : 43;
 
         camera.updateProjectionMatrix();
 
@@ -707,18 +1093,65 @@
         renderer.setPixelRatio(
             Math.min(window.devicePixelRatio, 1.5)
         );
-    });
+    }
 
-    // Inicio
+    window.addEventListener('resize', onResize);
+
+    // ==========================================
+    // INICIALIZACIÓN
+    // ==========================================
+
     startAnimation();
 
-    // Referencia de diagnóstico
+    // ==========================================
+    // DIAGNÓSTICO Y LIMPIEZA
+    // ==========================================
+
     window.portfolioRoom3D = {
         scene,
         camera,
         renderer,
+
         destroy() {
+            if (destroyed) return;
+
+            destroyed = true;
             stopAnimation();
+
+            window.removeEventListener(
+                'pointermove',
+                onPointerMove
+            );
+
+            window.removeEventListener(
+                'resize',
+                onResize
+            );
+
+            document.removeEventListener(
+                'visibilitychange',
+                onVisibilityChange
+            );
+
+            scene.traverse(object => {
+                if (!object.isMesh) return;
+
+                object.geometry.dispose();
+
+                if (Array.isArray(object.material)) {
+                    object.material.forEach(material => {
+                        if (material.map) material.map.dispose();
+                        material.dispose();
+                    });
+                } else {
+                    if (object.material.map) {
+                        object.material.map.dispose();
+                    }
+
+                    object.material.dispose();
+                }
+            });
+
             renderer.dispose();
         }
     };
