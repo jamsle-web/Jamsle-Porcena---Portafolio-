@@ -658,7 +658,6 @@ intro.from('.profile-card', {
     !element.closest('#timeline') &&
     !element.closest('.pricing-grid') &&
     !element.closest('.contact-grid') &&
-    !element.matches('.custom-project')
 );
 
     if (generalFadeElements.length) {
@@ -670,40 +669,7 @@ intro.from('.profile-card', {
             ease: 'power3.out'
         }, '-=0.6');
     }
-/* CUSTOM PROJECT — EDITORIAL REVEAL */
-const customProject = document.querySelector('#servicios .custom-project');
 
-if (customProject) {
-    const customLabel = customProject.querySelector('.section-label');
-    const customTitle = customProject.querySelector('h3');
-    const customDescription = customProject.querySelector('p');
-    const customButton = customProject.querySelector('.custom-project__btn');
-
-    const customElements = [
-        customLabel,
-        customTitle,
-        customDescription,
-        customButton
-    ].filter(Boolean);
-
-    gsap.set(customElements, {
-        opacity: 0,
-        y: 22
-    });
-
-    gsap.to(customElements, {
-        opacity: 1,
-        y: 0,
-        duration: 0.85,
-        stagger: 0.16,
-        ease: 'power3.out',
-        scrollTrigger: {
-            trigger: customProject,
-            start: 'top 82%',
-            once: true
-        }
-    });
-}
     /* TÍTULOS REVEAL */
     gsap.utils.toArray('.reveal-text').forEach((element) => {
         gsap.from(element, {
