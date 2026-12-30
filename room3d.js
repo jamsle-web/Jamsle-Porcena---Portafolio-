@@ -1281,15 +1281,19 @@ window.portfolioRoom3D = {
     // CONTROL DE MONITORES
     // ==========================================
 
-    toggleMonitor(index) {
-        const monitor = monitorSystems[index];
+    
+toggleMonitor(index) {
+    const monitor = monitorSystems[index];
 
-        if (!monitor) return;
+    if (!monitor) return;
 
-        monitor.enabled = !monitor.enabled;
+    monitor.enabled = !monitor.enabled;
 
-        return monitor.enabled;
-    },
+    monitor.screen.visible = monitor.enabled;
+    monitor.darkScreen.visible = !monitor.enabled;
+
+    return monitor.enabled;
+},
 
     // ==========================================
     // ILUMINACIÓN DE LA HABITACIÓN
