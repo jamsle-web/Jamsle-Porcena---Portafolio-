@@ -266,6 +266,7 @@ const rgbPalettes = [
     // MONITORES
     // ==========================================
 
+
 function buildMonitors() {
     const monitorGroup = new THREE.Group();
     scene.add(monitorGroup);
@@ -297,6 +298,7 @@ function buildMonitors() {
 
         darkScreen.position.set(data.x, data.y, -2.274);
         darkScreen.rotation.y = data.rotation;
+        darkScreen.visible = false;
         monitorGroup.add(darkScreen);
 
         const screen = new THREE.Mesh(
@@ -338,7 +340,6 @@ function buildMonitors() {
         }
     });
 }
-
 
     // ==========================================
     // TORRE NVIDIA — DEBAJO DEL ESCRITORIO
