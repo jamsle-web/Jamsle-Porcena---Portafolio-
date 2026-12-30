@@ -658,40 +658,45 @@ if (loader) {
         gap: '18px'
     });
 
+        // Nombre principal: identidad visual premium.
     gsap.set(nameText, {
         fontFamily: "'Syne', sans-serif",
-        fontSize: 'clamp(2.2rem, 7vw, 5rem)',
-        fontWeight: 700,
-        letterSpacing: '-0.045em',
-        lineHeight: 1.1,
+        fontSize: 'clamp(2.8rem, 9vw, 7rem)',
+        fontWeight: 800,
+        letterSpacing: '-0.065em',
+        lineHeight: 1.05,
         color: '#DAF1DE',
         whiteSpace: 'nowrap',
         borderRight: '2px solid #8EB69B',
-        paddingRight: '7px'
+        paddingRight: '9px',
+        textShadow: '0 0 45px rgba(142, 182, 155, 0.18)'
     });
 
+    // Estado inicial de los textos secundarios.
     gsap.set([welcomeText, roleText], {
         opacity: 0,
         y: 12
     });
 
+    // Mensaje de bienvenida.
     gsap.set(welcomeText, {
         fontFamily: "'Inter', sans-serif",
-        fontSize: 'clamp(0.68rem, 1.5vw, 0.9rem)',
-        fontWeight: 600,
-        letterSpacing: '0.16em',
+        fontSize: 'clamp(0.7rem, 1.3vw, 0.85rem)',
+        fontWeight: 700,
+        letterSpacing: '0.22em',
+        lineHeight: 1.7,
         color: '#8EB69B'
     });
 
+    // Especialidades profesionales.
     gsap.set(roleText, {
         fontFamily: "'Inter', sans-serif",
-        fontSize: 'clamp(0.78rem, 1.8vw, 1rem)',
-        fontWeight: 400,
-        letterSpacing: '0.02em',
-        lineHeight: 1.6,
+        fontSize: 'clamp(0.85rem, 1.7vw, 1.1rem)',
+        fontWeight: 500,
+        letterSpacing: '0.025em',
+        lineHeight: 1.8,
         color: '#DAF1DE'
     });
-
     // Escritura del nombre, carácter por carácter.
     const fullName = 'Jamsle Porcena';
 
