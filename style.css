@@ -10,7 +10,6 @@
     --accent-deep: #235347;
     --accent-glow: rgba(35, 83, 71, 0.35);
     --accent-gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-
     /* Glassmorphism */
     --glass-bg: rgba(255, 255, 255, 0.035);
     --glass-border: rgba(142, 182, 155, 0.14);
@@ -37,34 +36,51 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
 #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; z-index: 10000; box-shadow: 0 0 10px var(--accent); }
 #webgl-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
 
-/* PRELOADER */
+
+/* ===== PROFESSIONAL PORTFOLIO INTRO ===== */
+
 .loader {
     position: fixed;
     inset: 0;
-    background: #000;
+    background: #0B1020;
     z-index: 9999;
 
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    gap: 16px;
-    padding: 20px;
+    overflow: hidden;
+    isolation: isolate;
 }
-.loader-text { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; letter-spacing: 8px; color: #fff; animation: breathe 2s infinite ease-in-out; }
-@keyframes breathe { 0%, 100% { opacity: 0.4; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.02); } }
-/* ===== PROFESSIONAL PROFILE BADGE ===== */
 
-.loader-profile {
-    width: min(92%, 440px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    padding: 20px;
+/* Firma animada */
+.loader-name-intro {
+    width: 100%;
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 24px;
 }
+
+.loader-name-intro__text {
+    display: inline-block;
+    font-family: var(--font-display, 'Syne', sans-serif);
+    font-size: clamp(2rem, 7vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    color: #DAF1DE;
+    white-space: nowrap;
+    text-shadow: 0 0 35px rgba(142, 182, 155, 0.12);
+}
+
+/* Adaptación móvil */
+@media (max-width: 480px) {
+    .loader-name-intro__text {
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+    }
+}
+
 .profile-card {
     position: relative;
     width: 100%;
