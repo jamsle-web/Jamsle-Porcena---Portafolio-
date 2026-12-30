@@ -736,13 +736,46 @@
   white-space: nowrap;
 }
 
-/* RESPONSIVE */
+/* RESPONSIVE — HERO BADGE */
+
+.jp-badge-container {
+  width: 100%;
+  min-width: 0;
+  min-height: 620px;
+  padding: 0;
+  overflow: visible;
+}
+
+.jp-badge-container .scene-3d {
+  width: 100%;
+  max-width: 420px;
+  height: 690px;
+  flex-shrink: 0;
+}
+
+.jp-badge-container .controls-bar {
+  max-width: calc(100% - 16px);
+}
+
+@media (max-width: 1024px) {
+  .jp-badge-container {
+    min-height: 600px;
+  }
+}
 
 @media (max-width: 600px) {
+  .jp-badge-container {
+    min-height: 0;
+    flex-direction: column;
+    padding: 0 0 12px;
+  }
+
   .jp-badge-container .scene-3d {
-    transform: scale(.78);
+    width: 100%;
+    height: 570px;
+    transform: scale(.82);
     transform-origin: center center;
-    margin: -65px 0;
+    margin: -55px 0;
   }
 
   .jp-badge-container .controls-bar {
@@ -751,7 +784,7 @@
     left: auto;
     width: 100%;
     transform: none;
-    margin-top: -35px;
+    margin-top: -28px;
     border-radius: 16px;
   }
 
@@ -760,8 +793,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .jp-badge-container .status-dot {
-    animation: none;
+@media (max-width: 380px) {
+  .jp-badge-container .scene-3d {
+    transform: scale(.72);
+    margin: -85px 0;
   }
 }
