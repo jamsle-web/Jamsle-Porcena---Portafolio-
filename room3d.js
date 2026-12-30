@@ -1217,54 +1217,134 @@ function buildLighting() {
     // DIAGNÓSTICO Y LIMPIEZA
     // ==========================================
 
-    window.portfolioRoom3D = {
-        scene,
-        camera,
-        renderer,
+  
+window.portfolioRoom3D = {
+    scene,
+    camera,
+    renderer,
 
-        toggleLamp() {
-            if (!lampInteraction) return;
+    // ==========================================
+    // CONTROL DE LÁMPARA
+    // ==========================================
 
-            lampInteraction.enabled = !lampInteraction.enabled;
-            lampInteraction.targetIntensity =
-                lampInteraction.enabled ? 1 : 0;
-        },
+    toggleLamp() {
+        if (!lampInteraction) return;
 
-        destroy() {
-            if (destroyed) return;
+        lampInteraction.enabled = !lampInteraction.enabled;
+        lampInteraction.targetIntensity =
+            lampInteraction.enabled ? 1 : 0;
+    },
 
-            destroyed = true;
-            stopAnimation();
+    // ==========================================
+    // CONTROL DE PC
+    // ==========================================
 
-            window.removeEventListener('pointermove', onPointerMove);
-            window.removeEventListener('click', onLampClick);
-            window.removeEventListener('resize', onResize);
+    togglePC() {
+        if (!pcPowerSystem) return;
 
-            document.removeEventListener(
-                'visibilitychange',
-                onVisibilityChange
-            );
+        pcPowerSystem.enabled = !pcPowerSystem.enabled;
+        pcPowerSystem.targetIntensity =
+            pcPowerSystem.enabled ? 1 : 0;
 
-            canvas.style.cursor = '';
+        return pcPowerSystem.enabled;
+    },
 
-            scene.traverse(object => {
-                if (!object.isMesh) return;
+    // ==========================================
+    // CONTROL RGB
+    // ==========================================
 
-                object.geometry.dispose();
+    cycleRGB() {
+        if (!pcPowerSystem) return;
 
-                if (Array.isArray(object.material)) {
-                    object.material.forEach(material => {
-                        if (material.map) material.map.dispose();
-                        material.dispose();
-                    });
-                } else {
-                    if (object.material.map) object.material.map.dispose();
-                    object.material.dispose();
-                }
-            });
+        rgbMode = (rgbMode + 1) % rgbPalettes.length;
 
-            renderer.dispose();
+        const palette = rgbPalettes[rgbMode];
+        const color = new THREE.Color(palette.color);
+
+        pcPowerSystem.fanRingMaterial.color.copy(color);
+
+        if (pcPowerSystem.fanRingMaterial.emissive) {
+            pcPowerSystem.fanRingMaterial.emissive.copy(color);
         }
-    };
+
+        pcPowerSystem.pcLight.color.copy(color);
+
+        if (pcPowerSystem.powerButtonMaterial.emissive) {
+            pcPowerSystem.powerButtonMaterial.emissive.copy(color);
+        }
+
+        return palette.name;
+    },
+
+    // ==========================================
+    // CONTROL DE MONITORES
+    // ==========================================
+
+    toggleMonitor(index) {
+        const monitor = monitorSystems[index];
+
+        if (!monitor) return;
+
+        monitor.enabled = !monitor.enabled;
+
+        return monitor.enabled;
+    },
+
+    // ==========================================
+    // ILUMINACIÓN DE LA HABITACIÓN
+    // ==========================================
+
+    toggleRoomLighting() {
+        if (!roomLightingSystem) return;
+
+        roomLightingSystem.enabled = !roomLightingSystem.enabled;
+
+        roomLightingSystem.targetIntensity =
+            roomLightingSystem.enabled ? 1 : 0;
+
+        return roomLightingSystem.enabled;
+    },
+
+    // ==========================================
+    // DESTRUCCIÓN Y LIMPIEZA
+    // ==========================================
+
+    destroy() {
+        if (destroyed) return;
+
+        destroyed = true;
+        stopAnimation();
+
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('click', onLampClick);
+        window.removeEventListener('resize', onResize);
+
+        document.removeEventListener(
+            'visibilitychange',
+            onVisibilityChange
+        );
+
+        canvas.style.cursor = '';
+
+        scene.traverse(object => {
+            if (!object.isMesh) return;
+
+            object.geometry.dispose();
+
+            if (Array.isArray(object.material)) {
+                object.material.forEach(material => {
+                    if (material.map) material.map.dispose();
+                    material.dispose();
+                });
+            } else {
+                if (object.material.map) object.material.map.dispose();
+                object.material.dispose();
+            }
+        });
+
+        renderer.dispose();
+    }
+};
 
 })();
+
