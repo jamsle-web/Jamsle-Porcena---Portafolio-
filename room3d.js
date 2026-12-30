@@ -947,24 +947,59 @@ lamp.add(headGroup);
     // ILUMINACIÓN CINEMATOGRÁFICA
     // ==========================================
 
-    function buildLighting() {
-        scene.add(new THREE.AmbientLight(0x9aaca2, 0.16));
+   
+function buildLighting() {
+    const ambientLight = new THREE.AmbientLight(0x9aaca2, 0.16);
+    scene.add(ambientLight);
 
-        const keyLight = new THREE.DirectionalLight(0xc4d2ca, 0.42);
-        keyLight.position.set(-3, 6, 4);
-        keyLight.castShadow = true;
+    const keyLight = new THREE.DirectionalLight(0xc4d2ca, 0.42);
+    keyLight.position.set(-3, 6, 4);
+    keyLight.castShadow = true;
 
-        keyLight.shadow.mapSize.width = 1024;
-        keyLight.shadow.mapSize.height = 1024;
-        keyLight.shadow.camera.near = 0.5;
-        keyLight.shadow.camera.far = 18;
-        keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 18;
+    keyLight.shadow.bias = -0.0005;
 
-        scene.add(keyLight);
+    scene.add(keyLight);
 
-        addLight(0x235347, 0.85, 7, -3, 3.5, -4);
-        addLight(0x8eb69b, 0.3, 5, 3, 3, -4.5);
-    }
+    const emeraldLight = new THREE.PointLight(0x235347, 0.85, 7);
+    emeraldLight.position.set(-3, 3.5, -4);
+    scene.add(emeraldLight);
+
+    const secondaryLight = new THREE.PointLight(0x8eb69b, 0.3, 5);
+    secondaryLight.position.set(3, 3, -4.5);
+    scene.add(secondaryLight);
+
+    roomLightingSystem = {
+        enabled: true,
+        intensity: 1,
+        targetIntensity: 1,
+        lights: [
+            ambientLight,
+            keyLight,
+            emeraldLight,
+            secondaryLight
+        ],
+        baseIntensities: [0.16, 0.42, 0.85, 0.3]
+    };
+
+    animatedObjects.push(() => {
+        if (!roomLightingSystem) return;
+
+        const system = roomLightingSystem;
+
+        system.intensity +=
+            (system.targetIntensity - system.intensity) * 0.08;
+
+        system.lights.forEach((light, index) => {
+            light.intensity =
+                system.baseIntensities[index] * system.intensity;
+        });
+    });
+}
+
 
     // ==========================================
     // CONSTRUCCIÓN DE LA ESCENA
