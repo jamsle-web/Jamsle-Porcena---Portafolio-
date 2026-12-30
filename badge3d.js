@@ -180,18 +180,18 @@
     });
 
     // Mostrar reverso
-    const flipBadge = () => {
-      stopAutoRotation();
+   const flipBadge = () => {
+  stopAutoRotation();
 
-      isFlipped = !isFlipped;
-      targetY += 180;
+  isFlipped = !isFlipped;
+  targetY += isFlipped ? 180 : -180;
 
-      flipButton?.classList.toggle("active", isFlipped);
-      flipButton?.setAttribute(
-        "aria-pressed",
-        String(isFlipped)
-      );
-    };
+  flipButton?.classList.toggle("active", isFlipped);
+  flipButton?.setAttribute(
+    "aria-pressed",
+    String(isFlipped)
+  );
+};
 
     flipButton?.addEventListener("click", flipBadge);
     backButton?.addEventListener("click", flipBadge);
