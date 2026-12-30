@@ -658,45 +658,46 @@ if (loader) {
         gap: '18px'
     });
 
-        // Nombre principal: identidad visual premium.
-    gsap.set(nameText, {
-        fontFamily: "'Syne', sans-serif",
-        fontSize: 'clamp(2.8rem, 9vw, 7rem)',
-        fontWeight: 800,
-        letterSpacing: '-0.065em',
-        lineHeight: 1.05,
-        color: '#DAF1DE',
-        whiteSpace: 'nowrap',
-        borderRight: '2px solid #8EB69B',
-        paddingRight: '9px',
-        textShadow: '0 0 45px rgba(142, 182, 155, 0.18)'
-    });
+   // Nombre principal.
+gsap.set(nameText, {
+    fontFamily: "'Syne', sans-serif",
+    fontSize: 'clamp(2.1rem, 4.8vw, 4rem)',
+    fontWeight: 700,
+    letterSpacing: '-0.045em',
+    lineHeight: 1.12,
+    color: '#DAF1DE',
+    whiteSpace: 'nowrap',
+    borderRight: '2px solid #8EB69B',
+    paddingRight: '7px',
+    textShadow: '0 0 28px rgba(142, 182, 155, 0.12)'
+});
 
-    // Estado inicial de los textos secundarios.
-    gsap.set([welcomeText, roleText], {
-        opacity: 0,
-        y: 12
-    });
+// Estado inicial.
+gsap.set([welcomeText, roleText], {
+    opacity: 0,
+    y: 12
+});
 
-    // Mensaje de bienvenida.
-    gsap.set(welcomeText, {
-        fontFamily: "'Inter', sans-serif",
-        fontSize: 'clamp(0.7rem, 1.3vw, 0.85rem)',
-        fontWeight: 700,
-        letterSpacing: '0.22em',
-        lineHeight: 1.7,
-        color: '#8EB69B'
-    });
+// Bienvenida.
+gsap.set(welcomeText, {
+    fontFamily: "'Inter', sans-serif",
+    fontSize: 'clamp(0.68rem, 1vw, 0.8rem)',
+    fontWeight: 600,
+    letterSpacing: '0.15em',
+    lineHeight: 1.6,
+    color: '#8EB69B'
+});
 
-    // Especialidades profesionales.
-    gsap.set(roleText, {
-        fontFamily: "'Inter', sans-serif",
-        fontSize: 'clamp(0.85rem, 1.7vw, 1.1rem)',
-        fontWeight: 500,
-        letterSpacing: '0.025em',
-        lineHeight: 1.8,
-        color: '#DAF1DE'
-    });
+// Especialidades.
+gsap.set(roleText, {
+    fontFamily: "'Inter', sans-serif",
+    fontSize: 'clamp(0.82rem, 1.2vw, 0.95rem)',
+    fontWeight: 400,
+    letterSpacing: '0.015em',
+    lineHeight: 1.7,
+    color: '#DAF1DE'
+});
+    
     // Escritura del nombre, carácter por carácter.
     const fullName = 'Jamsle Porcena';
 
