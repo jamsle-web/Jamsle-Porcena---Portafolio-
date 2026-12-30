@@ -615,43 +615,91 @@ document.addEventListener('DOMContentLoaded', () => {
 
     gsap.registerPlugin(ScrollTrigger);
 
-   /* INTRO Y HERO */
-const intro = gsap.timeline();
 
-intro.from('.profile-card', {
-    opacity: 0,
-    y: 24,
-    scale: 0.96,
-    duration: 0.7,
-    ease: 'power3.out'
-})
-.to('.loader-progress span', {
-    scaleX: 1,
-    duration: 4,
-    ease: 'none'
-})
-.to('.profile-card', {
-    opacity: 0,
-    y: -18,
-    scale: 0.97,
-    duration: 0.35,
-    ease: 'power2.in'
-})
-.to('.loader', {
-    y: '-100%',
-    duration: 0.8,
-    ease: 'power4.inOut'
-})
-.from('.hero-panel', {
-    y: 50,
-    opacity: 0,
-    duration: 1,
-    ease: 'power3.out'
-}, '-=0.5');
-    
-/* FADE-UP GENERAL
-   Excluimos las tarjetas de Trayectoria para evitar
-   conflictos con su animación independiente. */
+/* INTRO PROFESIONAL — JAMSLE PORCENA */
+
+const loader = document.querySelector('.loader');
+const intro = gsap.timeline({ paused: true });
+
+if (loader) {
+    const loaderProfile = loader.querySelector('.loader-profile');
+    const loaderProgress = loader.querySelector('.loader-progress');
+
+    const introName = document.createElement('div');
+    introName.className = 'loader-name-intro';
+
+    const nameText = document.createElement('span');
+    nameText.className = 'loader-name-intro__text';
+
+    introName.appendChild(nameText);
+    loader.appendChild(introName);
+
+    // Ocultar tarjeta y barra anteriores.
+    gsap.set([loaderProfile, loaderProgress].filter(Boolean), {
+        display: 'none'
+    });
+
+    // Presentación centrada.
+    gsap.set(introName, {
+        position: 'absolute',
+        inset: 0,
+        display: 'grid',
+        placeItems: 'center',
+        zIndex: 20
+    });
+
+    gsap.set(nameText, {
+        fontFamily: "'Syne', sans-serif",
+        fontSize: 'clamp(2rem, 7vw, 5rem)',
+        fontWeight: 700,
+        letterSpacing: '-0.045em',
+        color: '#DAF1DE',
+        whiteSpace: 'nowrap',
+        borderRight: '2px solid #8EB69B',
+        paddingRight: '7px'
+    });
+
+    const fullName = 'Jamsle Porcena';
+
+    // Escritura carácter por carácter.
+    [...fullName].forEach((character, index) => {
+        intro.call(() => {
+            nameText.textContent += character;
+        }, null, index * 0.09);
+    });
+
+    // Pausa de 1 segundo al terminar el nombre.
+    intro.to({}, { duration: 1 });
+
+    // Desaparición de la firma.
+    intro.to(nameText, {
+        borderColor: 'transparent',
+        duration: 0.2
+    });
+
+    intro.to(introName, {
+        opacity: 0,
+        y: -12,
+        duration: 0.45,
+        ease: 'power2.in'
+    });
+
+    // Entrada del portafolio.
+    intro.to(loader, {
+        y: '-100%',
+        duration: 0.8,
+        ease: 'power4.inOut'
+    });
+
+    intro.from('.hero-panel', {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+    }, '-=0.35');
+}
+
+/* FADE-UP GENERAL */
 
 const generalFadeElements = gsap.utils
     .toArray('.fade-up')
@@ -670,6 +718,10 @@ if (generalFadeElements.length) {
         ease: 'power3.out'
     }, '-=0.6');
 }
+
+// Iniciar la secuencia.
+intro.play();
+
 
     /* TÍTULOS REVEAL */
     gsap.utils.toArray('.reveal-text').forEach((element) => {
