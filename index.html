@@ -241,9 +241,161 @@
                 >
             </div>
         </div>
-        <!-- FIN FOTOGRAFÍA -->
-        <div class="jp-badge-container" id="jpBadge3D">
-    <!-- Aquí integraremos el badge 3D -->
+       <!-- FIN FOTOGRAFÍA -->
+
+<div class="jp-badge-container" id="jpBadge3D">
+
+    <div class="ambient-glow"></div>
+
+    <div class="scene-3d" id="scene3d">
+
+        <div class="floor-shadow" id="floorShadow"></div>
+
+        <div class="badge-rig" id="badgeRig">
+
+            <!-- CORDÓN TEXTIL -->
+            <div class="lanyard-3d">
+                <div class="strap"></div>
+                <div class="strap-fold"></div>
+            </div>
+
+            <!-- CLIP METÁLICO -->
+            <div class="clip-3d">
+                <svg viewBox="0 0 64 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="clipMetal" x1="0" y1="0" x2="64" y2="86">
+                            <stop stop-color="#F4F7F5"/>
+                            <stop offset=".25" stop-color="#71858A"/>
+                            <stop offset=".5" stop-color="#E5ECE8"/>
+                            <stop offset=".75" stop-color="#65777B"/>
+                            <stop offset="1" stop-color="#DCE7E1"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M23 3H41V19C41 25 46 29 46 36V43H18V36C18 29 23 25 23 19V3Z" fill="url(#clipMetal)" stroke="#D8E5DF" stroke-width="1.5"/>
+                    <path d="M23 8H41" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+                    <rect x="18" y="39" width="28" height="13" rx="4" fill="url(#clipMetal)" stroke="#DCE7E1"/>
+                    <path d="M32 51V62" stroke="#DCE7E1" stroke-width="5"/>
+                    <path d="M32 60C20 60 17 68 17 74C17 82 25 84 32 84C39 84 47 82 47 74C47 68 44 60 32 60Z" stroke="url(#clipMetal)" stroke-width="5" fill="none"/>
+                    <path d="M22 72C23 66 27 64 32 64" stroke="#FFFFFF" stroke-width="1.5" opacity=".7"/>
+                </svg>
+            </div>
+
+            <!-- FUNDA -->
+            <div class="holder-3d">
+
+                <div class="holder-edge"></div>
+                <div class="slot-center"></div>
+                <div class="slot-side left"></div>
+                <div class="slot-side right"></div>
+
+                <!-- FRONTAL -->
+                <div class="card-face card-front">
+
+                    <header class="card-header">
+                        <div class="brand-left">
+                            <svg class="brand-logo" viewBox="0 0 40 40" fill="none">
+                                <rect x="1" y="1" width="38" height="38" rx="11" stroke="#8FD1A8" stroke-width="1.5"/>
+                                <path d="M11 29V11H20C26 11 29 14 29 20C29 26 26 29 20 29H11Z" stroke="#A8E6C1" stroke-width="2.5"/>
+                                <path d="M20 20L29 29" stroke="#8FD1A8" stroke-width="2"/>
+                            </svg>
+                            <div>
+                                <div class="brand-title">JAMSLE <span>PORCENA</span></div>
+                                <div class="brand-sub">PERSONAL IDENTITY</div>
+                            </div>
+                        </div>
+                        <div class="status-pill">
+                            <span class="status-dot"></span>
+                            Available
+                        </div>
+                    </header>
+
+                    <div class="photo-area">
+                        <div class="avatar-ring">
+                            <div class="avatar-inner">
+                                <img src="https://i.postimg.cc/SKrgYWmr/Retrato-de-un-202604091107-(1).jpg" alt="Retrato de Jamsle Porcena">
+                            </div>
+                        </div>
+
+                        <div class="identity">
+                            <div class="person-name">Jamsle Porcena</div>
+                            <div class="person-role">Web Developer &amp; UI/UX Designer</div>
+                            <div class="person-location">⌖ Dominican Republic</div>
+                        </div>
+                    </div>
+
+                    <div class="socials-row">
+                        <a class="social-btn" href="https://www.linkedin.com/in/jamsle-porcena-917593297/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+                        </a>
+                        <a class="social-btn" href="https://github.com/jamsle-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.28-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Specialization</span>
+                            <span class="meta-value">Digital Experiences</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">ID Number</span>
+                            <span class="meta-value">JP-2026-DO</span>
+                        </div>
+                    </div>
+
+                    <div class="green-banner">DIGITAL CREATOR</div>
+
+                </div>
+
+                <!-- REVERSO -->
+                <div class="card-face card-back">
+
+                    <div class="back-header">
+                        <div class="back-title">Digital Identity</div>
+                        <div class="brand-sub">JP · 2026</div>
+                    </div>
+
+                    <div class="back-qr-wrap">
+                        <div class="qr-frame">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fjamsle-porcena-portafolio.vercel.app%2F&color=0d171b&bgcolor=ffffff" alt="Código QR del portafolio de Jamsle Porcena">
+                        </div>
+                        <div class="qr-caption">SCAN TO EXPLORE MY PORTFOLIO</div>
+                        <div class="qr-url">jamsle-porcena-portafolio.vercel.app</div>
+                    </div>
+
+                    <div class="skills-pills">
+                        <span class="skill-pill">Frontend</span>
+                        <span class="skill-pill">UI/UX Design</span>
+                        <span class="skill-pill">Digital Marketing</span>
+                        <span class="skill-pill">AI Workflows</span>
+                    </div>
+
+                    <div class="back-links">
+                        <div><span>Portfolio</span><span>Personal Website</span></div>
+                        <div><span>GitHub</span><span>jamsle-web</span></div>
+                        <div><span>Location</span><span>Dominican Republic</span></div>
+                    </div>
+
+                    <div class="green-banner">CREATE · DESIGN · DEVELOP</div>
+
+                </div>
+
+                <!-- SUPERFICIE TRANSPARENTE -->
+                <div class="holder-front"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="controls-bar">
+        <button class="ctrl-btn" id="btnReset" type="button">Reset</button>
+        <button class="ctrl-btn" id="btnFlip" type="button" aria-pressed="false">Flip</button>
+        <button class="ctrl-btn" id="btnBack" type="button">Back</button>
+        <button class="ctrl-btn" id="btnAuto" type="button" aria-pressed="false">360°</button>
+        <span class="hint-text">Drag to rotate</span>
+    </div>
+
 </div>
 
     </div>
