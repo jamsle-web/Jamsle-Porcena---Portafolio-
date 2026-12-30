@@ -81,19 +81,29 @@ body::before {
 }
 
 
+
 .connect-card::before {
     content: "";
     position: absolute;
     z-index: -1;
-    top: -150px;
+    top: -120px;
     left: 50%;
-    width: 330px;
-    height: 330px;
+    width: 360px;
+    height: 360px;
     transform: translateX(-50%);
     border-radius: 50%;
-    background: rgba(35,83,71,.28);
-    filter: blur(75px);
+
+    background: radial-gradient(
+        circle,
+        rgba(142, 182, 155, 0.22) 0%,
+        rgba(35, 83, 71, 0.12) 40%,
+        transparent 72%
+    );
+
+    filter: blur(55px);
+    pointer-events: none;
 }
+
 
 .connect-card::after {
     content: "";
