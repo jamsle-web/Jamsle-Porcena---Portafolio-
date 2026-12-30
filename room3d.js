@@ -77,6 +77,25 @@
 
     const animatedObjects = [];
 
+   // ==========================================
+// SISTEMAS INTERACTIVOS DE LA HABITACIÓN
+// ==========================================
+
+const monitorSystems = [];
+const rgbLights = [];
+
+let pcPowerSystem = null;
+let roomLightingSystem = null;
+let roomControlUI = null;
+
+let rgbMode = 0;
+
+const rgbPalettes = [
+    { name: 'Emerald', color: 0x00e676 },
+    { name: 'Ice Blue', color: 0x39d5bb },
+    { name: 'Violet', color: 0xb58cff }
+];
+
     // ==========================================
     // UTILIDADES
     // ==========================================
@@ -247,185 +266,314 @@
     // MONITORES
     // ==========================================
 
-    function buildMonitors() {
-        const monitorGroup = new THREE.Group();
-        scene.add(monitorGroup);
+function buildMonitors() {
+    const monitorGroup = new THREE.Group();
+    scene.add(monitorGroup);
 
-        const monitorData = [
-            { x: -2.05, y: 2.72, width: 1.65, height: 1.2, rotation: 0.12, type: 1 },
-            { x: 0, y: 2.9, width: 2.55, height: 1.65, rotation: 0, type: 0 },
-            { x: 2.05, y: 2.72, width: 1.65, height: 1.2, rotation: -0.12, type: 2 }
-        ];
+    const monitorData = [
+        { x: -2.05, y: 2.72, width: 1.65, height: 1.2, rotation: 0.12, type: 1 },
+        { x: 0, y: 2.9, width: 2.55, height: 1.65, rotation: 0, type: 0 },
+        { x: 2.05, y: 2.72, width: 1.65, height: 1.2, rotation: -0.12, type: 2 }
+    ];
 
-        monitorData.forEach(data => {
-            const frame = addBox(
-                data.width, data.height, 0.13,
-                materials.black, data.x, data.y, -2.35, monitorGroup
-            );
+    monitorData.forEach((data, index) => {
+        const frame = addBox(
+            data.width, data.height, 0.13,
+            materials.black, data.x, data.y, -2.35, monitorGroup
+        );
 
-            frame.rotation.y = data.rotation;
+        frame.rotation.y = data.rotation;
 
-            const screen = new THREE.Mesh(
-                new THREE.PlaneGeometry(data.width - 0.13, data.height - 0.13),
-                new THREE.MeshBasicMaterial({
-                    map: createCodeTexture(data.type),
-                    toneMapped: false
-                })
-            );
+        const darkScreen = new THREE.Mesh(
+            new THREE.PlaneGeometry(
+                data.width - 0.13,
+                data.height - 0.13
+            ),
+            new THREE.MeshBasicMaterial({
+                color: 0x020405,
+                toneMapped: false
+            })
+        );
 
-            screen.position.set(data.x, data.y, -2.277);
-            screen.rotation.y = data.rotation;
-            monitorGroup.add(screen);
+        darkScreen.position.set(data.x, data.y, -2.274);
+        darkScreen.rotation.y = data.rotation;
+        monitorGroup.add(darkScreen);
 
-            addBox(0.12, 0.58, 0.12, materials.metal, data.x, 2.12, -2.3, monitorGroup);
-            addBox(0.62, 0.07, 0.4, materials.black, data.x, 1.78, -2.3, monitorGroup);
+        const screen = new THREE.Mesh(
+            new THREE.PlaneGeometry(
+                data.width - 0.13,
+                data.height - 0.13
+            ),
+            new THREE.MeshBasicMaterial({
+                map: createCodeTexture(data.type),
+                toneMapped: false
+            })
+        );
+
+        screen.position.set(data.x, data.y, -2.268);
+        screen.rotation.y = data.rotation;
+        monitorGroup.add(screen);
+
+        addBox(
+            0.12, 0.58, 0.12,
+            materials.metal, data.x, 2.12, -2.3, monitorGroup
+        );
+
+        addBox(
+            0.62, 0.07, 0.4,
+            materials.black, data.x, 1.78, -2.3, monitorGroup
+        );
+
+        monitorSystems.push({
+            index,
+            screen,
+            darkScreen,
+            enabled: true
         });
+    });
 
-        animatedObjects.push({
-            update(time) {
-                monitorGroup.position.y = Math.sin(time * 0.45) * 0.008;
-            }
-        });
-    }
+    animatedObjects.push({
+        update(time) {
+            monitorGroup.position.y = Math.sin(time * 0.45) * 0.008;
+        }
+    });
+}
+
 
     // ==========================================
     // TORRE NVIDIA — DEBAJO DEL ESCRITORIO
     // ==========================================
 
-    function buildPC() {
-        const pc = new THREE.Group();
+   
+function buildPC() {
+    const pc = new THREE.Group();
 
-        // Ubicación bajo el escritorio, lado derecho.
-        // La torre queda entre las patas, sin invadir la superficie.
-        pc.position.set(1.45, 0.04, -1.55);
-        scene.add(pc);
+    // Ubicación bajo el escritorio, lado derecho.
+    pc.position.set(1.45, 0.04, -1.55);
+    scene.add(pc);
 
-        const towerWidth = 0.76;
-        const towerHeight = 1.38;
-        const towerDepth = 0.82;
+    const towerWidth = 0.76;
+    const towerHeight = 1.38;
+    const towerDepth = 0.82;
 
-        // Chasis
+    // Chasis principal.
+    addBox(
+        towerWidth, towerHeight, towerDepth,
+        materials.black,
+        0, towerHeight / 2, 0,
+        pc
+    );
+
+    // Panel de cristal frontal.
+    const glassMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x10221c,
+        roughness: 0.18,
+        metalness: 0.25,
+        transparent: true,
+        opacity: 0.82
+    });
+
+    addBox(
+        towerWidth - 0.08,
+        towerHeight - 0.12,
+        0.025,
+        glassMaterial,
+        0, towerHeight / 2, towerDepth / 2 + 0.014,
+        pc
+    );
+
+    // Perfiles metálicos.
+    [-1, 1].forEach(side => {
         addBox(
-            towerWidth, towerHeight, towerDepth,
-            materials.black,
-            0, towerHeight / 2, 0,
+            0.025, towerHeight - 0.06, 0.035,
+            materials.metal,
+            side * (towerWidth / 2 - 0.025),
+            towerHeight / 2,
+            towerDepth / 2 + 0.035,
             pc
         );
+    });
 
-        // Panel de cristal frontal
-        const glassMaterial = new THREE.MeshPhysicalMaterial({
-            color: 0x10221c,
-            roughness: 0.18,
-            metalness: 0.25,
-            transparent: true,
-            opacity: 0.82
-        });
+    // Base y panel superior.
+    addBox(
+        0.8, 0.045, 0.86,
+        materials.metal,
+        0, 0.025, 0,
+        pc
+    );
 
-        addBox(
-            towerWidth - 0.08,
-            towerHeight - 0.12,
-            0.025,
-            glassMaterial,
-            0, towerHeight / 2, towerDepth / 2 + 0.014,
-            pc
+    addBox(
+        0.76, 0.035, 0.82,
+        materials.metal,
+        0, towerHeight - 0.015, 0,
+        pc
+    );
+
+    // Ventiladores frontales.
+    const fanGroup = new THREE.Group();
+    fanGroup.position.set(0, 0, towerDepth / 2 + 0.055);
+    pc.add(fanGroup);
+
+    const fanRingMaterial = new THREE.MeshBasicMaterial({
+        color: rgbPalettes[rgbMode].color,
+        toneMapped: false,
+        transparent: true,
+        opacity: 1
+    });
+
+    // Registrar material para el futuro control RGB.
+    rgbLights.push(fanRingMaterial);
+
+    const fanCenters = [0.35, 0.69, 1.03];
+
+    fanCenters.forEach(y => {
+        const fan = new THREE.Group();
+        fan.position.y = y;
+        fanGroup.add(fan);
+
+        const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.115, 0.012, 8, 32),
+            fanRingMaterial
         );
 
-        // Perfiles metálicos
-        [-1, 1].forEach(side => {
-            addBox(
-                0.025, towerHeight - 0.06, 0.035,
+        fan.add(ring);
+
+        for (let i = 0; i < 5; i++) {
+            const blade = addBox(
+                0.025, 0.095, 0.012,
                 materials.metal,
-                side * (towerWidth / 2 - 0.025),
-                towerHeight / 2,
-                towerDepth / 2 + 0.035,
-                pc
+                0, 0.045, 0.006,
+                fan
             );
-        });
 
-        // Base y panel superior
-        addBox(0.8, 0.045, 0.86, materials.metal, 0, 0.025, 0, pc);
-        addBox(0.76, 0.035, 0.82, materials.metal, 0, towerHeight - 0.015, 0, pc);
+            blade.rotation.z = i * Math.PI * 2 / 5;
+        }
 
-        // Ventiladores frontales
-        const fanGroup = new THREE.Group();
-        fanGroup.position.set(0, 0, towerDepth / 2 + 0.055);
-        pc.add(fanGroup);
-
-        const fanRingMaterial = new THREE.MeshBasicMaterial({
-            color: 0x8eb69b,
-            toneMapped: false
-        });
-
-        const fanCenters = [0.35, 0.69, 1.03];
-
-        fanCenters.forEach(y => {
-            const fan = new THREE.Group();
-            fan.position.y = y;
-            fanGroup.add(fan);
-
-            const ring = new THREE.Mesh(
-                new THREE.TorusGeometry(0.115, 0.012, 8, 32),
-                fanRingMaterial
-            );
-            fan.add(ring);
-
-            for (let i = 0; i < 5; i++) {
-                const blade = addBox(
-                    0.025, 0.095, 0.012,
-                    materials.metal, 0, 0.045, 0.006, fan
-                );
-                blade.rotation.z = i * Math.PI * 2 / 5;
-            }
-
-            addSphere(0.025, materials.metal, 0, 0, 0.018, fan);
-        });
-
-        // Insignia NVIDIA tipográfica discreta
-        const badgeCanvas = document.createElement('canvas');
-        badgeCanvas.width = 512;
-        badgeCanvas.height = 128;
-
-        const ctx = badgeCanvas.getContext('2d');
-        ctx.clearRect(0, 0, 512, 128);
-        ctx.fillStyle = '#8eb69b';
-        ctx.font = 'bold 54px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText('NVIDIA', 256, 82);
-
-        const badgeTexture = new THREE.CanvasTexture(badgeCanvas);
-        badgeTexture.encoding = THREE.sRGBEncoding;
-
-        const badge = new THREE.Mesh(
-            new THREE.PlaneGeometry(0.48, 0.12),
-            new THREE.MeshBasicMaterial({
-                map: badgeTexture,
-                transparent: true,
-                toneMapped: false
-            })
+        addSphere(
+            0.025,
+            materials.metal,
+            0, 0, 0.018,
+            fan
         );
+    });
 
-        badge.position.set(0, 0.17, towerDepth / 2 + 0.06);
-        pc.add(badge);
+    // Insignia NVIDIA.
+    const badgeCanvas = document.createElement('canvas');
+    badgeCanvas.width = 512;
+    badgeCanvas.height = 128;
 
-        // Iluminación interna verde muy contenida
-        const pcLight = new THREE.PointLight(0x235347, 0.45, 1.4);
-        pcLight.position.set(0, 0.75, 0.1);
-        pc.add(pcLight);
+    const ctx = badgeCanvas.getContext('2d');
+    ctx.clearRect(0, 0, 512, 128);
+    ctx.fillStyle = '#8eb69b';
+    ctx.font = 'bold 54px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('NVIDIA', 256, 82);
 
-        animatedObjects.push({
-            update(time) {
-                fanGroup.children.forEach((fan, index) => {
-                    if (index % 2 === 0) {
-                        fan.rotation.z = time * 2.2;
-                    } else {
-                        fan.rotation.z = -time * 2.2;
-                    }
+    const badgeTexture = new THREE.CanvasTexture(badgeCanvas);
+    badgeTexture.encoding = THREE.sRGBEncoding;
+
+    const badgeMaterial = new THREE.MeshBasicMaterial({
+        map: badgeTexture,
+        transparent: true,
+        toneMapped: false
+    });
+
+    const badge = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.48, 0.12),
+        badgeMaterial
+    );
+
+    badge.position.set(0, 0.17, towerDepth / 2 + 0.06);
+    pc.add(badge);
+
+    // Iluminación interna.
+    const pcLight = new THREE.PointLight(
+        rgbPalettes[rgbMode].color,
+        0.45,
+        1.4
+    );
+
+    pcLight.position.set(0, 0.75, 0.1);
+    pc.add(pcLight);
+
+    // Botón frontal de encendido.
+    const powerButtonMaterial = new THREE.MeshStandardMaterial({
+        color: 0x26332e,
+        emissive: rgbPalettes[rgbMode].color,
+        emissiveIntensity: 1.2,
+        metalness: 0.6,
+        roughness: 0.35
+    });
+
+    rgbLights.push(powerButtonMaterial);
+
+    const powerButton = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.035, 0.035, 0.018, 24),
+        powerButtonMaterial
+    );
+
+    powerButton.rotation.x = Math.PI / 2;
+
+    powerButton.position.set(
+        0.29,
+        towerHeight - 0.12,
+        towerDepth / 2 + 0.035
+    );
+
+    pc.add(powerButton);
+
+    // Estado central del PC.
+    pcPowerSystem = {
+        enabled: true,
+        intensity: 1,
+        targetIntensity: 1,
+        fanGroup,
+        fanRingMaterial,
+        pcLight,
+        powerButtonMaterial,
+        powerButton,
+        badge,
+        badgeTexture,
+        badgeMaterial,
+        pc
+    };
+
+    // Animación y transición de encendido.
+    animatedObjects.push({
+        update(time, delta) {
+            const state = pcPowerSystem;
+
+            if (!state) return;
+
+            // Suavizado de iluminación.
+            const smoothing = 1 - Math.exp(-delta * 5);
+
+            state.intensity += (
+                state.targetIntensity - state.intensity
+            ) * smoothing;
+
+            // Ventiladores: giran únicamente cuando el PC está encendido.
+            if (state.enabled) {
+                state.fanGroup.children.forEach((fan, index) => {
+                    const direction = index % 2 === 0 ? 1 : -1;
+
+                    fan.rotation.z += direction * delta * 2.2;
                 });
-
-                pcLight.intensity = 0.38 + Math.sin(time * 1.5) * 0.06;
             }
-        });
-    }
+
+            // Luz interna progresiva.
+            state.pcLight.intensity = state.intensity * 0.45;
+
+            // Brillo de los ventiladores.
+            state.fanRingMaterial.opacity = state.intensity;
+
+            // Indicador frontal.
+            state.powerButtonMaterial.emissiveIntensity =
+                state.intensity * 1.2;
+        }
+    });
+}
+
 
     // ==========================================
     // TECLADO, MOUSE Y AURICULARES
