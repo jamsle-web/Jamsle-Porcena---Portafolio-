@@ -654,11 +654,12 @@ intro.from('.profile-card', {
        conflictos con su animación independiente. */
    const generalFadeElements = gsap.utils
     .toArray('.fade-up')
-    .filter(element =>
-        !element.closest('#timeline') &&
-        !element.closest('.pricing-grid') &&
-        !element.closest('.contact-grid')
-    );
+   .filter(element =>
+    !element.closest('#timeline') &&
+    !element.closest('.pricing-grid') &&
+    !element.closest('.contact-grid') &&
+    !element.matches('.custom-project')
+);
 
     if (generalFadeElements.length) {
         intro.from(generalFadeElements, {
