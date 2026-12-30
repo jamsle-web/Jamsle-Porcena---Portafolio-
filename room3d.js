@@ -649,12 +649,12 @@
             lampMetal, 0.37, 0.68, 0, lamp
         );
         upperArm.rotation.z = 0.58;
-
-        // Cabezal articulado
-        const headGroup = new THREE.Group();
-        headGroup.position.set(0.49, 0.82, 0);
-        headGroup.rotation.z = Math.PI;
-        lamp.add(headGroup);
+       
+// Cabezal articulado — orientación correcta hacia abajo
+const headGroup = new THREE.Group();
+headGroup.position.set(0.49, 0.82, 0);
+headGroup.rotation.set(0, 0, 0);
+lamp.add(headGroup);
 
         // Pantalla cónica exterior
         const shade = new THREE.Mesh(
