@@ -616,70 +616,117 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
 
 
-/* INTRO PROFESIONAL — JAMSLE PORCENA */
+
+/* ===== INTRO PROFESIONAL — JAMSLE PORCENA ===== */
 
 const loader = document.querySelector('.loader');
 const intro = gsap.timeline({ paused: true });
 
 if (loader) {
-    const loaderProfile = loader.querySelector('.loader-profile');
-    const loaderProgress = loader.querySelector('.loader-progress');
+    // Contenedor principal de la introducción.
+    const introContent = document.createElement('div');
+    introContent.className = 'loader-intro-content';
 
-    const introName = document.createElement('div');
-    introName.className = 'loader-name-intro';
-
+    // Nombre animado.
     const nameText = document.createElement('span');
     nameText.className = 'loader-name-intro__text';
 
-    introName.appendChild(nameText);
-    loader.appendChild(introName);
+    // Mensaje de bienvenida.
+    const welcomeText = document.createElement('span');
+    welcomeText.className = 'loader-welcome-text';
+    welcomeText.textContent = 'BIENVENIDO A MI PORTAFOLIO PROFESIONAL';
 
-    // Ocultar tarjeta y barra anteriores.
-    gsap.set([loaderProfile, loaderProgress].filter(Boolean), {
-        display: 'none'
-    });
+    // Especialidades.
+    const roleText = document.createElement('span');
+    roleText.className = 'loader-role-text';
+    roleText.textContent = 'Desarrollo Web  ·  Diseño UI/UX  ·  Marketing Digital';
 
-    // Presentación centrada.
-    gsap.set(introName, {
+    introContent.append(nameText, welcomeText, roleText);
+    loader.appendChild(introContent);
+
+    // Composición visual.
+    gsap.set(introContent, {
         position: 'absolute',
         inset: 0,
-        display: 'grid',
-        placeItems: 'center',
-        zIndex: 20
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        textAlign: 'center',
+        padding: '24px',
+        zIndex: 20,
+        gap: '18px'
     });
 
     gsap.set(nameText, {
         fontFamily: "'Syne', sans-serif",
-        fontSize: 'clamp(2rem, 7vw, 5rem)',
+        fontSize: 'clamp(2.2rem, 7vw, 5rem)',
         fontWeight: 700,
         letterSpacing: '-0.045em',
+        lineHeight: 1.1,
         color: '#DAF1DE',
         whiteSpace: 'nowrap',
         borderRight: '2px solid #8EB69B',
         paddingRight: '7px'
     });
 
+    gsap.set([welcomeText, roleText], {
+        opacity: 0,
+        y: 12
+    });
+
+    gsap.set(welcomeText, {
+        fontFamily: "'Inter', sans-serif",
+        fontSize: 'clamp(0.68rem, 1.5vw, 0.9rem)',
+        fontWeight: 600,
+        letterSpacing: '0.16em',
+        color: '#8EB69B'
+    });
+
+    gsap.set(roleText, {
+        fontFamily: "'Inter', sans-serif",
+        fontSize: 'clamp(0.78rem, 1.8vw, 1rem)',
+        fontWeight: 400,
+        letterSpacing: '0.02em',
+        lineHeight: 1.6,
+        color: '#DAF1DE'
+    });
+
+    // Escritura del nombre, carácter por carácter.
     const fullName = 'Jamsle Porcena';
 
-    // Escritura carácter por carácter.
     [...fullName].forEach((character, index) => {
         intro.call(() => {
             nameText.textContent += character;
         }, null, index * 0.09);
     });
 
-    // Pausa de 1 segundo al terminar el nombre.
-    intro.to({}, { duration: 1 });
+    // Pausa después de escribir el nombre.
+    intro.to({}, { duration: 0.4 });
 
-    // Desaparición de la firma.
-    intro.to(nameText, {
-        borderColor: 'transparent',
-        duration: 0.2
+    // Aparición del mensaje de bienvenida.
+    intro.to(welcomeText, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power3.out'
     });
 
-    intro.to(introName, {
+    // Aparición de las especialidades.
+    intro.to(roleText, {
+        opacity: 1,
+        y: 0,
+        duration: 0.55,
+        ease: 'power3.out'
+    }, '-=0.25');
+
+    // Tiempo para leer la presentación.
+    intro.to({}, { duration: 1 });
+
+    // Despedida de la introducción.
+    intro.to(introContent, {
         opacity: 0,
-        y: -12,
+        y: -15,
         duration: 0.45,
         ease: 'power2.in'
     });
@@ -691,6 +738,7 @@ if (loader) {
         ease: 'power4.inOut'
     });
 
+    // Entrada del Hero.
     intro.from('.hero-panel', {
         y: 50,
         opacity: 0,
@@ -699,7 +747,7 @@ if (loader) {
     }, '-=0.35');
 }
 
-/* FADE-UP GENERAL */
+/* ===== FADE-UP GENERAL ===== */
 
 const generalFadeElements = gsap.utils
     .toArray('.fade-up')
@@ -721,6 +769,7 @@ if (generalFadeElements.length) {
 
 // Iniciar la secuencia.
 intro.play();
+
 
 
     /* TÍTULOS REVEAL */
