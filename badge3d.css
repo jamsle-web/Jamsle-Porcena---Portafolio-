@@ -1,0 +1,866 @@
+
+/* ==========================================
+   JAMSLE PORCENA — 3D PHYSICAL BADGE
+   Estilos aislados del portafolio
+   ========================================== */
+
+.jp-badge-container {
+  --jp-mint: #8fd1a8;
+  --jp-mint-bright: #a8e6c1;
+  --jp-mint-dark: #2b5c4b;
+  --jp-text: #f3f7f5;
+  --jp-muted: #8da39b;
+
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  color: var(--jp-text);
+  font-family: Inter, sans-serif;
+}
+
+.jp-badge-container *,
+.jp-badge-container *::before,
+.jp-badge-container *::after {
+  box-sizing: border-box;
+}
+
+.jp-badge-container .ambient-glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(143,209,168,.13),
+    rgba(43,92,75,.04) 48%,
+    transparent 72%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.jp-badge-container .scene-3d {
+  width: 420px;
+  height: 690px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1500px;
+  perspective-origin: 50% 42%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.jp-badge-container .scene-3d:active {
+  cursor: grabbing;
+}
+
+.jp-badge-container .badge-rig {
+  position: relative;
+  width: 380px;
+  height: 640px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform-origin: 50% 120px;
+  will-change: transform;
+}
+
+.jp-badge-container .floor-shadow {
+  position: absolute;
+  bottom: 2px;
+  width: 290px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(0,0,0,.78),
+    rgba(0,0,0,.3) 50%,
+    transparent 75%
+  );
+  filter: blur(10px);
+  transform: translateZ(-45px) rotateX(80deg);
+  pointer-events: none;
+}
+
+/* CORDÓN TEXTIL */
+
+.jp-badge-container .lanyard-3d {
+  width: 46px;
+  height: 140px;
+  margin-bottom: -14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+
+.jp-badge-container .strap {
+  width: 40px;
+  height: 90px;
+  position: relative;
+  border-radius: 3px 3px 0 0;
+  border-left: 1.5px dashed rgba(143,209,168,.2);
+  border-right: 1.5px dashed rgba(143,209,168,.2);
+  background: repeating-linear-gradient(
+    90deg,
+    #090d0f 0,
+    #1b2528 2px,
+    #07090a 4px,
+    #172023 6px
+  );
+  box-shadow:
+    inset 4px 0 8px rgba(0,0,0,.85),
+    inset -4px 0 8px rgba(0,0,0,.85),
+    0 6px 14px rgba(0,0,0,.55);
+  transform: translateZ(8px);
+}
+
+.jp-badge-container .strap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.65),
+    rgba(143,209,168,.09) 50%,
+    rgba(0,0,0,.7)
+  );
+}
+
+.jp-badge-container .strap-fold {
+  width: 42px;
+  height: 24px;
+  margin-top: -4px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(90deg,#07090a,#202d31 48%,#080b0c);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.1),
+    0 8px 14px rgba(0,0,0,.7);
+  transform: translateZ(9px);
+  z-index: 2;
+}
+
+/* CLIP METÁLICO */
+
+.jp-badge-container .clip-3d {
+  width: 64px;
+  height: 86px;
+  margin-top: -14px;
+  position: relative;
+  z-index: 6;
+  transform: translateZ(20px);
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.65));
+}
+
+.jp-badge-container .clip-3d svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* FUNDA TRANSPARENTE CON PROFUNDIDAD */
+
+.jp-badge-container .holder-3d {
+  width: 368px;
+  height: 512px;
+  margin-top: -10px;
+  position: relative;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+  z-index: 4;
+}
+
+.jp-badge-container .holder-edge {
+  position: absolute;
+  inset: 2px;
+  border-radius: 19px;
+  background: linear-gradient(
+    180deg,
+    #34484e,
+    #17282e 38%,
+    #0b1519 100%
+  );
+  transform: translateZ(0);
+  box-shadow:
+    0 0 0 1px rgba(143,209,168,.18),
+    0 14px 28px rgba(0,0,0,.4),
+    inset 0 1px 2px rgba(255,255,255,.2);
+}
+
+.jp-badge-container .holder-front {
+  position: absolute;
+  inset: 0;
+  padding: 34px 15px 15px;
+  border: 1.5px solid rgba(174,230,193,.42);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(200,255,224,.13),
+    rgba(18,34,40,.16) 28%,
+    rgba(10,19,23,.24) 70%,
+    rgba(143,209,168,.12)
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.25),
+    inset 0 -3px 6px rgba(0,0,0,.4),
+    inset 2px 0 5px rgba(143,209,168,.2),
+    0 0 0 1px rgba(255,255,255,.04);
+  transform: translateZ(10px);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.jp-badge-container .holder-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    rgba(255,255,255,.24),
+    rgba(255,255,255,.04) 24%,
+    transparent 25%,
+    transparent 70%,
+    rgba(143,209,168,.15) 71%,
+    transparent 86%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.jp-badge-container .holder-front::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 17px;
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 0 8px rgba(255,255,255,.06);
+}
+
+.jp-badge-container .slot-center,
+.jp-badge-container .slot-side {
+  position: absolute;
+  background: linear-gradient(180deg,#080f11,#1c3036 60%,#263c42);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.9),
+    0 1px 1px rgba(143,209,168,.35);
+  transform: translateZ(11px);
+  z-index: 6;
+}
+
+.jp-badge-container .slot-center {
+  top: 11px;
+  left: 50%;
+  width: 62px;
+  height: 13px;
+  border-radius: 10px;
+  transform: translateX(-50%) translateZ(11px);
+}
+
+.jp-badge-container .slot-side {
+  top: 13px;
+  width: 24px;
+  height: 9px;
+  border-radius: 6px;
+}
+
+.jp-badge-container .slot-side.left { left: 42px; }
+.jp-badge-container .slot-side.right { right: 42px; }
+
+/* TARJETA INTERNA: DOS CARAS */
+
+.jp-badge-container .card-face {
+  position: absolute;
+  inset: 24px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 6px 16px rgba(0,0,0,.55),
+    inset 0 0 0 1px rgba(143,209,168,.22);
+}
+
+.jp-badge-container .card-front {
+  padding: 10px 11px 9px;
+  background: linear-gradient(
+    180deg,#0f1d22 0%,#0b1519 55%,#091216 100%
+  );
+  transform: translateZ(4px);
+  z-index: 3;
+}
+
+.jp-badge-container .card-back {
+  padding: 14px;
+  justify-content: space-between;
+  background: linear-gradient(
+    165deg,#102127 0%,#0a1418 55%,#081014 100%
+  );
+  transform: rotateY(180deg) translateZ(4px);
+  z-index: 3;
+}
+
+/* CABECERA */
+
+.jp-badge-container .card-header,
+.jp-badge-container .brand-left,
+.jp-badge-container .status-pill {
+  display: flex;
+  align-items: center;
+}
+
+.jp-badge-container .card-header {
+  justify-content: space-between;
+  padding: 2px 4px 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(143,209,168,.14);
+  gap: 6px;
+}
+
+.jp-badge-container .brand-left { gap: 8px; }
+
+.jp-badge-container .brand-logo {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(143,209,168,.45));
+}
+
+.jp-badge-container .brand-title {
+  font-family: Montserrat,sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  line-height: 1.05;
+}
+
+.jp-badge-container .brand-title span { color: var(--jp-mint); }
+
+.jp-badge-container .brand-sub {
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--jp-muted);
+}
+
+.jp-badge-container .status-pill {
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--jp-mint-dark);
+  border-radius: 999px;
+  background: #122c24;
+  color: #b7ebd0;
+  font-size: 8.8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.jp-badge-container .status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--jp-mint);
+  box-shadow: 0 0 8px var(--jp-mint);
+  animation: jpBadgePulse 2s infinite;
+}
+
+@keyframes jpBadgePulse {
+  50% { transform: scale(1.25); opacity: .7; }
+}
+
+/* FOTOGRAFÍA E IDENTIDAD */
+
+.jp-badge-container .photo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 8px;
+}
+
+.jp-badge-container .avatar-ring {
+  width: 162px;
+  height: 162px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 180deg,
+    #8fd1a8,
+    #2b5c4b 120deg,
+    #a8e6c1 240deg,
+    #8fd1a8
+  );
+  box-shadow:
+    0 0 24px rgba(143,209,168,.28),
+    0 8px 18px rgba(0,0,0,.55);
+}
+
+.jp-badge-container .avatar-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #0b1519;
+  border-radius: 50%;
+  background: #0b1418;
+}
+
+.jp-badge-container .avatar-inner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: contrast(1.04) saturate(1.03);
+}
+
+.jp-badge-container .avatar-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(143,209,168,.16),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.jp-badge-container .identity {
+  margin-top: 9px;
+  text-align: center;
+}
+
+.jp-badge-container .person-name {
+  font-family: Montserrat,sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .9px;
+  line-height: 1.1;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.jp-badge-container .person-role {
+  margin-top: 3px;
+  color: var(--jp-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.jp-badge-container .person-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: #a9c2b8;
+  font-size: 10.5px;
+}
+
+/* REDES SOCIALES */
+
+.jp-badge-container .socials-row {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 10px 0 8px;
+}
+
+.jp-badge-container .social-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(143,209,168,.22);
+  border-radius: 8px;
+  background: rgba(18,34,40,.9);
+  color: #cfe3db;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.jp-badge-container .social-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.jp-badge-container .social-btn:hover {
+  border-color: var(--jp-mint);
+  color: var(--jp-mint-bright);
+  box-shadow: 0 0 12px rgba(143,209,168,.28);
+}
+
+/* METADATOS */
+
+.jp-badge-container .meta-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  margin-top: auto;
+  padding: 7px 9px;
+  border: 1px solid rgba(143,209,168,.14);
+  border-radius: 9px;
+  background: rgba(15,29,34,.85);
+  font-size: 9.5px;
+}
+
+.jp-badge-container .meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.jp-badge-container .meta-label {
+  color: #6f8b81;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.jp-badge-container .meta-value {
+  color: #dcebe4;
+  font-weight: 600;
+}
+
+/* BANNER */
+
+.jp-badge-container .green-banner {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#9be0b8,#7cc69b 55%,#5da982);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    0 4px 12px rgba(143,209,168,.25);
+  color: #071410;
+  font-family: Montserrat,sans-serif;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* REVERSO Y QR */
+
+.jp-badge-container .back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(143,209,168,.16);
+}
+
+.jp-badge-container .back-title {
+  color: var(--jp-mint);
+  font-family: Montserrat,sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.jp-badge-container .back-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+  padding: 14px;
+  border: 1px solid rgba(143,209,168,.24);
+  border-radius: 14px;
+  background: rgba(15,29,34,.85);
+  box-shadow: inset 0 0 20px rgba(143,209,168,.06);
+}
+
+.jp-badge-container .qr-frame {
+  padding: 9px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+
+.jp-badge-container .qr-frame img {
+  width: 122px;
+  height: 122px;
+  display: block;
+  object-fit: contain;
+}
+
+.jp-badge-container .qr-caption {
+  margin-top: 9px;
+  color: #cfe3db;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.jp-badge-container .qr-url {
+  margin-top: 3px;
+  color: var(--jp-mint);
+  font-family: monospace;
+  font-size: 9.5px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.jp-badge-container .skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.jp-badge-container .skill-pill {
+  padding: 4px 9px;
+  border: 1px solid rgba(143,209,168,.25);
+  border-radius: 999px;
+  background: rgba(18,44,36,.85);
+  color: #b7ebd0;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.jp-badge-container .back-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid rgba(143,209,168,.12);
+  border-radius: 9px;
+  background: rgba(12,23,27,.85);
+  color: #a5bdb4;
+  font-size: 9.5px;
+}
+
+.jp-badge-container .back-links div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jp-badge-container .back-links span:first-child {
+  color: #6e8c81;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+/* CONTROLES */
+
+.jp-badge-container .controls-bar {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(143,209,168,.22);
+  border-radius: 999px;
+  background: rgba(13,23,27,.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.45);
+  transform: translateX(-50%);
+}
+
+.jp-badge-container .ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid rgba(143,209,168,.24);
+  border-radius: 999px;
+  background: rgba(18,34,40,.9);
+  color: #d6e9e1;
+  font-family: Inter,sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.jp-badge-container .ctrl-btn:hover {
+  border-color: var(--jp-mint);
+  background: var(--jp-mint);
+  color: #071410;
+}
+
+.jp-badge-container .ctrl-btn.active {
+  border-color: var(--jp-mint);
+  color: var(--jp-mint);
+  box-shadow: 0 0 12px rgba(143,209,168,.2);
+}
+
+.jp-badge-container .hint-text {
+  padding: 0 4px;
+  color: var(--jp-muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE — HERO BADGE */
+
+.jp-badge-container {
+  width: 100%;
+  min-width: 0;
+  min-height: 620px;
+  padding: 0;
+  overflow: visible;
+}
+
+.jp-badge-container .scene-3d {
+  width: 100%;
+  max-width: 420px;
+  height: 690px;
+  flex-shrink: 0;
+}
+
+.jp-badge-container .controls-bar {
+  max-width: calc(100% - 16px);
+}
+
+@media (max-width: 1024px) {
+  .jp-badge-container {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .jp-badge-container {
+    min-height: 0;
+    flex-direction: column;
+    padding: 0 0 12px;
+  }
+
+  .jp-badge-container .scene-3d {
+    width: 100%;
+    height: 570px;
+    transform: scale(.82);
+    transform-origin: center center;
+    margin: -55px 0;
+  }
+
+  .jp-badge-container .controls-bar {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    transform: none;
+    margin-top: -28px;
+    border-radius: 16px;
+  }
+
+  .jp-badge-container .hint-text {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .jp-badge-container .scene-3d {
+    transform: scale(.72);
+    margin: -85px 0;
+  }
+}
+
+/* ==========================================
+   FIX FINAL — BADGE 3D HERO
+   Controles debajo de la credencial
+   ========================================== */
+
+.jp-badge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 760px;
+  overflow: visible;
+}
+
+.jp-badge-container .scene-3d {
+  flex-shrink: 0;
+}
+
+.jp-badge-container .controls-bar {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  width: max-content;
+  max-width: calc(100% - 20px);
+  margin: 12px auto 20px;
+  padding: 8px 12px;
+  gap: 8px;
+
+  border: 1px solid rgba(143,209,168,.22);
+  border-radius: 999px;
+  background: rgba(13,23,27,.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.45);
+}
+
+@media (max-width: 600px) {
+  .jp-badge-container {
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+
+  .jp-badge-container .controls-bar {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 0;
+    border-radius: 16px;
+  }
+
+  .jp-badge-container .hint-text {
+    display: none;
+  }
+}
+.jp-badge-container .lanyard-3d {
+  transform: translateY(-18px);
+}
