@@ -1250,13 +1250,16 @@ window.portfolioRoom3D = {
     // CONTROL DE LÁMPARA
     // ==========================================
 
-    toggleLamp() {
-        if (!lampInteraction) return;
+   toggleLamp() {
+    if (!lampInteraction) return false;
 
-        lampInteraction.enabled = !lampInteraction.enabled;
-        lampInteraction.targetIntensity =
-            lampInteraction.enabled ? 1 : 0;
-    },
+    lampInteraction.enabled = !lampInteraction.enabled;
+
+    lampInteraction.targetIntensity =
+        lampInteraction.enabled ? 1 : 0;
+
+    return lampInteraction.enabled;
+},
 
     // ==========================================
     // CONTROL DE PC
