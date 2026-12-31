@@ -86,6 +86,7 @@ const rgbLights = [];
 let pcPowerSystem = null;
 let roomLightingSystem = null;
 let roomControlUI = null;
+let deskAccentLight = null;
 
 let rgbMode = 0;
 
@@ -183,7 +184,7 @@ const rgbPalettes = [
         addBox(0.72, 0.55, 1.15, materials.black, -2.05, 1.27, -1.7, desk);
         addBox(0.12, 0.035, 0.035, materials.metal, -2.05, 1.38, -1.1, desk);
 
-        addLight(0x235347, 0.38, 3, 0, 1.35, -0.7);
+        deskAccentLight = addLight(0x235347, 0.38, 3, 0, 1.35, -0.7);
     }
 
     // ==========================================
