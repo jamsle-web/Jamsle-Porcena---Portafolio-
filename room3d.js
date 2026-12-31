@@ -1103,6 +1103,7 @@ function buildLighting() {
     buildBookshelf();
     buildChair();
     buildLamp();
+    buildAmbientRGB();
     buildLighting();
 
     // ==========================================
