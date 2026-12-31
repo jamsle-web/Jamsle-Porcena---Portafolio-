@@ -1241,6 +1241,320 @@ function buildLighting() {
     // ==========================================
 
   
+function createRoomControlUI() {
+    if (roomControlUI) return;
+
+    const style = document.createElement('style');
+    style.id = 'room-control-ui-styles';
+
+    style.textContent = `
+        #room-control-ui {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 10000;
+            width: 270px;
+            color: #e8f3ed;
+            font-family: Inter, sans-serif;
+            pointer-events: auto;
+        }
+
+        #room-control-ui .control-panel {
+            overflow: hidden;
+            border: 1px solid rgba(142,182,155,.25);
+            border-radius: 18px;
+            background: rgba(8,17,16,.88);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 15px 55px rgba(0,0,0,.4),
+                        0 0 25px rgba(35,83,71,.12);
+        }
+
+        #room-control-ui .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid rgba(142,182,155,.13);
+        }
+
+        #room-control-ui .panel-heading {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        #room-control-ui .panel-subtitle {
+            margin-top: 4px;
+            color: #8eb69b;
+            font-size: 10px;
+        }
+
+        #room-control-ui button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        #room-control-ui .collapse-button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(142,182,155,.2);
+            border-radius: 9px;
+            background: rgba(255,255,255,.04);
+            color: #d9eee1;
+        }
+
+        #room-control-ui .panel-content {
+            padding: 14px;
+        }
+
+        #room-control-ui .control-section {
+            margin-bottom: 15px;
+        }
+
+        #room-control-ui .section-title {
+            margin-bottom: 9px;
+            color: #8eb69b;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        #room-control-ui .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        #room-control-ui .control-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            min-height: 42px;
+            padding: 10px;
+            border: 1px solid rgba(142,182,155,.14);
+            border-radius: 11px;
+            background: rgba(255,255,255,.035);
+            color: #dce9e1;
+            font-size: 11px;
+            transition: background .2s ease, border-color .2s ease,
+                        transform .2s ease;
+        }
+
+        #room-control-ui .control-button:hover {
+            transform: translateY(-2px);
+            border-color: rgba(142,182,155,.5);
+            background: rgba(35,83,71,.22);
+        }
+
+        #room-control-ui .control-button.active {
+            border-color: rgba(142,182,155,.5);
+            background: rgba(35,83,71,.28);
+        }
+
+        #room-control-ui .status-dot {
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #59645e;
+        }
+
+        #room-control-ui .active .status-dot {
+            background: #65e6a1;
+            box-shadow: 0 0 9px rgba(101,230,161,.75);
+        }
+
+        #room-control-ui .rgb-button {
+            width: 100%;
+            min-height: 43px;
+            border: 1px solid rgba(142,182,155,.3);
+            border-radius: 11px;
+            background: linear-gradient(
+                110deg,
+                rgba(35,83,71,.42),
+                rgba(142,182,155,.12)
+            );
+            color: #e8f3ed;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        #room-control-ui .rgb-button:hover {
+            border-color: #8eb69b;
+        }
+
+        #room-control-ui .panel-footer {
+            padding-top: 10px;
+            border-top: 1px solid rgba(142,182,155,.12);
+            color: #789184;
+            font-size: 9px;
+            text-align: center;
+        }
+
+        #room-control-ui.collapsed .panel-content {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            #room-control-ui {
+                right: 12px;
+                bottom: 12px;
+                width: min(270px, calc(100vw - 24px));
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    const root = document.createElement('div');
+    root.id = 'room-control-ui';
+
+    root.innerHTML = `
+        <div class="control-panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-heading">Room Controls</div>
+                    <div class="panel-subtitle">Interactive environment</div>
+                </div>
+                <button class="collapse-button"
+                        type="button"
+                        data-action="collapse"
+                        aria-label="Minimize controls">−</button>
+            </div>
+
+            <div class="panel-content">
+                <div class="control-section">
+                    <div class="section-title">Main systems</div>
+                    <div class="control-grid">
+                        <button class="control-button" data-action="lamp">
+                            <span>Lamp</span><span class="status-dot"></span>
+                        </button>
+                        <button class="control-button" data-action="pc">
+                            <span>PC Power</span><span class="status-dot"></span>
+                        </button>
+                        <button class="control-button" data-action="lighting">
+                            <span>Room Lights</span><span class="status-dot"></span>
+                        </button>
+                        <button class="control-button" data-action="desk">
+                            <span>Desk Accent</span><span class="status-dot"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="section-title">Displays</div>
+                    <div class="control-grid" id="room-monitor-controls"></div>
+                </div>
+
+                <div class="control-section">
+                    <div class="section-title">RGB lighting</div>
+                    <button class="rgb-button" data-action="rgb">
+                        Change RGB Color · Emerald
+                    </button>
+                </div>
+
+                <div class="panel-footer">
+                    WILKYJAMS DEV · 3D ENVIRONMENT
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(root);
+    roomControlUI = root;
+
+    const monitorContainer = root.querySelector(
+        '#room-monitor-controls'
+    );
+
+    monitorSystems.forEach((monitor, index) => {
+        const button = document.createElement('button');
+
+        button.className = 'control-button';
+        button.dataset.action = 'monitor';
+        button.dataset.index = String(index);
+        button.innerHTML = `
+            <span>Monitor ${index + 1}</span>
+            <span class="status-dot"></span>
+        `;
+
+        monitorContainer.appendChild(button);
+    });
+
+    function updateStatus() {
+        const states = {
+            lamp: !!(lampInteraction && lampInteraction.enabled),
+            pc: !!(pcPowerSystem && pcPowerSystem.enabled),
+            lighting: !!(roomLightingSystem && roomLightingSystem.enabled),
+            desk: !!(deskAccentLight && deskAccentLight.visible !== false)
+        };
+
+        Object.entries(states).forEach(([action, active]) => {
+            const button = root.querySelector(
+                `[data-action="${action}"]`
+            );
+
+            if (button) button.classList.toggle('active', active);
+        });
+
+        monitorSystems.forEach((monitor, index) => {
+            const button = root.querySelector(
+                `[data-action="monitor"][data-index="${index}"]`
+            );
+
+            if (button) {
+                button.classList.toggle('active', !!monitor.enabled);
+            }
+        });
+    }
+
+    root.addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const api = window.portfolioRoom3D;
+
+        if (action === 'collapse') {
+            root.classList.toggle('collapsed');
+
+            button.textContent = root.classList.contains('collapsed')
+                ? '+'
+                : '−';
+
+            return;
+        }
+
+        if (!api) return;
+
+        if (action === 'lamp') api.toggleLamp();
+        if (action === 'pc') api.togglePC();
+        if (action === 'lighting') api.toggleRoomLighting();
+
+        if (action === 'monitor') {
+            api.toggleMonitor(Number(button.dataset.index));
+        }
+
+        if (action === 'desk' && deskAccentLight) {
+            deskAccentLight.visible = !deskAccentLight.visible;
+        }
+
+        if (action === 'rgb') {
+            const colorName = api.cycleRGB();
+
+            button.textContent = `Change RGB Color · ${colorName || 'Custom'}`;
+        }
+
+        updateStatus();
+    });
+
+    updateStatus();
+}
+
 window.portfolioRoom3D = {
     scene,
     camera,
@@ -1370,7 +1684,7 @@ toggleMonitor(index) {
 
         canvas.style.cursor = '';
 
-        scene.traverse(object => {
+                     scene.traverse(object => {
             if (!object.isMesh) return;
 
             object.geometry.dispose();
@@ -1386,9 +1700,24 @@ toggleMonitor(index) {
             }
         });
 
+        // Limpiar panel de controles.
+        if (roomControlUI) {
+            roomControlUI.remove();
+            roomControlUI = null;
+        }
+
+        const controlStyles = document.getElementById(
+            'room-control-ui-styles'
+        );
+
+        if (controlStyles) {
+            controlStyles.remove();
+        }
+
         renderer.dispose();
     }
 };
 
-})();
+createRoomControlUI();
 
+})();
