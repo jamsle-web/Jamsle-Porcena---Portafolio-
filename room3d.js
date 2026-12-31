@@ -82,6 +82,7 @@
 
 const monitorSystems = [];
 const rgbLights = [];
+const rgbAmbientLights = [];
 
 let pcPowerSystem = null;
 let roomLightingSystem = null;
@@ -948,6 +949,72 @@ lamp.add(headGroup);
         });
     }
 
+// ==========================================
+// RGB AMBIENTAL — WALL WASH + DESK GLOW
+// ==========================================
+
+function buildAmbientRGB() {
+    const ambientColor = new THREE.Color(
+        rgbPalettes[rgbMode].color
+    );
+
+    const ambientPositions = [
+        { x: -3.4, y: 3.4, z: -4.85 },
+        { x: 0, y: 3.7, z: -4.85 },
+        { x: 3.4, y: 3.4, z: -4.85 },
+        { x: 0, y: 1.45, z: -2.55 }
+    ];
+
+    // Barras LED decorativas.
+    const ledMaterial = new THREE.MeshStandardMaterial({
+        color: ambientColor,
+        emissive: ambientColor,
+        emissiveIntensity: 2.2,
+        roughness: 0.3,
+        metalness: 0.1
+    });
+
+    const ledBars = [
+        { width: 2.5, x: -3.4, y: 4.15, z: -5.48 },
+        { width: 2.5, x: 0, y: 4.35, z: -5.48 },
+        { width: 2.5, x: 3.4, y: 4.15, z: -5.48 }
+    ];
+
+    ledBars.forEach(bar => {
+        const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(bar.width, 0.025, 0.025),
+            ledMaterial
+        );
+
+        mesh.position.set(bar.x, bar.y, bar.z);
+        scene.add(mesh);
+    });
+
+    // Iluminación ambiental proyectada.
+    ambientPositions.forEach((position, index) => {
+        const light = new THREE.PointLight(
+            ambientColor,
+            index === 3 ? 1.1 : 1.5,
+            index === 3 ? 4 : 5
+        );
+
+        light.position.set(
+            position.x,
+            position.y,
+            position.z
+        );
+
+        scene.add(light);
+
+        rgbAmbientLights.push({
+            light,
+            material: ledMaterial,
+            baseIntensity: index === 3 ? 1.1 : 1.5
+        });
+    });
+}
+
+   
     // ==========================================
     // ILUMINACIÓN CINEMATOGRÁFICA
     // ==========================================
