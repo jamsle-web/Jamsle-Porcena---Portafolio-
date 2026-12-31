@@ -1308,7 +1308,6 @@ function buildLighting() {
     // DIAGNÓSTICO Y LIMPIEZA
     // ==========================================
 
-  
 function createRoomControlUI() {
     if (roomControlUI) return;
 
@@ -1344,6 +1343,14 @@ function createRoomControlUI() {
             justify-content: space-between;
             padding: 16px;
             border-bottom: 1px solid rgba(142,182,155,.13);
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #room-control-ui .panel-header.dragging {
+            cursor: grabbing;
         }
 
         #room-control-ui .panel-heading {
@@ -1371,6 +1378,7 @@ function createRoomControlUI() {
             border-radius: 9px;
             background: rgba(255,255,255,.04);
             color: #d9eee1;
+            touch-action: manipulation;
         }
 
         #room-control-ui .panel-content {
@@ -1469,8 +1477,6 @@ function createRoomControlUI() {
 
         @media (max-width: 600px) {
             #room-control-ui {
-                right: 12px;
-                bottom: 12px;
                 width: min(270px, calc(100vw - 24px));
             }
         }
@@ -1535,6 +1541,10 @@ function createRoomControlUI() {
     document.body.appendChild(root);
     roomControlUI = root;
 
+    // ==========================================
+    // GENERAR CONTROLES DE MONITORES
+    // ==========================================
+
     const monitorContainer = root.querySelector(
         '#room-monitor-controls'
     );
@@ -1545,6 +1555,7 @@ function createRoomControlUI() {
         button.className = 'control-button';
         button.dataset.action = 'monitor';
         button.dataset.index = String(index);
+
         button.innerHTML = `
             <span>Monitor ${index + 1}</span>
             <span class="status-dot"></span>
@@ -1552,6 +1563,10 @@ function createRoomControlUI() {
 
         monitorContainer.appendChild(button);
     });
+
+    // ==========================================
+    // ACTUALIZAR ESTADOS VISUALES
+    // ==========================================
 
     function updateStatus() {
         const states = {
@@ -1566,7 +1581,9 @@ function createRoomControlUI() {
                 `[data-action="${action}"]`
             );
 
-            if (button) button.classList.toggle('active', active);
+            if (button) {
+                button.classList.toggle('active', active);
+            }
         });
 
         monitorSystems.forEach((monitor, index) => {
@@ -1580,9 +1597,13 @@ function createRoomControlUI() {
         });
     }
 
+    // ==========================================
+    // EVENTOS DE LOS CONTROLES
+    // ==========================================
+
     root.addEventListener('click', event => {
         const button = event.target.closest('button[data-action]');
-        if (!button) return;
+        if (!button || !root.contains(button)) return;
 
         const action = button.dataset.action;
         const api = window.portfolioRoom3D;
@@ -1614,14 +1635,120 @@ function createRoomControlUI() {
         if (action === 'rgb') {
             const colorName = api.cycleRGB();
 
-            button.textContent = `Change RGB Color · ${colorName || 'Custom'}`;
+            button.textContent =
+                `Change RGB Color · ${colorName || 'Custom'}`;
         }
 
         updateStatus();
     });
 
+    // ==========================================
+    // ARRASTRE DEL PANEL — MOUSE + TOUCH
+    // ==========================================
+
+    const dragHandle = root.querySelector('.panel-header');
+
+    let isDragging = false;
+    let activePointerId = null;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    dragHandle.addEventListener('pointerdown', event => {
+        // No iniciar el arrastre desde el botón de contraer.
+        if (event.target.closest('button')) return;
+
+        if (event.button !== 0 && event.pointerType === 'mouse') {
+            return;
+        }
+
+        const rect = root.getBoundingClientRect();
+
+        isDragging = true;
+        activePointerId = event.pointerId;
+
+        offsetX = event.clientX - rect.left;
+        offsetY = event.clientY - rect.top;
+
+        // Liberar right y bottom para usar coordenadas left/top.
+        root.style.left = `${rect.left}px`;
+        root.style.top = `${rect.top}px`;
+        root.style.right = 'auto';
+        root.style.bottom = 'auto';
+
+        dragHandle.classList.add('dragging');
+
+        dragHandle.setPointerCapture(event.pointerId);
+
+        event.preventDefault();
+    });
+
+    dragHandle.addEventListener('pointermove', event => {
+        if (!isDragging || event.pointerId !== activePointerId) {
+            return;
+        }
+
+        const panelWidth = root.offsetWidth;
+        const panelHeight = root.offsetHeight;
+
+        const maxX = Math.max(0, window.innerWidth - panelWidth);
+        const maxY = Math.max(0, window.innerHeight - panelHeight);
+
+        const nextX = Math.max(
+            0,
+            Math.min(event.clientX - offsetX, maxX)
+        );
+
+        const nextY = Math.max(
+            0,
+            Math.min(event.clientY - offsetY, maxY)
+        );
+
+        root.style.left = `${nextX}px`;
+        root.style.top = `${nextY}px`;
+    });
+
+    function stopDragging(event) {
+        if (!isDragging || event.pointerId !== activePointerId) {
+            return;
+        }
+
+        isDragging = false;
+        activePointerId = null;
+
+        dragHandle.classList.remove('dragging');
+
+        if (dragHandle.hasPointerCapture(event.pointerId)) {
+            dragHandle.releasePointerCapture(event.pointerId);
+        }
+    }
+
+    dragHandle.addEventListener('pointerup', stopDragging);
+    dragHandle.addEventListener('pointercancel', stopDragging);
+
+    // ==========================================
+    // MANTENER EL PANEL DENTRO DE LA PANTALLA
+    // ==========================================
+
+    function keepPanelInViewport() {
+        if (!root.style.left || !root.style.top) return;
+
+        const rect = root.getBoundingClientRect();
+
+        const maxX = Math.max(0, window.innerWidth - rect.width);
+        const maxY = Math.max(0, window.innerHeight - rect.height);
+
+        const nextX = Math.max(0, Math.min(rect.left, maxX));
+        const nextY = Math.max(0, Math.min(rect.top, maxY));
+
+        root.style.left = `${nextX}px`;
+        root.style.top = `${nextY}px`;
+    }
+
+    window.addEventListener('resize', keepPanelInViewport);
+
     updateStatus();
 }
+
 
 window.portfolioRoom3D = {
     scene,
