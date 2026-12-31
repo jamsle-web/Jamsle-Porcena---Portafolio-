@@ -1,4 +1,3 @@
-
 /* ==========================================
    JAMSLE PORCENA — CINEMATIC DEVELOPER STUDIO
    Three.js · Dark Premium · Interactive Emerald
@@ -947,8 +946,6 @@ lamp.add(headGroup);
     // ==========================================
     // ILUMINACIÓN CINEMATOGRÁFICA
     // ==========================================
-
-   
 function buildLighting() {
     const ambientLight = new THREE.AmbientLight(0x9aaca2, 0.16);
     scene.add(ambientLight);
@@ -986,21 +983,23 @@ function buildLighting() {
         baseIntensities: [0.16, 0.42, 0.85, 0.3]
     };
 
-    animatedObjects.push(() => {
+    
+animatedObjects.push({
+    update(time, delta) {
         if (!roomLightingSystem) return;
 
         const system = roomLightingSystem;
+        const smoothing = 1 - Math.exp(-delta * 5);
 
         system.intensity +=
-            (system.targetIntensity - system.intensity) * 0.08;
+            (system.targetIntensity - system.intensity) * smoothing;
 
         system.lights.forEach((light, index) => {
             light.intensity =
                 system.baseIntensities[index] * system.intensity;
         });
-    });
-}
-
+    }
+});
 
     // ==========================================
     // CONSTRUCCIÓN DE LA ESCENA
