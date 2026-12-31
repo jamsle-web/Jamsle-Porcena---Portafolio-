@@ -1252,29 +1252,43 @@ window.portfolioRoom3D = {
     // ==========================================
     // CONTROL RGB
     // ==========================================
+   
+   cycleRGB() {
+    if (!pcPowerSystem) return;
 
-    cycleRGB() {
-        if (!pcPowerSystem) return;
+    rgbMode = (rgbMode + 1) % rgbPalettes.length;
 
-        rgbMode = (rgbMode + 1) % rgbPalettes.length;
+    const palette = rgbPalettes[rgbMode];
+    const color = new THREE.Color(palette.color);
 
-        const palette = rgbPalettes[rgbMode];
-        const color = new THREE.Color(palette.color);
+    // PC: ventiladores RGB
+    pcPowerSystem.fanRingMaterial.color.copy(color);
 
-        pcPowerSystem.fanRingMaterial.color.copy(color);
+    if (pcPowerSystem.fanRingMaterial.emissive) {
+        pcPowerSystem.fanRingMaterial.emissive.copy(color);
+    }
 
-        if (pcPowerSystem.fanRingMaterial.emissive) {
-            pcPowerSystem.fanRingMaterial.emissive.copy(color);
+    // PC: iluminación interna
+    pcPowerSystem.pcLight.color.copy(color);
+
+    // PC: botón de encendido
+    if (pcPowerSystem.powerButtonMaterial.emissive) {
+        pcPowerSystem.powerButtonMaterial.emissive.copy(color);
+    }
+
+    // Aplicar el color a los demás materiales RGB registrados
+    rgbLights.forEach(material => {
+        if (material && material.color) {
+            material.color.copy(color);
         }
 
-        pcPowerSystem.pcLight.color.copy(color);
-
-        if (pcPowerSystem.powerButtonMaterial.emissive) {
-            pcPowerSystem.powerButtonMaterial.emissive.copy(color);
+        if (material && material.emissive) {
+            material.emissive.copy(color);
         }
+    });
 
-        return palette.name;
-    },
+    return palette.name;
+},
 
     // ==========================================
     // CONTROL DE MONITORES
