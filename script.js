@@ -437,54 +437,20 @@ const translations = {
 };
 
 
-/* THREE.JS */
-const canvas = document.querySelector('#webgl-canvas');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.z = 5;
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-const particlesGeo = new THREE.BufferGeometry();
-const particlesCount = 400;
-const posArray = new Float32Array(particlesCount * 3);
-for (let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 18;
-particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-const particlesMat = new THREE.PointsMaterial({ size: 0.03, color: 0xa8b9cc, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
-const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
-scene.add(particlesMesh);
+/* ==========================================
+   JAMSLE PORCENA — PORTFOLIO
+   Main Script · Premium Emerald Glass
+   ========================================== */
 
-const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.8, 1), new THREE.MeshBasicMaterial({ color: 0xa8b9cc, wireframe: true, transparent: true, opacity: 0.15 }));
-sphere.position.set(2.5, 0, -2);
-scene.add(sphere);
+/* THREE.JS — DEVELOPER ROOM
+   La nueva escena 3D se inicializa desde room3d.js.
+   Este archivo conserva únicamente la lógica general.
+*/
 
-const sphere2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 1), new THREE.MeshBasicMaterial({ color: 0xc4a8cc, wireframe: true, transparent: true, opacity: 0.1 }));
-sphere2.position.set(-2.5, -1, -2);
-scene.add(sphere2);
-
-let reqId;
-const clock = new THREE.Clock();
-function animate() {
-    reqId = requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
-    particlesMesh.rotation.y = t * 0.04;
-    sphere.rotation.y = t * 0.12;
-    sphere2.rotation.y = -t * 0.15;
-    renderer.render(scene, camera);
+if (!document.querySelector('#webgl-canvas')) {
+    console.warn('No se encontró el canvas #webgl-canvas.');
 }
-animate();
-
-document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(reqId);
-    else animate();
-});
-
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-});
 
 /* LENIS */
 const lenis = new Lenis({
@@ -494,23 +460,28 @@ const lenis = new Lenis({
 });
 
 gsap.registerPlugin(ScrollTrigger);
+
 lenis.on('scroll', ScrollTrigger.update);
+
 gsap.ticker.add((time) => {
     lenis.raf(time * 1000);
 });
+
 gsap.ticker.lagSmoothing(0);
 
 /* TYPEWRITER HERO */
 document.addEventListener('DOMContentLoaded', () => {
     const textElement = document.getElementById('typewriter-text');
     if (!textElement) return;
-    
+
     const fullText = "Jamsle Porcena";
+
     textElement.textContent = '';
     textElement.style.borderRight = '3px solid var(--accent)';
     textElement.style.paddingRight = '4px';
-    
+
     let i = 0;
+
     function typeWriter() {
         if (i < fullText.length) {
             textElement.textContent += fullText.charAt(i);
@@ -522,30 +493,53 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 2000);
         }
     }
+
     setTimeout(typeWriter, 1200);
 });
 
 /* TRADUCCIONES LOGIC */
 const langBtn = document.getElementById('langBtn');
 const langMenu = document.getElementById('langMenu');
-langBtn.addEventListener('click', () => langMenu.classList.toggle('active'));
-document.addEventListener('click', (e) => { if(!langBtn.contains(e.target) && !langMenu.contains(e.target)) langMenu.classList.remove('active'); });
+
+if (langBtn && langMenu) {
+    langBtn.addEventListener('click', () => {
+        langMenu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+            langMenu.classList.remove('active');
+        }
+    });
+}
 
 function setLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) el.innerHTML = translations[lang][key];
+
+        if (translations[lang] && translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+        }
     });
+
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (translations[lang] && translations[lang][key]) el.placeholder = translations[lang][key];
-    });
-    langMenu.classList.remove('active');
-}
-document.querySelectorAll('.lang-opt').forEach(btn => {
-    btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
-});
 
+        if (translations[lang] && translations[lang][key]) {
+            el.placeholder = translations[lang][key];
+        }
+    });
+
+    if (langMenu) {
+        langMenu.classList.remove('active');
+    }
+}
+
+document.querySelectorAll('.lang-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang'));
+    });
+});
 
 /* ===== CV MENU — ACCESSIBLE INTERACTION ===== */
 
@@ -595,190 +589,197 @@ if (cvBtn && cvMenu) {
 
 /* BARRA DE PROGRESO Y HEADER */
 const mainHeader = document.getElementById('mainHeader');
+
 window.addEventListener('scroll', () => {
     const scrollTop = window.scrollY;
     const docHeight = document.body.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
-    document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+    const scrollPercent = docHeight > 0
+        ? (scrollTop / docHeight) * 100
+        : 0;
 
-    if (window.scrollY > 50) {
-        mainHeader.classList.add('scrolled');
-    } else {
-        mainHeader.classList.remove('scrolled');
+    const progressBar = document.getElementById('scroll-progress');
+
+    if (progressBar) {
+        progressBar.style.width = scrollPercent + '%';
+    }
+
+    if (mainHeader) {
+        if (window.scrollY > 50) {
+            mainHeader.classList.add('scrolled');
+        } else {
+            mainHeader.classList.remove('scrolled');
+        }
     }
 });
 
-
-
 /* ===== ANIMACIONES GSAP ===== */
+
 document.addEventListener('DOMContentLoaded', () => {
 
     gsap.registerPlugin(ScrollTrigger);
 
+    /* ===== INTRO PROFESIONAL — JAMSLE PORCENA ===== */
 
+    const loader = document.querySelector('.loader');
+    const intro = gsap.timeline({ paused: true });
 
-/* ===== INTRO PROFESIONAL — JAMSLE PORCENA ===== */
+    if (loader) {
 
-const loader = document.querySelector('.loader');
-const intro = gsap.timeline({ paused: true });
+        // Contenedor principal de la introducción.
+        const introContent = document.createElement('div');
+        introContent.className = 'loader-intro-content';
 
-if (loader) {
-    // Contenedor principal de la introducción.
-    const introContent = document.createElement('div');
-    introContent.className = 'loader-intro-content';
+        // Nombre animado.
+        const nameText = document.createElement('span');
+        nameText.className = 'loader-name-intro__text';
 
-    // Nombre animado.
-    const nameText = document.createElement('span');
-    nameText.className = 'loader-name-intro__text';
+        // Mensaje de bienvenida.
+        const welcomeText = document.createElement('span');
+        welcomeText.className = 'loader-welcome-text';
+        welcomeText.textContent = 'BIENVENIDO A MI PORTAFOLIO PROFESIONAL';
 
-    // Mensaje de bienvenida.
-    const welcomeText = document.createElement('span');
-    welcomeText.className = 'loader-welcome-text';
-    welcomeText.textContent = 'BIENVENIDO A MI PORTAFOLIO PROFESIONAL';
+        // Especialidades.
+        const roleText = document.createElement('span');
+        roleText.className = 'loader-role-text';
+        roleText.textContent = 'Desarrollo Web  ·  Diseño UI/UX  ·  Marketing Digital';
 
-    // Especialidades.
-    const roleText = document.createElement('span');
-    roleText.className = 'loader-role-text';
-    roleText.textContent = 'Desarrollo Web  ·  Diseño UI/UX  ·  Marketing Digital';
+        introContent.append(nameText, welcomeText, roleText);
+        loader.appendChild(introContent);
 
-    introContent.append(nameText, welcomeText, roleText);
-    loader.appendChild(introContent);
+        // Composición visual.
+        gsap.set(introContent, {
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            padding: '24px',
+            zIndex: 20,
+            gap: '18px'
+        });
 
-    // Composición visual.
-    gsap.set(introContent, {
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        textAlign: 'center',
-        padding: '24px',
-        zIndex: 20,
-        gap: '18px'
-    });
+        // Nombre principal.
+        gsap.set(nameText, {
+            fontFamily: "'Syne', sans-serif",
+            fontSize: 'clamp(2.1rem, 4.8vw, 4rem)',
+            fontWeight: 700,
+            letterSpacing: '-0.045em',
+            lineHeight: 1.12,
+            color: '#DAF1DE',
+            whiteSpace: 'nowrap',
+            borderRight: '2px solid #8EB69B',
+            paddingRight: '7px',
+            textShadow: '0 0 28px rgba(142, 182, 155, 0.12)'
+        });
 
-   // Nombre principal.
-gsap.set(nameText, {
-    fontFamily: "'Syne', sans-serif",
-    fontSize: 'clamp(2.1rem, 4.8vw, 4rem)',
-    fontWeight: 700,
-    letterSpacing: '-0.045em',
-    lineHeight: 1.12,
-    color: '#DAF1DE',
-    whiteSpace: 'nowrap',
-    borderRight: '2px solid #8EB69B',
-    paddingRight: '7px',
-    textShadow: '0 0 28px rgba(142, 182, 155, 0.12)'
-});
+        // Estado inicial.
+        gsap.set([welcomeText, roleText], {
+            opacity: 0,
+            y: 12
+        });
 
-// Estado inicial.
-gsap.set([welcomeText, roleText], {
-    opacity: 0,
-    y: 12
-});
+        // Bienvenida.
+        gsap.set(welcomeText, {
+            fontFamily: "'Inter', sans-serif",
+            fontSize: 'clamp(0.68rem, 1vw, 0.8rem)',
+            fontWeight: 600,
+            letterSpacing: '0.15em',
+            lineHeight: 1.6,
+            color: '#8EB69B'
+        });
 
-// Bienvenida.
-gsap.set(welcomeText, {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: 'clamp(0.68rem, 1vw, 0.8rem)',
-    fontWeight: 600,
-    letterSpacing: '0.15em',
-    lineHeight: 1.6,
-    color: '#8EB69B'
-});
+        // Especialidades.
+        gsap.set(roleText, {
+            fontFamily: "'Inter', sans-serif",
+            fontSize: 'clamp(0.82rem, 1.2vw, 0.95rem)',
+            fontWeight: 400,
+            letterSpacing: '0.015em',
+            lineHeight: 1.7,
+            color: '#DAF1DE'
+        });
 
-// Especialidades.
-gsap.set(roleText, {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: 'clamp(0.82rem, 1.2vw, 0.95rem)',
-    fontWeight: 400,
-    letterSpacing: '0.015em',
-    lineHeight: 1.7,
-    color: '#DAF1DE'
-});
-    
-    // Escritura del nombre, carácter por carácter.
-    const fullName = 'Jamsle Porcena';
+        // Escritura del nombre, carácter por carácter.
+        const fullName = 'Jamsle Porcena';
 
-    [...fullName].forEach((character, index) => {
-        intro.call(() => {
-            nameText.textContent += character;
-        }, null, index * 0.09);
-    });
+        [...fullName].forEach((character, index) => {
+            intro.call(() => {
+                nameText.textContent += character;
+            }, null, index * 0.09);
+        });
 
-    // Pausa después de escribir el nombre.
-    intro.to({}, { duration: 0.4 });
+        // Pausa después de escribir el nombre.
+        intro.to({}, { duration: 0.4 });
 
-    // Aparición del mensaje de bienvenida.
-    intro.to(welcomeText, {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: 'power3.out'
-    });
+        // Aparición del mensaje de bienvenida.
+        intro.to(welcomeText, {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power3.out'
+        });
 
-    // Aparición de las especialidades.
-    intro.to(roleText, {
-        opacity: 1,
-        y: 0,
-        duration: 0.55,
-        ease: 'power3.out'
-    }, '-=0.25');
+        // Aparición de las especialidades.
+        intro.to(roleText, {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power3.out'
+        }, '-=0.25');
 
-    // Tiempo para leer la presentación.
-    intro.to({}, { duration: 1 });
+        // Tiempo para leer la presentación.
+        intro.to({}, { duration: 1 });
 
-    // Despedida de la introducción.
-    intro.to(introContent, {
-        opacity: 0,
-        y: -15,
-        duration: 0.45,
-        ease: 'power2.in'
-    });
+        // Despedida de la introducción.
+        intro.to(introContent, {
+            opacity: 0,
+            y: -15,
+            duration: 0.45,
+            ease: 'power2.in'
+        });
 
-    // Entrada del portafolio.
-    intro.to(loader, {
-        y: '-100%',
-        duration: 0.8,
-        ease: 'power4.inOut'
-    });
+        // Entrada del portafolio.
+        intro.to(loader, {
+            y: '-100%',
+            duration: 0.8,
+            ease: 'power4.inOut'
+        });
 
-    // Entrada del Hero.
-    intro.from('.hero-panel', {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-    }, '-=0.35');
-}
+        // Entrada del Hero.
+        intro.from('.hero-panel', {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            ease: 'power3.out'
+        }, '-=0.35');
+    }
 
-/* ===== FADE-UP GENERAL ===== */
+    /* ===== FADE-UP GENERAL ===== */
 
-const generalFadeElements = gsap.utils
-    .toArray('.fade-up')
-    .filter(element =>
-        !element.closest('#timeline') &&
-        !element.closest('.pricing-grid') &&
-        !element.closest('.contact-grid')
-    );
+    const generalFadeElements = gsap.utils
+        .toArray('.fade-up')
+        .filter(element =>
+            !element.closest('#timeline') &&
+            !element.closest('.pricing-grid') &&
+            !element.closest('.contact-grid')
+        );
 
-if (generalFadeElements.length) {
-    intro.from(generalFadeElements, {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: 'power3.out'
-    }, '-=0.6');
-}
+    if (generalFadeElements.length) {
+        intro.from(generalFadeElements, {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: 'power3.out'
+        }, '-=0.6');
+    }
 
-// Iniciar la secuencia.
-intro.play();
-
-
+    // Iniciar la secuencia.
+    intro.play();
 
     /* TÍTULOS REVEAL */
+
     gsap.utils.toArray('.reveal-text').forEach((element) => {
         gsap.from(element, {
             scrollTrigger: {
@@ -794,6 +795,7 @@ intro.play();
     });
 
     /* PROYECTOS */
+
     if (document.querySelector('.projects-grid')) {
         gsap.from('.project-card', {
             scrollTrigger: {
@@ -809,6 +811,7 @@ intro.play();
     }
 
     /* SERVICIOS */
+
     if (document.querySelector('.pricing-grid')) {
         gsap.from('.pricing-card', {
             scrollTrigger: {
@@ -825,6 +828,7 @@ intro.play();
     }
 
     /* CONTACTO */
+
     if (document.querySelector('.contact-grid')) {
         gsap.from('.contact-info, .contact-form', {
             scrollTrigger: {
@@ -841,9 +845,11 @@ intro.play();
     }
 
     /* ===== TIMELINE — ANIMACIÓN AVANZADA ===== */
+
     const timeline = document.querySelector('.timeline');
 
     if (timeline) {
+
         const timelineItems = timeline.querySelectorAll('.timeline-item');
 
         /* Progreso de la línea central */
@@ -860,6 +866,7 @@ intro.play();
 
         /* Entrada individual de cada tarjeta */
         timelineItems.forEach((item, index) => {
+
             const fromLeft = index % 2 === 0;
 
             gsap.fromTo(item,
@@ -889,27 +896,40 @@ intro.play();
 
 });
 
-
-/* PARALLAX CÁMARA */
-document.addEventListener('mousemove', (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 2;
-    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-    gsap.to(camera.position, { x: x * 0.5, y: -y * 0.5, duration: 1.5, ease: 'power2.out' });
-});
-
 /* FILTROS PROYECTOS */
+
 const filterBtns = document.querySelectorAll('.filter-tabs button');
 const projectCards = document.querySelectorAll('.projects-grid .project-card');
+
 filterBtns.forEach(btn => {
+
     btn.addEventListener('click', () => {
+
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+
         const filter = btn.getAttribute('data-filter');
+
         projectCards.forEach(card => {
-            const categories = (card.getAttribute('data-category') || '').split(' ');
+
+            const categories = (
+                card.getAttribute('data-category') || ''
+            ).split(' ');
+
             if (filter === 'all' || categories.includes(filter)) {
+
                 card.classList.remove('hidden');
-                gsap.fromTo(card, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.4 });
+
+                gsap.fromTo(
+                    card,
+                    { opacity: 0, scale: 0.95 },
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.4
+                    }
+                );
+
             } else {
                 card.classList.add('hidden');
             }
@@ -918,44 +938,71 @@ filterBtns.forEach(btn => {
 });
 
 /* NAV SCROLL */
+
 const navLinks = document.querySelectorAll('.nav-link, .header-nav a');
+
 navLinks.forEach(link => {
+
     link.addEventListener('click', function(e) {
+
         e.preventDefault();
+
         const target = this.getAttribute('href');
+
         navLinks.forEach(l => l.classList.remove('active'));
-        document.querySelectorAll(`a[href="${target}"]`).forEach(l => l.classList.add('active'));
+
+        document.querySelectorAll(`a[href="${target}"]`).forEach(l => {
+            l.classList.add('active');
+        });
+
         if (target && target !== '#') {
+
             const el = document.querySelector(target);
-            if (el) lenis.scrollTo(el, { offset: -20 });
+
+            if (el) {
+                lenis.scrollTo(el, { offset: -20 });
+            }
         }
     });
 });
 
 const sections = document.querySelectorAll('section[id]');
+
 window.addEventListener('scroll', () => {
+
     const scrollY = window.scrollY + window.innerHeight / 2;
+
     sections.forEach(sec => {
+
         const top = sec.offsetTop;
         const bottom = top + sec.offsetHeight;
+
         if (scrollY >= top && scrollY < bottom) {
+
             navLinks.forEach(l => l.classList.remove('active'));
-            document.querySelectorAll(`a[href="#${sec.id}"]`).forEach(l => l.classList.add('active'));
+
+            document.querySelectorAll(`a[href="#${sec.id}"]`).forEach(l => {
+                l.classList.add('active');
+            });
         }
     });
 });
+
 /* ===== PROFILE BADGE — COPY EMAIL ===== */
 
 const copyEmailBtn = document.querySelector('.profile-card__copy');
 
 if (copyEmailBtn) {
+
     copyEmailBtn.addEventListener('click', async () => {
+
         const email = copyEmailBtn.dataset.copyEmail;
         const label = copyEmailBtn.querySelector('span');
 
         if (!email || !label) return;
 
         try {
+
             await navigator.clipboard.writeText(email);
 
             label.textContent = 'Copied!';
@@ -967,6 +1014,7 @@ if (copyEmailBtn) {
             }, 1800);
 
         } catch (error) {
+
             label.textContent = 'Copy failed';
 
             window.setTimeout(() => {
