@@ -90,11 +90,15 @@ let deskAccentLight = null;
 
 let rgbMode = 0;
 
+
 const rgbPalettes = [
     { name: 'Emerald', color: 0x00e676 },
     { name: 'Ice Blue', color: 0x39d5bb },
-    { name: 'Violet', color: 0xb58cff }
+    { name: 'Violet', color: 0xb58cff },
+    { name: 'Red', color: 0xff3b5c },
+    { name: 'White', color: 0xffffff }
 ];
+
 
     // ==========================================
     // UTILIDADES
