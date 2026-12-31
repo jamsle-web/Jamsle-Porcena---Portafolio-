@@ -947,6 +947,7 @@ lamp.add(headGroup);
     // ==========================================
     // ILUMINACIÓN CINEMATOGRÁFICA
     // ==========================================
+
 function buildLighting() {
     const ambientLight = new THREE.AmbientLight(0x9aaca2, 0.16);
     scene.add(ambientLight);
@@ -971,36 +972,53 @@ function buildLighting() {
     secondaryLight.position.set(3, 3, -4.5);
     scene.add(secondaryLight);
 
+    const roomLights = [
+        ambientLight,
+        keyLight,
+        emeraldLight,
+        secondaryLight
+    ];
+
+    const roomBaseIntensities = [
+        0.16,
+        0.42,
+        0.85,
+        0.3
+    ];
+
+    // Incorporar la iluminación decorativa del escritorio
+    if (deskAccentLight) {
+        roomLights.push(deskAccentLight);
+        roomBaseIntensities.push(0.38);
+    }
+
     roomLightingSystem = {
         enabled: true,
         intensity: 1,
         targetIntensity: 1,
-        lights: [
-            ambientLight,
-            keyLight,
-            emeraldLight,
-            secondaryLight
-        ],
-        baseIntensities: [0.16, 0.42, 0.85, 0.3]
+        lights: roomLights,
+        baseIntensities: roomBaseIntensities
     };
 
-    
-animatedObjects.push({
-    update(time, delta) {
-        if (!roomLightingSystem) return;
+    // Actualización suave de iluminación
+    animatedObjects.push({
+        update(time, delta) {
+            if (!roomLightingSystem) return;
 
-        const system = roomLightingSystem;
-        const smoothing = 1 - Math.exp(-delta * 5);
+            const system = roomLightingSystem;
+            const smoothing = 1 - Math.exp(-delta * 5);
 
-        system.intensity +=
-            (system.targetIntensity - system.intensity) * smoothing;
+            system.intensity +=
+                (system.targetIntensity - system.intensity) * smoothing;
 
-        system.lights.forEach((light, index) => {
-            light.intensity =
-                system.baseIntensities[index] * system.intensity;
-        });
-    }
-});
+            system.lights.forEach((light, index) => {
+                light.intensity =
+                    system.baseIntensities[index] * system.intensity;
+            });
+        }
+    });
+}
+
 
     // ==========================================
     // CONSTRUCCIÓN DE LA ESCENA
