@@ -1661,42 +1661,59 @@ window.portfolioRoom3D = {
     // CONTROL RGB
     // ==========================================
    
-   cycleRGB() {
-    if (!pcPowerSystem) return;
-
+   
+cycleRGB() {
     rgbMode = (rgbMode + 1) % rgbPalettes.length;
 
     const palette = rgbPalettes[rgbMode];
     const color = new THREE.Color(palette.color);
 
-    // PC: ventiladores RGB
-    pcPowerSystem.fanRingMaterial.color.copy(color);
+    // 1. Sincronizar componentes del PC.
+    if (pcPowerSystem) {
+        pcPowerSystem.fanRingMaterial.color.copy(color);
 
-    if (pcPowerSystem.fanRingMaterial.emissive) {
-        pcPowerSystem.fanRingMaterial.emissive.copy(color);
+        if (pcPowerSystem.fanRingMaterial.emissive) {
+            pcPowerSystem.fanRingMaterial.emissive.copy(color);
+        }
+
+        pcPowerSystem.pcLight.color.copy(color);
+
+        if (pcPowerSystem.powerButtonMaterial.emissive) {
+            pcPowerSystem.powerButtonMaterial.emissive.copy(color);
+        }
     }
 
-    // PC: iluminación interna
-    pcPowerSystem.pcLight.color.copy(color);
-
-    // PC: botón de encendido
-    if (pcPowerSystem.powerButtonMaterial.emissive) {
-        pcPowerSystem.powerButtonMaterial.emissive.copy(color);
-    }
-
-    // Aplicar el color a los demás materiales RGB registrados
+    // 2. Sincronizar materiales RGB registrados.
     rgbLights.forEach(material => {
-        if (material && material.color) {
+        if (!material) return;
+
+        if (material.color) {
             material.color.copy(color);
         }
 
-        if (material && material.emissive) {
+        if (material.emissive) {
             material.emissive.copy(color);
+        }
+    });
+
+    // 3. Sincronizar iluminación ambiental de la habitación.
+    rgbAmbientLights.forEach(item => {
+        if (!item) return;
+
+        item.light.color.copy(color);
+
+        if (item.material) {
+            item.material.color.copy(color);
+
+            if (item.material.emissive) {
+                item.material.emissive.copy(color);
+            }
         }
     });
 
     return palette.name;
 },
+
 
     // ==========================================
     // CONTROL DE MONITORES
